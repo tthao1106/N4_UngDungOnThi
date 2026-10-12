@@ -223,7 +223,7 @@ class ChonRoleState extends State<ChonRole> {
 
                                             width: 20,
 
-                                            height: 20,
+                                            height: 21,
 
                                             child: ClipRRect(
 
