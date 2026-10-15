@@ -1,10 +1,21 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
+import 'package:ungdungonthi/giaodienhocsinh/tailieu_ghichu/GhiChu.dart';
+import 'package:ungdungonthi/giaodienhocsinh/tailieu_ghichu/TaiLieu1.dart';
+
 class TaiLieu extends StatefulWidget {
 	const TaiLieu({super.key});
 	@override
 	TaiLieuState createState() => TaiLieuState();
 }
 class TaiLieuState extends State<TaiLieu> {
+	void _open(Widget screen) {
+		Navigator.push(
+			context,
+			MaterialPageRoute(builder: (context) => screen),
+		);
+	}
+
 	String textField1 = '';
 	@override
 	Widget build(BuildContext context) {
@@ -140,7 +151,7 @@ class TaiLieuState extends State<TaiLieu> {
 																				children: [
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () => _open(const GhiChu()),
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -189,7 +200,7 @@ class TaiLieuState extends State<TaiLieu> {
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () => _open(const TaiLieu1()),
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -632,7 +643,7 @@ class TaiLieuState extends State<TaiLieu> {
 																			child: Row(
 																				children: [
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () => _open(const TaiLieu1()),
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -728,7 +739,7 @@ class TaiLieuState extends State<TaiLieu> {
 																			child: Row(
 																				children: [
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () => _open(const TaiLieu1()),
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -819,7 +830,7 @@ class TaiLieuState extends State<TaiLieu> {
 																			child: Row(
 																				children: [
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () => _open(const TaiLieu1()),
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -912,7 +923,7 @@ class TaiLieuState extends State<TaiLieu> {
 																			child: Row(
 																				children: [
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () => _open(const TaiLieu1()),
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -998,7 +1009,7 @@ class TaiLieuState extends State<TaiLieu> {
 																			child: Row(
 																				children: [
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.home), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -1029,10 +1040,10 @@ class TaiLieuState extends State<TaiLieu> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.exams), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -1063,10 +1074,10 @@ class TaiLieuState extends State<TaiLieu> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.schedule), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -1097,10 +1108,10 @@ class TaiLieuState extends State<TaiLieu> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.documents), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -1131,10 +1142,10 @@ class TaiLieuState extends State<TaiLieu> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.profile), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -1165,7 +1176,7 @@ class TaiLieuState extends State<TaiLieu> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																				]
 																			),

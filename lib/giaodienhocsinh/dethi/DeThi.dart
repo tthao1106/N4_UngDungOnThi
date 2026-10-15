@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
+import 'package:ungdungonthi/giaodienhocsinh/dethi/LamBaiThi1.dart';
+
 class DeThi extends StatefulWidget {
 	const DeThi({super.key});
 	@override
@@ -55,14 +58,19 @@ class _DeThiState extends State<DeThi> {
 																			child: Row(
 																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
 																				children: [
-																					Container(
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
+																					InkWell(
+																						onTap: () {
+																							Navigator.pop(context);
+																						},
+																						child: Container(
+																							width: 24,
+																							height: 24,
+																							child: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/1kgnnsol_expires_30_days.png",
 																							fit: BoxFit.fill,
-																						)
-																					),
+																							),
+																						),
+																						),
 																					Text(
 																						"Đề Thi",
 																						style: TextStyle(
@@ -261,7 +269,7 @@ class _DeThiState extends State<DeThi> {
 																							child: Row(
 																								children: [
 																									InkWell(
-																										onTap: () { print('Pressed'); },
+																										onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi1())); },
 																										child: IntrinsicWidth(
 																											child: IntrinsicHeight(
 																												child: Container(
@@ -338,7 +346,7 @@ class _DeThiState extends State<DeThi> {
 																												child: Row(
 																													children: [
 																														InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi1())); },
 																															child: IntrinsicWidth(
 																																child: IntrinsicHeight(
 																																	child: Container(
@@ -366,7 +374,13 @@ class _DeThiState extends State<DeThi> {
 																															),
 																														),
 																														InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () { Navigator.push(
+																																context,
+																																MaterialPageRoute(
+																																	builder: (context) => const LamBaiThi1(),
+																																	),
+																																);
+																															},
 																															child: IntrinsicWidth(
 																																child: IntrinsicHeight(
 																																	child: Container(
@@ -428,7 +442,7 @@ class _DeThiState extends State<DeThi> {
 																								child: Row(
 																									children: [
 																										InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi1())); },
 																											child: IntrinsicWidth(
 																												child: IntrinsicHeight(
 																													child: Container(
@@ -503,7 +517,7 @@ class _DeThiState extends State<DeThi> {
 																												child: Row(
 																													children: [
 																														InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi1())); },
 																															child: IntrinsicWidth(
 																																child: IntrinsicHeight(
 																																	child: Container(
@@ -531,7 +545,13 @@ class _DeThiState extends State<DeThi> {
 																															),
 																														),
 																														InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () { Navigator.push(
+																																context,
+																																MaterialPageRoute(
+																																	builder: (context) => const LamBaiThi1(),
+																																	),
+																																);
+																															},
 																															child: IntrinsicWidth(
 																																child: IntrinsicHeight(
 																																	child: Container(
@@ -593,7 +613,7 @@ class _DeThiState extends State<DeThi> {
 																								child: Row(
 																									children: [
 																										InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi1())); },
 																											child: IntrinsicWidth(
 																												child: IntrinsicHeight(
 																													child: Container(
@@ -668,7 +688,7 @@ class _DeThiState extends State<DeThi> {
 																												child: Row(
 																													children: [
 																														InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi1())); },
 																															child: IntrinsicWidth(
 																																child: IntrinsicHeight(
 																																	child: Container(
@@ -696,7 +716,7 @@ class _DeThiState extends State<DeThi> {
 																															),
 																														),
 																														InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi1())); },
 																															child: IntrinsicWidth(
 																																child: IntrinsicHeight(
 																																	child: Container(
@@ -758,7 +778,7 @@ class _DeThiState extends State<DeThi> {
 																								child: Row(
 																									children: [
 																										InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi1())); },
 																											child: IntrinsicWidth(
 																												child: IntrinsicHeight(
 																													child: Container(
@@ -833,7 +853,7 @@ class _DeThiState extends State<DeThi> {
 																												child: Row(
 																													children: [
 																														InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi1())); },
 																															child: IntrinsicWidth(
 																																child: IntrinsicHeight(
 																																	child: Container(
@@ -861,7 +881,13 @@ class _DeThiState extends State<DeThi> {
 																															),
 																														),
 																														InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () { Navigator.push(
+																																context,
+																																MaterialPageRoute(
+																																	builder: (context) => const LamBaiThi1(),
+																																	),
+																																);
+																															},
 																															child: IntrinsicWidth(
 																																child: IntrinsicHeight(
 																																	child: Container(
@@ -907,7 +933,7 @@ class _DeThiState extends State<DeThi> {
 																			child: Row(
 																				children: [
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.home), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -938,10 +964,10 @@ class _DeThiState extends State<DeThi> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.exams), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -972,10 +998,10 @@ class _DeThiState extends State<DeThi> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.schedule), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -1006,10 +1032,10 @@ class _DeThiState extends State<DeThi> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.documents), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -1040,10 +1066,10 @@ class _DeThiState extends State<DeThi> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.profile), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -1074,7 +1100,7 @@ class _DeThiState extends State<DeThi> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																				]
 																			),

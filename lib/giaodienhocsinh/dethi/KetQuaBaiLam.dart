@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
+import 'package:ungdungonthi/giaodienhocsinh/dethi/LamBaiThi1.dart';
+import 'package:ungdungonthi/giaodienhocsinh/ontap/TrangDapAn.dart';
+import 'package:ungdungonthi/giaodienhocsinh/dethi/StudentResultChart.dart';
+
 class KetQuaBaiLam extends StatefulWidget {
 	const KetQuaBaiLam({super.key});
 	@override
@@ -66,15 +71,20 @@ class KetQuaBaiLamState extends State<KetQuaBaiLam> {
 																							),
 																						),
 																					),
-																					Container(
-																						margin: const EdgeInsets.only( left: 11),
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
+																					InkWell(
+																						onTap: () {
+																							Navigator.pop(context);
+																						},
+																						child: Container(
+																							margin: const EdgeInsets.only(left: 11),
+																							width: 24,
+																							height: 24,
+																							child: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/f09hb5u6_expires_30_days.png",
 																							fit: BoxFit.fill,
-																						)
-																					),
+																							),
+																						),
+																						),
 																					Container(
 																						height: 97,
 																						width: double.infinity,
@@ -254,7 +264,14 @@ class KetQuaBaiLamState extends State<KetQuaBaiLam> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () {
+																			Navigator.push(
+																				context,
+																				MaterialPageRoute(
+																					builder: (context) => const TrangDapAn(),
+																				),
+																			);
+																		},
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -280,7 +297,12 @@ class KetQuaBaiLamState extends State<KetQuaBaiLam> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(
+																																context,
+																																MaterialPageRoute(
+																																	builder: (context) => const LamBaiThi1(),
+																																	),
+																																); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -389,444 +411,7 @@ class KetQuaBaiLamState extends State<KetQuaBaiLam> {
 																		child: Container(
 																			margin: const EdgeInsets.only( bottom: 100, left: 20, right: 8),
 																			width: double.infinity,
-																			child: Row(
-																				crossAxisAlignment: CrossAxisAlignment.start,
-																				children: [
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								margin: const EdgeInsets.only( right: 27),
-																								width: double.infinity,
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Container(
-																											margin: const EdgeInsets.only( bottom: 12, left: 6),
-																											child: Text(
-																												"18",
-																												style: TextStyle(
-																													color: Color(0xFF5B6472),
-																													fontSize: 15,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																										IntrinsicHeight(
-																											child: Container(
-																												margin: const EdgeInsets.only( bottom: 12),
-																												width: double.infinity,
-																												child: Row(
-																													crossAxisAlignment: CrossAxisAlignment.start,
-																													children: [
-																														Container(
-																															decoration: BoxDecoration(
-																																borderRadius: BorderRadius.only(
-																																	topLeft: Radius.circular(8),
-																																	topRight: Radius.circular(8),
-																																),
-																																gradient: LinearGradient(
-																																	begin: Alignment(-1, -1),
-																																	end: Alignment(-1, 1),
-																																	colors: [
-																																		Color(0xFFBCFDE4),
-																																		Color(0xFF21D19F),
-																																	],
-																																),
-																															),
-																															margin: const EdgeInsets.only( right: 7),
-																															width: 30,
-																															height: 96,
-																															child: SizedBox(),
-																														),
-																														IntrinsicWidth(
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	margin: const EdgeInsets.only( top: 48),
-																																	child: Column(
-																																		children: [
-																																			Container(
-																																				margin: const EdgeInsets.only( bottom: 11),
-																																				child: Text(
-																																					"2",
-																																					style: TextStyle(
-																																						color: Color(0xFF5B6472),
-																																						fontSize: 15,
-																																						fontWeight: FontWeight.bold,
-																																					),
-																																				),
-																																			),
-																																			Container(
-																																				decoration: BoxDecoration(
-																																					borderRadius: BorderRadius.only(
-																																						topLeft: Radius.circular(8),
-																																						topRight: Radius.circular(8),
-																																					),
-																																					gradient: LinearGradient(
-																																						begin: Alignment(-1, -1),
-																																						end: Alignment(-1, 1),
-																																						colors: [
-																																							Color(0xFFFF9698),
-																																							Color(0xFFEB6466),
-																																						],
-																																					),
-																																				),
-																																				width: 30,
-																																				height: 25,
-																																				child: SizedBox(),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																													]
-																												),
-																											),
-																										),
-																										Container(
-																											margin: const EdgeInsets.only( left: 3),
-																											child: Text(
-																												"Nhận biết",
-																												style: TextStyle(
-																													color: Color(0xFF5B6472),
-																													fontSize: 13,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								padding: const EdgeInsets.only( top: 3),
-																								margin: const EdgeInsets.only( top: 20, right: 32),
-																								width: double.infinity,
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										IntrinsicHeight(
-																											child: Container(
-																												margin: const EdgeInsets.only( bottom: 12),
-																												width: double.infinity,
-																												child: Row(
-																													crossAxisAlignment: CrossAxisAlignment.start,
-																													children: [
-																														IntrinsicWidth(
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	margin: const EdgeInsets.only( right: 7),
-																																	child: Column(
-																																		crossAxisAlignment: CrossAxisAlignment.start,
-																																		children: [
-																																			Container(
-																																				margin: const EdgeInsets.only( bottom: 9),
-																																				child: Text(
-																																					"15",
-																																					style: TextStyle(
-																																						color: Color(0xFF5B6472),
-																																						fontSize: 15,
-																																						fontWeight: FontWeight.bold,
-																																					),
-																																				),
-																																			),
-																																			Container(
-																																				decoration: BoxDecoration(
-																																					borderRadius: BorderRadius.only(
-																																						topLeft: Radius.circular(8),
-																																						topRight: Radius.circular(8),
-																																					),
-																																					gradient: LinearGradient(
-																																						begin: Alignment(-1, -1),
-																																						end: Alignment(-1, 1),
-																																						colors: [
-																																							Color(0xFFBCFDE4),
-																																							Color(0xFF21D19F),
-																																						],
-																																					),
-																																				),
-																																				width: 30,
-																																				height: 75,
-																																				child: SizedBox(),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																														IntrinsicWidth(
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	margin: const EdgeInsets.only( top: 32),
-																																	child: Column(
-																																		children: [
-																																			Container(
-																																				margin: const EdgeInsets.only( bottom: 9),
-																																				child: Text(
-																																					"5",
-																																					style: TextStyle(
-																																						color: Color(0xFF5B6472),
-																																						fontSize: 15,
-																																						fontWeight: FontWeight.bold,
-																																					),
-																																				),
-																																			),
-																																			Container(
-																																				decoration: BoxDecoration(
-																																					borderRadius: BorderRadius.only(
-																																						topLeft: Radius.circular(8),
-																																						topRight: Radius.circular(8),
-																																					),
-																																					gradient: LinearGradient(
-																																						begin: Alignment(-1, -1),
-																																						end: Alignment(-1, 1),
-																																						colors: [
-																																							Color(0xFFFF9698),
-																																							Color(0xFFEB6466),
-																																						],
-																																					),
-																																				),
-																																				width: 30,
-																																				height: 44,
-																																				child: SizedBox(),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																													]
-																												),
-																											),
-																										),
-																										Text(
-																											"Thông hiểu",
-																											style: TextStyle(
-																												color: Color(0xFF5B6472),
-																												fontSize: 13,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								margin: const EdgeInsets.only( top: 38, right: 16),
-																								width: double.infinity,
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Container(
-																											margin: const EdgeInsets.only( bottom: 12, left: 11),
-																											child: Text(
-																												"7\n",
-																												style: TextStyle(
-																													color: Color(0xFF5B6472),
-																													fontSize: 15,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																										IntrinsicHeight(
-																											child: Container(
-																												margin: const EdgeInsets.only( bottom: 13),
-																												width: double.infinity,
-																												child: Row(
-																													crossAxisAlignment: CrossAxisAlignment.start,
-																													children: [
-																														Container(
-																															decoration: BoxDecoration(
-																																borderRadius: BorderRadius.only(
-																																	topLeft: Radius.circular(8),
-																																	topRight: Radius.circular(8),
-																																),
-																																gradient: LinearGradient(
-																																	begin: Alignment(-1, -1),
-																																	end: Alignment(-1, 1),
-																																	colors: [
-																																		Color(0xFFBCFDE4),
-																																		Color(0xFF21D19F),
-																																	],
-																																),
-																															),
-																															margin: const EdgeInsets.only( right: 7),
-																															width: 30,
-																															height: 59,
-																															child: SizedBox(),
-																														),
-																														IntrinsicWidth(
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	margin: const EdgeInsets.only( top: 11),
-																																	child: Column(
-																																		children: [
-																																			Container(
-																																				margin: const EdgeInsets.only( bottom: 11),
-																																				child: Text(
-																																					"2",
-																																					style: TextStyle(
-																																						color: Color(0xFF5B6472),
-																																						fontSize: 15,
-																																						fontWeight: FontWeight.bold,
-																																					),
-																																				),
-																																			),
-																																			Container(
-																																				decoration: BoxDecoration(
-																																					borderRadius: BorderRadius.only(
-																																						topLeft: Radius.circular(8),
-																																						topRight: Radius.circular(8),
-																																					),
-																																					gradient: LinearGradient(
-																																						begin: Alignment(-1, -1),
-																																						end: Alignment(-1, 1),
-																																						colors: [
-																																							Color(0xFFFF9698),
-																																							Color(0xFFEB6466),
-																																						],
-																																					),
-																																				),
-																																				width: 30,
-																																				height: 25,
-																																				child: SizedBox(),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																													]
-																												),
-																											),
-																										),
-																										Container(
-																											margin: const EdgeInsets.only( left: 4),
-																											child: Text(
-																												"Vận dụng",
-																												style: TextStyle(
-																													color: Color(0xFF5B6472),
-																													fontSize: 13,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								margin: const EdgeInsets.only( top: 71),
-																								width: double.infinity,
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Container(
-																											margin: const EdgeInsets.only( left: 21),
-																											child: Text(
-																												"2",
-																												style: TextStyle(
-																													color: Color(0xFF5B6472),
-																													fontSize: 15,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																										IntrinsicHeight(
-																											child: Container(
-																												margin: const EdgeInsets.only( bottom: 1),
-																												width: double.infinity,
-																												child: Column(
-																													crossAxisAlignment: CrossAxisAlignment.end,
-																													children: [
-																														Container(
-																															margin: const EdgeInsets.only( right: 21),
-																															child: Text(
-																																"1",
-																																style: TextStyle(
-																																	color: Color(0xFF5B6472),
-																																	fontSize: 15,
-																																	fontWeight: FontWeight.bold,
-																																),
-																															),
-																														),
-																													]
-																												),
-																											),
-																										),
-																										IntrinsicHeight(
-																											child: Container(
-																												margin: const EdgeInsets.only( bottom: 13, left: 11, right: 11),
-																												width: double.infinity,
-																												child: Row(
-																													children: [
-																														Container(
-																															decoration: BoxDecoration(
-																																borderRadius: BorderRadius.only(
-																																	topLeft: Radius.circular(8),
-																																	topRight: Radius.circular(8),
-																																),
-																																gradient: LinearGradient(
-																																	begin: Alignment(-1, -1),
-																																	end: Alignment(-1, 1),
-																																	colors: [
-																																		Color(0xFFBCFDE4),
-																																		Color(0xFF21D19F),
-																																	],
-																																),
-																															),
-																															margin: const EdgeInsets.only( right: 7),
-																															width: 30,
-																															height: 25,
-																															child: SizedBox(),
-																														),
-																														Container(
-																															decoration: BoxDecoration(
-																																borderRadius: BorderRadius.only(
-																																	topLeft: Radius.circular(8),
-																																	topRight: Radius.circular(8),
-																																),
-																																gradient: LinearGradient(
-																																	begin: Alignment(-1, -1),
-																																	end: Alignment(-1, 1),
-																																	colors: [
-																																		Color(0xFFFF9698),
-																																		Color(0xFFEB6466),
-																																	],
-																																),
-																															),
-																															width: 30,
-																															height: 16,
-																															child: SizedBox(),
-																														),
-																													]
-																												),
-																											),
-																										),
-																										Text(
-																											"Vận dụng cao",
-																											style: TextStyle(
-																												color: Color(0xFF5B6472),
-																												fontSize: 13,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																				]
-																			),
+																			child: StudentResultChart(),
 																		),
 																	),
 																	IntrinsicHeight(
@@ -836,7 +421,7 @@ class KetQuaBaiLamState extends State<KetQuaBaiLam> {
 																			child: Row(
 																				children: [
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.home), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -867,10 +452,10 @@ class KetQuaBaiLamState extends State<KetQuaBaiLam> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.exams), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -901,10 +486,10 @@ class KetQuaBaiLamState extends State<KetQuaBaiLam> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.schedule), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -935,10 +520,10 @@ class KetQuaBaiLamState extends State<KetQuaBaiLam> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.documents), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -969,10 +554,10 @@ class KetQuaBaiLamState extends State<KetQuaBaiLam> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.profile), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -1003,7 +588,7 @@ class KetQuaBaiLamState extends State<KetQuaBaiLam> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																				]
 																			),

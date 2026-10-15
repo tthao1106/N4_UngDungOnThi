@@ -1,10 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
+import 'package:ungdungonthi/giaodienhocsinh/dethi/DeThi.dart';
+import 'package:ungdungonthi/giaodienhocsinh/lichhoc/LichHoc.dart';
+import 'package:ungdungonthi/giaodienhocsinh/tailieu_ghichu/TaiLieu.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/CaiDat.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/ChinhSuaThongTinCaNhan.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/DangXuat.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/MonHocCuaToi.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/MucTieuHocTap.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/TaiLieuDaLuu.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/TroGiupPhanHoi.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/TrangChu.dart';
+
 class CaNhan extends StatefulWidget {
 	const CaNhan({super.key});
 	@override
 	CaNhanState createState() => CaNhanState();
 }
 class CaNhanState extends State<CaNhan> {
+	void _navigateTo(Widget screen) {
+		Navigator.push(
+			context,
+			MaterialPageRoute(builder: (context) => screen),
+		);
+	}
+
 	@override
 	Widget build(BuildContext context) {
 		return Scaffold(
@@ -135,13 +155,16 @@ class CaNhanState extends State<CaNhan> {
 																																			margin: const EdgeInsets.only( right: 1),
 																																			width: 18,
 																																			height: 18,
-																																			child: ClipRRect(
-																																				borderRadius: BorderRadius.circular(14),
-																																				child: Image.network(
-																																					"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/2h8qqfqo_expires_30_days.png",
-																																					fit: BoxFit.fill,
+																																			child: InkWell(
+																																				onTap: () => _navigateTo(const ChinhSuaThongTinCaNhan()),
+																																				child: ClipRRect(
+																																					borderRadius: BorderRadius.circular(14),
+																																					child: Image.network(
+																																						"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/2h8qqfqo_expires_30_days.png",
+																																						fit: BoxFit.fill,
+																																					)
 																																				)
-																																			)
+																																			),
 																																		),
 																																	]
 																																),
@@ -266,7 +289,7 @@ class CaNhanState extends State<CaNhan> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () => _navigateTo(const MucTieuHocTap()),
 																						child: IntrinsicHeight(
 																							child: Container(
 																								decoration: BoxDecoration(
@@ -505,11 +528,14 @@ class CaNhanState extends State<CaNhan> {
 																																			fit: BoxFit.fill,
 																																		)
 																																	),
-																																	Text(
-																																		"Thông tin cá nhân",
-																																		style: TextStyle(
-																																			color: Color(0xFF17233C),
-																																			fontSize: 14,
+																																	InkWell(
+																																		onTap: () => _navigateTo(const ChinhSuaThongTinCaNhan()),
+																																		child: Text(
+																																			"Thông tin cá nhân",
+																																			style: TextStyle(
+																																				color: Color(0xFF17233C),
+																																				fontSize: 14,
+																																			),
 																																		),
 																																	),
 																																	Expanded(
@@ -573,11 +599,14 @@ class CaNhanState extends State<CaNhan> {
 																																			fit: BoxFit.fill,
 																																		)
 																																	),
-																																	Text(
-																																		"Môn học của tôi",
-																																		style: TextStyle(
-																																			color: Color(0xFF17233C),
-																																			fontSize: 14,
+																																	InkWell(
+																																		onTap: () => _navigateTo(const MonHocCuaToi()),
+																																		child: Text(
+																																			"Môn học của tôi",
+																																			style: TextStyle(
+																																				color: Color(0xFF17233C),
+																																				fontSize: 14,
+																																			),
 																																		),
 																																	),
 																																	Expanded(
@@ -641,11 +670,14 @@ class CaNhanState extends State<CaNhan> {
 																																			fit: BoxFit.fill,
 																																		)
 																																	),
-																																	Text(
-																																		"Tài liệu đã lưu",
-																																		style: TextStyle(
-																																			color: Color(0xFF17233C),
-																																			fontSize: 14,
+																																	InkWell(
+																																		onTap: () => _navigateTo(const TaiLieuDaLuu()),
+																																		child: Text(
+																																			"Tài liệu đã lưu",
+																																			style: TextStyle(
+																																				color: Color(0xFF17233C),
+																																				fontSize: 14,
+																																			),
 																																		),
 																																	),
 																																	Expanded(
@@ -702,11 +734,14 @@ class CaNhanState extends State<CaNhan> {
 																															fit: BoxFit.fill,
 																														)
 																													),
-																													Text(
-																														"Mục tiêu học tập",
-																														style: TextStyle(
-																															color: Color(0xFF17233C),
-																															fontSize: 14,
+																													InkWell(
+																														onTap: () => _navigateTo(const MucTieuHocTap()),
+																														child: Text(
+																															"Mục tiêu học tập",
+																															style: TextStyle(
+																																color: Color(0xFF17233C),
+																																fontSize: 14,
+																															),
 																														),
 																													),
 																													Expanded(
@@ -770,11 +805,14 @@ class CaNhanState extends State<CaNhan> {
 																																			fit: BoxFit.fill,
 																																		)
 																																	),
-																																	Text(
-																																		"Cài đặt",
-																																		style: TextStyle(
-																																			color: Color(0xFF17233C),
-																																			fontSize: 14,
+																																	InkWell(
+																																		onTap: () => _navigateTo(const CaiDat()),
+																																		child: Text(
+																																			"Cài đặt",
+																																			style: TextStyle(
+																																				color: Color(0xFF17233C),
+																																				fontSize: 14,
+																																			),
 																																		),
 																																	),
 																																	Expanded(
@@ -831,11 +869,14 @@ class CaNhanState extends State<CaNhan> {
 																															fit: BoxFit.fill,
 																														)
 																													),
-																													Text(
-																														"Trợ giúp & Phản hồi",
-																														style: TextStyle(
-																															color: Color(0xFF17233C),
-																															fontSize: 14,
+																													InkWell(
+																														onTap: () => _navigateTo(const TroGiupPhanHoi()),
+																														child: Text(
+																															"Trợ giúp & Phản hồi",
+																															style: TextStyle(
+																																color: Color(0xFF17233C),
+																																fontSize: 14,
+																															),
 																														),
 																													),
 																													Expanded(
@@ -871,11 +912,14 @@ class CaNhanState extends State<CaNhan> {
 																															fit: BoxFit.fill,
 																														)
 																													),
-																													Text(
-																														"Đăng xuất",
-																														style: TextStyle(
-																															color: Color(0xFF17233C),
-																															fontSize: 14,
+																													InkWell(
+																														onTap: () => _navigateTo(const DangXuat()),
+																														child: Text(
+																															"Đăng xuất",
+																															style: TextStyle(
+																																color: Color(0xFF17233C),
+																																fontSize: 14,
+																															),
 																														),
 																													),
 																												]
@@ -897,7 +941,7 @@ class CaNhanState extends State<CaNhan> {
 																			child: Row(
 																				children: [
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.home), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -918,20 +962,23 @@ class CaNhanState extends State<CaNhan> {
 																												)
 																											)
 																										),
-																										Text(
-																											"Trang chủ",
-																											style: TextStyle(
-																												color: Color(0xFF49454F),
-																												fontSize: 12,
+																										InkWell(
+																											onTap: () => _navigateTo(const TrangChu()),
+																											child: Text(
+																												"Trang chủ",
+																												style: TextStyle(
+																													color: Color(0xFF49454F),
+																													fontSize: 12,
+																												),
 																											),
 																										),
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.exams), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -952,20 +999,23 @@ class CaNhanState extends State<CaNhan> {
 																												)
 																											)
 																										),
-																										Text(
-																											"Đề thi",
-																											style: TextStyle(
-																												color: Color(0xFF49454F),
-																												fontSize: 12,
+																										InkWell(
+																											onTap: () => _navigateTo(const DeThi()),
+																											child: Text(
+																												"Đề thi",
+																												style: TextStyle(
+																													color: Color(0xFF49454F),
+																													fontSize: 12,
+																												),
 																											),
 																										),
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.schedule), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -986,20 +1036,23 @@ class CaNhanState extends State<CaNhan> {
 																												)
 																											)
 																										),
-																										Text(
-																											"Lịch học",
-																											style: TextStyle(
-																												color: Color(0xFF49454F),
-																												fontSize: 12,
+																										InkWell(
+																											onTap: () => _navigateTo(const LichHoc()),
+																											child: Text(
+																												"Lịch học",
+																												style: TextStyle(
+																													color: Color(0xFF49454F),
+																													fontSize: 12,
+																												),
 																											),
 																										),
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.documents), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -1020,20 +1073,23 @@ class CaNhanState extends State<CaNhan> {
 																												)
 																											)
 																										),
-																										Text(
-																											"Tài liệu",
-																											style: TextStyle(
-																												color: Color(0xFF49454F),
-																												fontSize: 12,
+																										InkWell(
+																											onTap: () => _navigateTo(const TaiLieu()),
+																											child: Text(
+																												"Tài liệu",
+																												style: TextStyle(
+																													color: Color(0xFF49454F),
+																													fontSize: 12,
+																												),
 																											),
 																										),
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
+																						child: InkWell(onTap: () => navigateToStudentSection(context, StudentSection.profile), child: IntrinsicHeight(
 																							child: Container(
 																								padding: const EdgeInsets.symmetric(vertical: 7),
 																								width: double.infinity,
@@ -1064,7 +1120,7 @@ class CaNhanState extends State<CaNhan> {
 																									]
 																								),
 																							),
-																						),
+																						)),
 																					),
 																				]
 																			),

@@ -333,7 +333,7 @@ class ChinhSuaThongTinCaNhanState extends State<ChinhSuaThongTinCaNhan> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () => Navigator.pop(context),
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
 class GhiChu extends StatefulWidget {
 	const GhiChu({super.key});
 	@override
 	GhiChuState createState() => GhiChuState();
 }
 class GhiChuState extends State<GhiChu> {
+	bool _isPinned = false;
+
 	String textField1 = '';
 	String textField2 = '';
 	String textField3 = '';
@@ -52,13 +55,13 @@ class GhiChuState extends State<GhiChu> {
 																			child: Row(
 																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
 																				children: [
-																					Container(
-																						width: 6,
-																						height: 12,
-																						child: Image.network(
+																					StudentBackButton(
+																						iconWidth: 6,
+																						iconHeight: 12,
+																						icon: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/3delaejb_expires_30_days.png",
 																							fit: BoxFit.fill,
-																						)
+																						),
 																					),
 																					Text(
 																						"Ghi chú",
@@ -92,13 +95,15 @@ class GhiChuState extends State<GhiChu> {
 																			child: Row(
 																				children: [
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () => setState(() => _isPinned = !_isPinned),
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
 																										borderRadius: BorderRadius.circular(8),
-																										color: Color(0xDEFFCDDD),
+																										color: _isPinned
+																											? Color(0xFFFFB4C9)
+																											: Color(0xDEFFCDDD),
 																									),
 																									padding: const EdgeInsets.symmetric(vertical: 2),
 																									margin: const EdgeInsets.only( right: 14),
