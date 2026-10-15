@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
 class TaiLieuDaLuu extends StatefulWidget {
 	const TaiLieuDaLuu({super.key});
 	@override
 	TaiLieuDaLuuState createState() => TaiLieuDaLuuState();
 }
 class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
+	String _selectedType = 'Tất cả';
+
 	@override
 	Widget build(BuildContext context) {
 		return Scaffold(
@@ -49,13 +52,11 @@ class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
 																			child: Row(
 																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
 																				children: [
-																					Container(
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
+																					StudentBackButton(
+																						icon: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/6yrgz13h_expires_30_days.png",
 																							fit: BoxFit.fill,
-																						)
+																						),
 																					),
 																					Text(
 																						"Tài liệu đã lưu",
@@ -161,12 +162,14 @@ class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
 																												children: [
 																													Expanded(
 																														child: InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () => setState(() => _selectedType = 'Tất cả'),
 																															child: IntrinsicHeight(
 																																child: Container(
 																																	decoration: BoxDecoration(
 																																		borderRadius: BorderRadius.circular(8),
-																																		color: Color(0xFFFF3B7D),
+																																		color: _selectedType == 'Tất cả'
+																																			? Color(0xFFFF3B7D)
+																																			: Color(0xFFF1F2F6),
 																																	),
 																																	padding: const EdgeInsets.symmetric(vertical: 10),
 																																	margin: const EdgeInsets.only( right: 9),
@@ -176,7 +179,9 @@ class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
 																																			Text(
 																																				"Tất cả",
 																																				style: TextStyle(
-																																					color: Color(0xFFFFFFFF),
+																																					color: _selectedType == 'Tất cả'
+																																						? Color(0xFFFFFFFF)
+																																						: Color(0xFF667085),
 																																					fontSize: 16,
 																																					fontWeight: FontWeight.bold,
 																																				),
@@ -189,12 +194,14 @@ class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
 																													),
 																													Expanded(
 																														child: InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () => setState(() => _selectedType = 'PDF'),
 																															child: IntrinsicHeight(
 																																child: Container(
 																																	decoration: BoxDecoration(
 																																		borderRadius: BorderRadius.circular(8),
-																																		color: Color(0xFFF1F2F6),
+																																		color: _selectedType == 'PDF'
+																																			? Color(0xFFFF3B7D)
+																																			: Color(0xFFF1F2F6),
 																																	),
 																																	padding: const EdgeInsets.symmetric(vertical: 10),
 																																	margin: const EdgeInsets.only( right: 8),
@@ -204,7 +211,9 @@ class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
 																																			Text(
 																																				"PDF",
 																																				style: TextStyle(
-																																					color: Color(0xFF667085),
+																																					color: _selectedType == 'PDF'
+																																						? Color(0xFFFFFFFF)
+																																						: Color(0xFF667085),
 																																					fontSize: 16,
 																																					fontWeight: FontWeight.bold,
 																																				),
@@ -217,12 +226,14 @@ class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
 																													),
 																													Expanded(
 																														child: InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () => setState(() => _selectedType = 'DOC'),
 																															child: IntrinsicHeight(
 																																child: Container(
 																																	decoration: BoxDecoration(
 																																		borderRadius: BorderRadius.circular(8),
-																																		color: Color(0xFFF1F2F6),
+																																		color: _selectedType == 'DOC'
+																																			? Color(0xFFFF3B7D)
+																																			: Color(0xFFF1F2F6),
 																																	),
 																																	padding: const EdgeInsets.symmetric(vertical: 10),
 																																	margin: const EdgeInsets.only( right: 9),
@@ -232,7 +243,9 @@ class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
 																																			Text(
 																																				"DOC",
 																																				style: TextStyle(
-																																					color: Color(0xFF667085),
+																																					color: _selectedType == 'DOC'
+																																						? Color(0xFFFFFFFF)
+																																						: Color(0xFF667085),
 																																					fontSize: 16,
 																																					fontWeight: FontWeight.bold,
 																																				),
@@ -245,12 +258,14 @@ class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
 																													),
 																													Expanded(
 																														child: InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: () => setState(() => _selectedType = 'Hình ảnh'),
 																															child: IntrinsicHeight(
 																																child: Container(
 																																	decoration: BoxDecoration(
 																																		borderRadius: BorderRadius.circular(8),
-																																		color: Color(0xFFF1F2F6),
+																																		color: _selectedType == 'Hình ảnh'
+																																			? Color(0xFFFF3B7D)
+																																			: Color(0xFFF1F2F6),
 																																	),
 																																	padding: const EdgeInsets.symmetric(vertical: 10),
 																																	width: double.infinity,
@@ -259,7 +274,9 @@ class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
 																																			Text(
 																																				"Hình ảnh",
 																																				style: TextStyle(
-																																					color: Color(0xFF667085),
+																																					color: _selectedType == 'Hình ảnh'
+																																						? Color(0xFFFFFFFF)
+																																						: Color(0xFF667085),
 																																					fontSize: 16,
 																																					fontWeight: FontWeight.bold,
 																																				),

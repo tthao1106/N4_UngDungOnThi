@@ -8,6 +8,24 @@ class TrangDapAnState extends State<TrangDapAn> {
 	String textField1 = '';
 	String textField2 = '';
 	String textField3 = '';
+	String? _selectedOption = 'C';
+
+	void _showAnswer() {
+		showDialog<void>(
+			context: context,
+			builder: (context) => AlertDialog(
+				title: const Text('Đáp án'),
+				content: const Text('Đáp án đúng là B: (0;2).'),
+				actions: [
+					TextButton(
+						onPressed: () => Navigator.pop(context),
+						child: const Text('Đóng'),
+					),
+				],
+			),
+		);
+	}
+
 	@override
 	Widget build(BuildContext context) {
 		return Scaffold(
@@ -138,7 +156,9 @@ class TrangDapAnState extends State<TrangDapAn> {
 																													child: Row(
 																														children: [
 																															InkWell(
-																																onTap: () { print('Pressed'); },
+																																onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+																																	const SnackBar(content: Text('Mức độ câu hỏi: Nhận biết.')),
+																																),
 																																child: IntrinsicWidth(
 																																	child: IntrinsicHeight(
 																																		child: Container(
@@ -386,13 +406,15 @@ class TrangDapAnState extends State<TrangDapAn> {
 																													child: Row(
 																														children: [
 																															InkWell(
-																																onTap: () { print('Pressed'); },
+																																onTap: () => setState(() => _selectedOption = 'C'),
 																																child: IntrinsicWidth(
 																																	child: IntrinsicHeight(
 																																		child: Container(
 																																			decoration: BoxDecoration(
 																																				borderRadius: BorderRadius.circular(12),
-																																				color: Color(0xFFFF3030),
+																																				color: _selectedOption == 'C'
+																																					? Color(0xFFFF3030)
+																																					: Color(0xFFEEF0FF),
 																																			),
 																																			padding: const EdgeInsets.only( top: 7, bottom: 7, left: 16, right: 16),
 																																			margin: const EdgeInsets.only( left: 15, right: 25),
@@ -561,7 +583,7 @@ class TrangDapAnState extends State<TrangDapAn> {
 																								child: Row(
 																									children: [
 																										InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () => Navigator.maybePop(context),
 																											child: IntrinsicWidth(
 																												child: IntrinsicHeight(
 																													child: Container(
@@ -593,7 +615,7 @@ class TrangDapAnState extends State<TrangDapAn> {
 																										),
 																										Expanded(
 																											child: InkWell(
-																												onTap: () { print('Pressed'); },
+																												onTap: _showAnswer,
 																												child: IntrinsicHeight(
 																													child: Container(
 																														decoration: BoxDecoration(

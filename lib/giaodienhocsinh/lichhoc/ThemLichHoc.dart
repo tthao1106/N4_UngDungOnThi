@@ -76,7 +76,7 @@ class ThemLichHocState extends State<ThemLichHoc> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () => Navigator.pop(context),
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -88,14 +88,19 @@ class ThemLichHocState extends State<ThemLichHoc> {
 																									child: Column(
 																										crossAxisAlignment: CrossAxisAlignment.start,
 																										children: [
-																											Container(
-																												width: 33,
-																												height: 33,
-																												child: Image.network(
-																													"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/bvkjmntm_expires_30_days.png",
+																											InkWell(
+																												onTap: () {
+																													Navigator.pop(context);
+																												},
+																												child: Container(
+																													width: 24,
+																													height: 24,
+																													child: Image.network(
+																													"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/huxnqvi1_expires_30_days.png",
 																													fit: BoxFit.fill,
-																												)
-																											),
+																													),
+																												),
+																												),
 																										]
 																									),
 																								),

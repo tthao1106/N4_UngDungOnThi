@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/taptrung/PhienHoc.dart';
+import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
+
 class TaoPhienHoc extends StatefulWidget {
 	const TaoPhienHoc({super.key});
 	@override
 	TaoPhienHocState createState() => TaoPhienHocState();
 }
 class TaoPhienHocState extends State<TaoPhienHoc> {
+	int _selectedDuration = 25;
+	bool _isCountdown = true;
+
 	@override
 	Widget build(BuildContext context) {
 		return Scaffold(
@@ -35,13 +41,13 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
 															child: Row(
 																children: [
 																	Container(
-																		margin: const EdgeInsets.only( left: 20, right: 10),
-																		width: 24,
-																		height: 24,
-																		child: Image.network(
+																		margin: const EdgeInsets.only(left: 20, right: 10),
+																		child: StudentBackButton(
+																			icon: Image.network(
 																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/5ps6a3YicO/hau68j0x_expires_30_days.png",
 																			fit: BoxFit.fill,
-																		)
+																			),
+																		),
 																	),
 																	Text(
 																		"Tạo phiên học",
@@ -130,12 +136,14 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
 																				children: [
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () => setState(() => _selectedDuration = 15),
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
 																										borderRadius: BorderRadius.circular(10),
-																										color: Color(0xFFFFFFFF),
+																										color: _selectedDuration == 15
+																											? Color(0xFFDDF4F4)
+																											: Color(0xFFFFFFFF),
 																									),
 																									padding: const EdgeInsets.symmetric(vertical: 16),
 																									margin: const EdgeInsets.only( right: 8),
@@ -157,12 +165,14 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () => setState(() => _selectedDuration = 25),
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
 																										borderRadius: BorderRadius.circular(10),
-																										color: Color(0xFFFFFFFF),
+																										color: _selectedDuration == 25
+																											? Color(0xFFDDF4F4)
+																											: Color(0xFFFFFFFF),
 																									),
 																									padding: const EdgeInsets.symmetric(vertical: 16),
 																									width: double.infinity,
@@ -192,12 +202,14 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
 																				children: [
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () => setState(() => _selectedDuration = 45),
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
 																										borderRadius: BorderRadius.circular(10),
-																										color: Color(0xFFFFFFFF),
+																										color: _selectedDuration == 45
+																											? Color(0xFFDDF4F4)
+																											: Color(0xFFFFFFFF),
 																									),
 																									padding: const EdgeInsets.symmetric(vertical: 16),
 																									margin: const EdgeInsets.only( right: 9),
@@ -219,12 +231,14 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () => setState(() => _selectedDuration = 60),
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
 																										borderRadius: BorderRadius.circular(10),
-																										color: Color(0xFFFFFFFF),
+																										color: _selectedDuration == 60
+																											? Color(0xFFDDF4F4)
+																											: Color(0xFFFFFFFF),
 																									),
 																									padding: const EdgeInsets.symmetric(vertical: 16),
 																									width: double.infinity,
@@ -270,7 +284,7 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
 																children: [
 																	Expanded(
 																		child: InkWell(
-																			onTap: () { print('Pressed'); },
+																			onTap: () => setState(() => _isCountdown = true),
 																			child: IntrinsicHeight(
 																				child: Container(
 																					decoration: BoxDecoration(
@@ -279,7 +293,9 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
 																							width: 1,
 																						),
 																						borderRadius: BorderRadius.circular(10),
-																						color: Color(0xFFFFFFFF),
+																						color: _isCountdown
+																							? Color(0xFFDDF4F4)
+																							: Color(0xFFFFFFFF),
 																					),
 																					padding: const EdgeInsets.symmetric(vertical: 18),
 																					margin: const EdgeInsets.only( right: 9),
@@ -302,7 +318,7 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
 																	),
 																	Expanded(
 																		child: InkWell(
-																			onTap: () { print('Pressed'); },
+																			onTap: () => setState(() => _isCountdown = false),
 																			child: IntrinsicHeight(
 																				child: Container(
 																					decoration: BoxDecoration(
@@ -311,7 +327,9 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
 																							width: 1,
 																						),
 																						borderRadius: BorderRadius.circular(10),
-																						color: Color(0xFFFFFFFF),
+																						color: !_isCountdown
+																							? Color(0xFFDDF4F4)
+																							: Color(0xFFFFFFFF),
 																					),
 																					padding: const EdgeInsets.symmetric(vertical: 18),
 																					width: double.infinity,
@@ -336,7 +354,14 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
 														),
 													),
 													InkWell(
-														onTap: () { print('Pressed'); },
+														onTap: () {
+															Navigator.push(
+																context,
+																MaterialPageRoute(
+																	builder: (context) => const PhienHoc(),
+																),
+															);
+														},
 														child: IntrinsicHeight(
 															child: Container(
 																decoration: BoxDecoration(

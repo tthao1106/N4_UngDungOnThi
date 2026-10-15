@@ -1,4 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/dethi/LamBaiThi1.dart';
+import 'package:ungdungonthi/giaodienhocsinh/dethi/LamBaiThi2.dart';
+import 'package:ungdungonthi/giaodienhocsinh/dethi/KetQuaBaiLam.dart';
+
 class LamBaiThi3 extends StatefulWidget {
 	const LamBaiThi3({super.key});
 	@override
@@ -58,14 +62,19 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																			child: Row(
 																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
 																				children: [
-																					Container(
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
-																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/f4vex3lr_expires_30_days.png",
-																							fit: BoxFit.fill,
-																						)
-																					),
+																					InkWell(
+																								onTap: () {
+																									Navigator.pop(context);
+																								},
+																								child: Container(
+																									width: 24,
+																									height: 24,
+																									child: Image.network(
+																									"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/f4vex3lr_expires_30_days.png",
+																									fit: BoxFit.fill,
+																									),
+																								),
+																								),
 																					Text(
 																						"Làm Đề",
 																						style: TextStyle(
@@ -140,7 +149,12 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () { Navigator.push(
+																																context,
+																																MaterialPageRoute(
+																																	builder: (context) => const KetQuaBaiLam(),
+																																	),
+																																); },
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -473,12 +487,17 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																								child: Column(
 																									crossAxisAlignment: CrossAxisAlignment.start,
 																									children: [
-																										Text(
+																										InkWell(
+																										onTap: () {
+																											Navigator.pop(context);
+																										},
+																										child: Text(
 																											"👈  Câu trước",
 																											style: TextStyle(
-																												color: Color(0xFFA9A9A9),
-																												fontSize: 16,
-																												fontWeight: FontWeight.bold,
+																											color: Color(0xFFA9A9A9),
+																											fontSize: 16,
+																											fontWeight: FontWeight.bold,
+																												),
 																											),
 																										),
 																									]
@@ -488,7 +507,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -534,7 +553,12 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																								children: [
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(
+                                                                                                                                context,
+                                                                                                                                MaterialPageRoute(
+                                                                                                                                    builder: (context) => const LamBaiThi1(),
+                                                                                                                                    ),
+                                                                                                                                ); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -560,6 +584,13 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																										),
 																									),
 																									Expanded(
+																										child: InkWell(
+																											onTap: () { Navigator.push(
+                                                                                                                                context,
+                                                                                                                                MaterialPageRoute(
+                                                                                                                                    builder: (context) => const LamBaiThi2(),
+                                                                                                                                    ),
+                                                                                                                                ); },
 																										child: IntrinsicWidth(
 																											child: IntrinsicHeight(
 																												child: Container(
@@ -598,9 +629,10 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																											),
 																										),
 																									),
+																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -627,7 +659,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -654,7 +686,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -681,7 +713,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -708,7 +740,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -735,7 +767,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -771,7 +803,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																								children: [
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -798,7 +830,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -825,7 +857,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -852,7 +884,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -879,7 +911,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -906,7 +938,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -933,7 +965,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -960,7 +992,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -995,7 +1027,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																								children: [
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -1022,7 +1054,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -1049,7 +1081,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -1076,7 +1108,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -1103,7 +1135,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -1130,7 +1162,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -1157,7 +1189,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -1184,7 +1216,7 @@ class _LamBaiThi3State extends State<LamBaiThi3> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const LamBaiThi2())); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
