@@ -40,6 +40,11 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
+                                    InkWell(
+                                      onTap: () {
+                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const DashboardIPhone13145()));
+                                      },
+                                      child: 
 																		Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
@@ -49,6 +54,7 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																				fit: BoxFit.fill,
 																			)
 																		),
+                                    ),
 																		Text(
 																			"Quản lý",
 																			style: TextStyle(
@@ -89,6 +95,11 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																								child: Column(
 																									crossAxisAlignment: CrossAxisAlignment.start,
 																									children: [
+                                                    InkWell(
+                                                      onTap: (){
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone13149()));
+                                                      },
+                                                    child:
 																										Container(
 																											margin: const EdgeInsets.only( bottom: 2),
 																											child: Text(
@@ -100,6 +111,7 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																												),
 																											),
 																										),
+                                                    ),
 																										Text(
 																											"1.284 tài khoản",
 																											style: TextStyle(
@@ -107,8 +119,10 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																												fontSize: 12,
 																											),
 																										),
+                                                    
 																									]
 																								),
+                                              
 																							),
 																						),
 																					),
@@ -254,7 +268,11 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																								child: Column(
 																									crossAxisAlignment: CrossAxisAlignment.start,
 																									children: [
-																										Container(
+                                                    InkWell(
+                                                      onTap: (){
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const De01DanhSachDeThi()));
+                                                      },
+																										child: Container(
 																											margin: const EdgeInsets.only( bottom: 2),
 																											child: Text(
 																												"Đề ôn / thi",
@@ -265,6 +283,7 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																												),
 																											),
 																										),
+                                                    ),
 																										Text(
 																											"42 đề",
 																											style: TextStyle(

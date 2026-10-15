@@ -32,6 +32,11 @@ class DanhMuc01TongQuanState extends State<DanhMuc01TongQuan> {
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
+                                    InkWell(
+                                      onTap: (){
+                                        Navigator.pop(context);
+                                      },
+                                      child: 
 																		Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
@@ -41,6 +46,7 @@ class DanhMuc01TongQuanState extends State<DanhMuc01TongQuan> {
 																				fit: BoxFit.fill,
 																			)
 																		),
+                                    ),
 																		Text(
 																			"Danh mục hệ thống",
 																			style: TextStyle(
@@ -520,76 +526,7 @@ class DanhMuc01TongQuanState extends State<DanhMuc01TongQuan> {
 															),
 														),
 													),
-													IntrinsicHeight(
-														child: Container(
-															color: Color(0xFFD8EFF4),
-															padding: const EdgeInsets.only( top: 14, bottom: 14, left: 21, right: 21),
-															width: double.infinity,
-															child: Row(
-																children: [
-																	Container(
-																		margin: const EdgeInsets.only( right: 41),
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/wy2akdf6_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Container(
-																		width: 25,
-																		height: 25,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/ja6fj7qt_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/lip7z4pc_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/4jj3cps7_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/lb14tf0r_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																]
-															),
-														),
-													),
+													
 												],
 											)
 										),

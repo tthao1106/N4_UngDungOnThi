@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/ontap/TrangTracNghiem.dart';
+
 class LoTrinhHocTap extends StatefulWidget {
 	const LoTrinhHocTap({super.key});
 	@override
@@ -33,15 +35,20 @@ class LoTrinhHocTapState extends State<LoTrinhHocTap> {
 															width: double.infinity,
 															child: Row(
 																children: [
-																	Container(
-																		margin: const EdgeInsets.only( left: 20, right: 10),
-																		width: 24,
-																		height: 24,
-																		child: Image.network(
+																	InkWell(
+																		onTap: () {
+																			Navigator.pop(context);
+																		},
+																		child: Container(
+																			margin: const EdgeInsets.only(left: 20, right: 10),
+																			width: 24,
+																			height: 24,
+																			child: Image.network(
 																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/5ps6a3YicO/4u18kgd5_expires_30_days.png",
 																			fit: BoxFit.fill,
-																		)
-																	),
+																			),
+																		),
+																		),
 																	Text(
 																		"Lộ trình học tập",
 																		style: TextStyle(
@@ -617,7 +624,14 @@ class LoTrinhHocTapState extends State<LoTrinhHocTap> {
 																									),
 																								),
 																								InkWell(
-																									onTap: () { print('Pressed'); },
+																									onTap: () {
+																										Navigator.push(
+																											context,
+																											MaterialPageRoute(
+																												builder: (context) => const TrangTracNghiem(),
+																											),
+																										);
+																									},
 																									child: IntrinsicWidth(
 																										child: IntrinsicHeight(
 																											child: Container(

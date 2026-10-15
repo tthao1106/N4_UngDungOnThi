@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
 class MonHocCuaToi extends StatefulWidget {
 	const MonHocCuaToi({super.key});
 	@override
 	MonHocCuaToiState createState() => MonHocCuaToiState();
 }
 class MonHocCuaToiState extends State<MonHocCuaToi> {
+	bool _showCompleted = false;
+
 	@override
 	Widget build(BuildContext context) {
 		return Scaffold(
@@ -49,13 +52,11 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
 																			child: Row(
 																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
 																				children: [
-																					Container(
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
+																					StudentBackButton(
+																						icon: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/i54fgvbx_expires_30_days.png",
 																							fit: BoxFit.fill,
-																						)
+																						),
 																					),
 																					Text(
 																						"Môn học của tôi",
@@ -92,12 +93,14 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
 																								children: [
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () => setState(() => _showCompleted = false),
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
 																														borderRadius: BorderRadius.circular(8),
-																														color: Color(0xFFFF3B7D),
+																														color: _showCompleted
+																															? Color(0xFFF1F2F6)
+																															: Color(0xFFFF3B7D),
 																													),
 																													padding: const EdgeInsets.symmetric(vertical: 9),
 																													margin: const EdgeInsets.only( right: 8),
@@ -120,12 +123,14 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () => setState(() => _showCompleted = true),
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
 																														borderRadius: BorderRadius.circular(8),
-																														color: Color(0xFFF1F2F6),
+																														color: _showCompleted
+																															? Color(0xFFFF3B7D)
+																															: Color(0xFFF1F2F6),
 																													),
 																													padding: const EdgeInsets.symmetric(vertical: 9),
 																													width: double.infinity,
@@ -134,7 +139,9 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
 																															Text(
 																																"Đã hoàn thành",
 																																style: TextStyle(
-																																	color: Color(0xFF667085),
+																																	color: _showCompleted
+																																		? Color(0xFFFFFFFF)
+																																		: Color(0xFF667085),
 																																	fontSize: 17,
 																																),
 																															),

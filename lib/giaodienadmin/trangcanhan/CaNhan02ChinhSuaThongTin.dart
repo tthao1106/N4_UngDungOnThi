@@ -36,6 +36,11 @@ class CaNhan02ChinhSuaThongTinState extends State<CaNhan02ChinhSuaThongTin> {
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
+                                    InkWell(
+                                      onTap: (){
+                                        Navigator.pop(context);
+                                      },
+                                    child:
 																		Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
@@ -45,6 +50,7 @@ class CaNhan02ChinhSuaThongTinState extends State<CaNhan02ChinhSuaThongTin> {
 																				fit: BoxFit.fill,
 																			)
 																		),
+                                    ),
 																		Text(
 																			"Thông tin cá nhân",
 																			style: TextStyle(
@@ -280,7 +286,9 @@ class CaNhan02ChinhSuaThongTinState extends State<CaNhan02ChinhSuaThongTin> {
 																		child: SizedBox(),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { 
+                                      Navigator.pop(context);
+                                    },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -306,7 +314,9 @@ class CaNhan02ChinhSuaThongTinState extends State<CaNhan02ChinhSuaThongTin> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { 
+                                      Navigator.pop(context);
+                                    },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

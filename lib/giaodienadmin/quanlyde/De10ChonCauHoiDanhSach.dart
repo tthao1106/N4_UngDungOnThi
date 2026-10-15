@@ -1,9 +1,50 @@
 import 'package:flutter/material.dart';
-class De10ChonCauHoiDanhSach extends StatefulWidget {
-	const De10ChonCauHoiDanhSach({super.key});
-	@override
-	De10ChonCauHoiDanhSachState createState() => De10ChonCauHoiDanhSachState();
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De08SoanDeChiTietPhanII.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De15TaoDeBuoc4XemLai.dart';
+
+const _blue = Color(0xFF144497);
+const _navy = Color(0xFF072C56);
+const _grey = Color(0xFF6B7280);
+const _base = 'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/';
+
+Widget _img(String file, double size, {double radius = 0}) => SizedBox(
+      width: size,
+      height: size,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.network('$_base$file', fit: BoxFit.fill),
+      ),
+    );
+
+/// Dữ liệu một câu hỏi trong ngân hàng
+class _Question {
+  final String code, text;
+  final String? quickIcon; // biểu tượng "Xem nhanh"
+  final String? usedNote; // ghi chú nếu câu đã có trong đề
+  const _Question(this.code, this.text, {this.quickIcon, this.usedNote});
+  bool get enabled => usedNote == null;
 }
+
+const _questions = [
+  _Question('#Q-0112', 'Cho hàm số y = x⁴ − 4x² + 1. Xét tính đúng sai của các mệnh đề sau.',
+      quickIcon: 'v2vm2g7i_expires_30_days.png'),
+  _Question('#Q-0105', 'Cho hàm số y = (2x + 1)/(x − 1). Xét tính đúng sai của các mệnh đề sau.',
+      quickIcon: 'hbd4zh76_expires_30_days.png'),
+  _Question('#Q-0099', 'Cho hàm số y = x³ + 3x² − 9x + 5. Xét tính đúng sai của các mệnh đề sau.',
+      quickIcon: '2sk8mzqp_expires_30_days.png'),
+  _Question('#Q-0148', 'Cho hàm số f(x) = x³ − 3x. Xét tính đúng sai của các mệnh đề sau.',
+      usedNote: 'Đã có trong đề · Câu 13'),
+];
+
+const _levels = ['Tất cả', 'Nhận biết', 'Thông hiểu', 'Vận dụng'];
+
+class De10ChonCauHoiDanhSach extends StatefulWidget {
+  const De10ChonCauHoiDanhSach({super.key});
+
+  @override
+  De10ChonCauHoiDanhSachState createState() => De10ChonCauHoiDanhSachState();
+}
+
 class De10ChonCauHoiDanhSachState extends State<De10ChonCauHoiDanhSach> {
 	String textField1 = '';
 	@override

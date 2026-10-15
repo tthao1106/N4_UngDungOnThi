@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131412.dart';
 class TaiKhoanIPhone131418 extends StatefulWidget {
 	const TaiKhoanIPhone131418({super.key});
 	@override
@@ -43,6 +44,11 @@ class TaiKhoanIPhone131418State extends State<TaiKhoanIPhone131418> {
 																				child: Row(
 																					crossAxisAlignment: CrossAxisAlignment.start,
 																					children: [
+                                            InkWell(
+                                              onTap: (){
+                                                Navigator.pop(context);
+                                              },
+                                              child: 
 																						Container(
 																							margin: const EdgeInsets.only( right: 11),
 																							width: 35,
@@ -52,6 +58,8 @@ class TaiKhoanIPhone131418State extends State<TaiKhoanIPhone131418> {
 																								fit: BoxFit.fill,
 																							)
 																						),
+                                            ),
+                                            Expanded(child: 
 																						Container(
 																							margin: const EdgeInsets.only( top: 3, right: 11),
 																							child: Text(
@@ -63,6 +71,7 @@ class TaiKhoanIPhone131418State extends State<TaiKhoanIPhone131418> {
 																								),
 																							),
 																						),
+                                            ),
 																						Container(
 																							width: 35,
 																							height: 35,
@@ -460,7 +469,9 @@ class TaiKhoanIPhone131418State extends State<TaiKhoanIPhone131418> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { 
+                                      Navigator.push(context, MaterialPageRoute(builder: (context)=> const TaiKhoanIPhone131412()));
+                                     },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(

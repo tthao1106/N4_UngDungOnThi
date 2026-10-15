@@ -1,9 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De05TaoDeBuoc2CauTrucToan .dart';
+
+const _blue = Color(0xFF144497);
+const _navy = Color(0xFF072C56);
+const _grey = Color(0xFF6B7280);
+const _fieldBg = Color(0x40D9D9D9);
+const _base = 'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/';
+
+Widget _img(String file, double size, {double radius = 0}) => SizedBox(
+      width: size,
+      height: size,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.network('$_base$file', fit: BoxFit.fill),
+      ),
+    );
+
 class De04TaoDeBuoc1ThongTin extends StatefulWidget {
-	const De04TaoDeBuoc1ThongTin({super.key});
-	@override
-	De04TaoDeBuoc1ThongTinState createState() => De04TaoDeBuoc1ThongTinState();
+  const De04TaoDeBuoc1ThongTin({super.key});
+
+  @override
+  De04TaoDeBuoc1ThongTinState createState() => De04TaoDeBuoc1ThongTinState();
 }
+
 class De04TaoDeBuoc1ThongTinState extends State<De04TaoDeBuoc1ThongTin> {
 	String textField1 = '';
 	String textField2 = '';

@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/lichhoc/LichHoc.dart';
+import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
+
 class ChiTietThongBao extends StatefulWidget {
 	const ChiTietThongBao({super.key});
 	@override
 	ChiTietThongBaoState createState() => ChiTietThongBaoState();
 }
 class ChiTietThongBaoState extends State<ChiTietThongBao> {
+	bool _isRead = false;
+
+	void _openSchedule() {
+		Navigator.push(
+			context,
+			MaterialPageRoute(builder: (context) => const LichHoc()),
+		);
+	}
+
 	@override
 	Widget build(BuildContext context) {
 		return Scaffold(
@@ -49,13 +61,11 @@ class ChiTietThongBaoState extends State<ChiTietThongBao> {
 																			child: Row(
 																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
 																				children: [
-																					Container(
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
+																					StudentBackButton(
+																						icon: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/v0dqoyyg_expires_30_days.png",
 																							fit: BoxFit.fill,
-																						)
+																						),
 																					),
 																					Text(
 																						"Chi tiết thông báo",
@@ -123,7 +133,7 @@ class ChiTietThongBaoState extends State<ChiTietThongBao> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: _openSchedule,
 																						child: IntrinsicHeight(
 																							child: Container(
 																								decoration: BoxDecoration(
@@ -330,7 +340,7 @@ class ChiTietThongBaoState extends State<ChiTietThongBao> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: _openSchedule,
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -356,7 +366,7 @@ class ChiTietThongBaoState extends State<ChiTietThongBao> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () => setState(() => _isRead = true),
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -369,7 +379,7 @@ class ChiTietThongBaoState extends State<ChiTietThongBao> {
 																				child: Column(
 																					children: [
 																						Text(
-																							"Đánh dấu đã đọc",
+																							_isRead ? "Đã đọc" : "Đánh dấu đã đọc",
 																							style: TextStyle(
 																								color: Color(0xFF0A23DF),
 																								fontSize: 20,

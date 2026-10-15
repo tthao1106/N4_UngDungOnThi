@@ -1,9 +1,126 @@
 import 'package:flutter/material.dart';
-class De01DanhSachDeThi extends StatefulWidget {
-	const De01DanhSachDeThi({super.key});
-	@override
-	De01DanhSachDeThiState createState() => De01DanhSachDeThiState();
+import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardMenuMoRong.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De02BoLocDeThi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De04TaoDeBuoc1ThongTin.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe01TongQuan.dart';
+import 'package:ungdungonthi/giaodienadmin/trangcanhan/CaNhan01HoSo.dart';
+
+const _blue = Color(0xFF144497);
+const _navy = Color(0xFF072C56);
+const _green = Color(0xFF168763);
+const _grey = Color(0xFF6B7280);
+const _base =
+    'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/';
+
+/// Dữ liệu một thẻ đề thi
+class _Exam {
+  final String subject, type, status, title, info, date, icon;
+  final Color bg, tagBg, tagFg, statusColor;
+  final bool outlinedType;
+  const _Exam({
+    required this.subject,
+    required this.type,
+    required this.status,
+    required this.title,
+    required this.info,
+    required this.date,
+    required this.icon,
+    required this.bg,
+    required this.tagBg,
+    required this.tagFg,
+    required this.statusColor,
+    this.outlinedType = false,
+  });
 }
+
+const _exams = [
+  _Exam(
+    subject: 'Toán',
+    type: 'Đề thi',
+    status: 'Đã xuất bản',
+    title: 'Đề thi thử THPT 2026 – Toán (Đề 01)',
+    info: '22 câu · 90 phút · 10,0 điểm',
+    date: 'Cập nhật 05/10/2026',
+    icon: 'z3rzruzj_expires_30_days.png',
+    bg: Color(0xFFF8EDED),
+    tagBg: Color(0xFFF8D7D3),
+    tagFg: Color(0xFFB42318),
+    statusColor: _green,
+  ),
+  _Exam(
+    subject: 'Ngữ văn',
+    type: 'Đề thi',
+    status: 'Đã xuất bản',
+    title: 'Đề thi thử THPT 2026 – Ngữ văn (Đề 01)',
+    info: '2 phần · 120 phút · 10,0 điểm',
+    date: 'Cập nhật 03/10/2026',
+    icon: 'qe4jtk7l_expires_30_days.png',
+    bg: Color(0xFFDFF0DC),
+    tagBg: Color(0xFFD4E8D1),
+    tagFg: _green,
+    statusColor: _green,
+  ),
+  _Exam(
+    subject: 'Vật lí',
+    type: 'Đề ôn',
+    status: 'Bản nháp',
+    title: 'Đề ôn Vật lí – Dao động cơ',
+    info: 'Đã chọn 19/28 câu · 50 phút',
+    date: 'Cập nhật 02/10/2026',
+    icon: 'qc9q8cwk_expires_30_days.png',
+    bg: Color(0xFFF6E4F6),
+    tagBg: Color(0xFFF6E4F6),
+    tagFg: Color(0xFF86198F),
+    statusColor: _grey,
+    outlinedType: true,
+  ),
+  _Exam(
+    subject: 'Tiếng Anh',
+    type: 'Đề thi',
+    status: 'Đã xuất bản',
+    title: 'Đề thi thử THPT 2026 – Tiếng Anh (Đề 02)',
+    info: '40 câu · 50 phút · 10,0 điểm',
+    date: 'Cập nhật 28/09/2026',
+    icon: 'w843kgcj_expires_30_days.png',
+    bg: Color(0xFFFDF7D6),
+    tagBg: Color(0xFFFDE8CF),
+    tagFg: Color(0xFFB45309),
+    statusColor: _green,
+  ),
+];
+
+const _filters = ['Tất cả', 'Đề thi', 'Đề ôn', 'Bản nháp'];
+
+const _navIcons = [
+  
+  Icons.home,
+  Icons.format_list_bulleted,
+  Icons.book,
+  Icons.bar_chart,
+  Icons.person
+];
+
+Widget _img(IconData icon, double size, {double radius=0, VoidCallback? onTap,}) => SizedBox (
+  width: size, 
+  height: size,
+  child: IconButton(
+    onPressed: onTap,
+    icon: Icon(icon),
+    iconSize: size*0.7,
+    padding: EdgeInsets.zero,
+    constraints: const BoxConstraints(),
+  )
+  
+);
+
+class De01DanhSachDeThi extends StatefulWidget {
+  const De01DanhSachDeThi({super.key});
+
+  @override
+  De01DanhSachDeThiState createState() => De01DanhSachDeThiState();
+}
+
 class De01DanhSachDeThiState extends State<De01DanhSachDeThi> {
 	String textField1 = '';
 	@override

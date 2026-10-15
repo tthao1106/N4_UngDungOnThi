@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/dethi/LamBaiThi1.dart';
 import 'package:ungdungonthi/giaodienhocsinh/dethi/LamBaiThi3.dart';
@@ -13,6 +14,15 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
   String textField1 = '';
   String textField2 = '';
   String textField3 = '';
+
+  void _showQuestionUnavailable(int questionNumber) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Câu $questionNumber chưa có màn hình nội dung.'),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -65,12 +75,17 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          Container(
-                                            width: 24,
-                                            height: 24,
-                                            child: Image.network(
-                                              "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/rb3rp24e_expires_30_days.png",
-                                              fit: BoxFit.fill,
+                                          InkWell(
+                                            onTap: () {
+                                              Navigator.pop(context);
+                                            },
+                                            child: Container(
+                                              width: 24,
+                                              height: 24,
+                                              child: Image.network(
+                                                "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/rb3rp24e_expires_30_days.png",
+                                                fit: BoxFit.fill,
+                                              ),
                                             ),
                                           ),
                                           Text(
@@ -715,7 +730,13 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        Navigator.push(
+                                                                                                                                context,
+                                                                                                                                MaterialPageRoute(
+                                                                                                                                    builder: (context) => const LamBaiThi1(),
+                                                                                                                                    ),
+                                                                                                                                );
+
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -822,7 +843,13 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        Navigator.push(
+                                                                                                                                context,
+                                                                                                                                MaterialPageRoute(
+                                                                                                                                    builder: (context) => const LamBaiThi3(),
+                                                                                                                                    ),
+                                                                                                                                );
+
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -865,7 +892,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(4);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -908,7 +935,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(5);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -951,7 +978,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(6);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -994,7 +1021,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(7);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1037,7 +1064,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(8);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1088,7 +1115,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(9);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1131,7 +1158,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(10);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1174,7 +1201,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(11);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1217,7 +1244,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(12);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1260,7 +1287,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(13);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1303,7 +1330,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(14);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1346,7 +1373,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(15);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1389,7 +1416,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(16);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1437,7 +1464,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(17);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1480,7 +1507,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(18);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1523,7 +1550,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(19);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1566,7 +1593,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(20);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1609,7 +1636,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(21);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1652,7 +1679,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(22);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1695,7 +1722,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(23);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(
@@ -1738,7 +1765,7 @@ class _LamBaiThi2State extends State<LamBaiThi2> {
                                                   Expanded(
                                                     child: InkWell(
                                                       onTap: () {
-                                                        print('Pressed');
+                                                        _showQuestionUnavailable(24);
                                                       },
                                                       child: IntrinsicHeight(
                                                         child: Container(

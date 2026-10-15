@@ -1,8 +1,32 @@
 import 'package:flutter/material.dart';
-class De06TaoDeBuoc2CauTrucNguVan  extends StatefulWidget {
-	const De06TaoDeBuoc2CauTrucNguVan ({super.key});
-	@override
-	De06TaoDeBuoc2CauTrucNguVanState createState() => De06TaoDeBuoc2CauTrucNguVanState();
+
+const _blue = Color(0xFF144497);
+const _navy = Color(0xFF072C56);
+const _green = Color(0xFF168763);
+const _grey = Color(0xFF6B7280);
+const _base = 'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/';
+
+Widget _img(String file, double size, {double radius = 0}) => SizedBox(
+      width: size,
+      height: size,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.network('$_base$file', fit: BoxFit.fill),
+      ),
+    );
+
+/// Một phần của đề: tiêu đề, điểm và các dòng nội dung
+class _Section {
+  final String roman, title, score;
+  final List<(String, String)> rows;
+  final bool tappableRows;
+  const _Section({
+    required this.roman,
+    required this.title,
+    required this.score,
+    required this.rows,
+    this.tappableRows = false,
+  });
 }
 class De06TaoDeBuoc2CauTrucNguVanState extends State<De06TaoDeBuoc2CauTrucNguVan > {
 	String textField1 = '';

@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe02TheoTruong.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe03TheoMon.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe04TaiKhoan.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe05NoiDung.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe06HeThong.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKeBaoCaoSanSang.dart';
 class ThongKe01TongQuan extends StatefulWidget {
 	const ThongKe01TongQuan({super.key});
 	@override
@@ -32,15 +39,21 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+
+                                    InkWell(
+                                      onTap: (){
+                                        Navigator.push(context, MaterialPageRoute(builder: (context) => DashboardIPhone13145()));
+                                      },
+                                      child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
 																			child: Image.network(
-																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/mjtnc60q_expires_30_days.png",
+																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/skt3jf76_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
-																		),
+																		)
+                                    ),
 																		Text(
 																			"Thống kê hệ thống",
 																			style: TextStyle(
@@ -77,7 +90,9 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 																								children: [
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { 
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe01TongQuan()));
+                                                       },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -105,7 +120,9 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { 
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe02TheoTruong()));
+                                                       },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -137,7 +154,8 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe04TaiKhoan()));
+                                                      },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -177,7 +195,8 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 																								children: [
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context)=>const ThongKe05NoiDung()));
+                                                      },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -209,7 +228,9 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { 
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe03TheoMon()));
+                                                       },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -241,7 +262,9 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { 
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe06HeThong()));
+                                                       },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -304,7 +327,7 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 																											Container(
 																												margin: const EdgeInsets.only( right: 9),
 																												child: Text(
-																													"📅 30 ngày gần nhất",
+																													"30 ngày gần nhất",
 																													style: TextStyle(
 																														color: Color(0xFF000000),
 																														fontSize: 13,
@@ -325,7 +348,9 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () { 
+                                              Navigator.push(context, MaterialPageRoute(builder: (context) => ThongKeBaoCaoSanSang()));
+                                            },
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -333,12 +358,12 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 																										borderRadius: BorderRadius.circular(12),
 																										color: Color(0xFFD9F0F4),
 																									),
-																									padding: const EdgeInsets.only( top: 9, bottom: 9, left: 14, right: 14),
+																									padding: const EdgeInsets.only(top: 9, bottom: 9, left: 5, right: 5),
 																									child: Column(
 																										crossAxisAlignment: CrossAxisAlignment.start,
 																										children: [
 																											Text(
-																												"⬇ Xuất báo cáo",
+																												"Xuất báo cáo",
 																												style: TextStyle(
 																													color: Color(0xFF072C56),
 																													fontSize: 13,
@@ -1061,76 +1086,7 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 															),
 														),
 													),
-													IntrinsicHeight(
-														child: Container(
-															color: Color(0xFFD8EFF4),
-															padding: const EdgeInsets.only( top: 14, bottom: 14, left: 22, right: 22),
-															width: double.infinity,
-															child: Row(
-																children: [
-																	Container(
-																		margin: const EdgeInsets.only( right: 41),
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/syr0bhgm_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Container(
-																		width: 25,
-																		height: 25,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/nbcx86lx_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/ivu5n8n0_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/549vep6c_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/72d3u6ex_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																]
-															),
-														),
-													),
+													
 												],
 											)
 										),
