@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi28KetQuaImportCauHoi.dart';
 class CauHoi27ImportCauHoiTuExcel extends StatefulWidget {
 	const CauHoi27ImportCauHoiTuExcel({super.key});
 	@override
@@ -32,7 +33,9 @@ class CauHoi27ImportCauHoiTuExcelState extends State<CauHoi27ImportCauHoiTuExcel
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -40,6 +43,7 @@ class CauHoi27ImportCauHoiTuExcelState extends State<CauHoi27ImportCauHoiTuExcel
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/2gs3dmfj_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Text(
 																			"Import câu hỏi",
@@ -101,7 +105,7 @@ class CauHoi27ImportCauHoiTuExcelState extends State<CauHoi27ImportCauHoiTuExcel
 																										),
 																									),
 																									Text(
-																										"▾",
+																										"â–¾",
 																										style: TextStyle(
 																											color: Color(0xFF757575),
 																											fontSize: 14,
@@ -155,7 +159,7 @@ class CauHoi27ImportCauHoiTuExcelState extends State<CauHoi27ImportCauHoiTuExcel
 																										),
 																									),
 																									Text(
-																										"▾",
+																										"â–¾",
 																										style: TextStyle(
 																											color: Color(0xFF757575),
 																											fontSize: 14,
@@ -209,7 +213,7 @@ class CauHoi27ImportCauHoiTuExcelState extends State<CauHoi27ImportCauHoiTuExcel
 																										),
 																									),
 																									Text(
-																										"▾",
+																										"â–¾",
 																										style: TextStyle(
 																											color: Color(0xFF757575),
 																											fontSize: 14,
@@ -298,7 +302,7 @@ class CauHoi27ImportCauHoiTuExcelState extends State<CauHoi27ImportCauHoiTuExcel
 																		child: SizedBox(),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi28KetQuaImportCauHoi()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

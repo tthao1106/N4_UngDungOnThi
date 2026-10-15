@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi02DanhSachChuyenDe.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi26XacNhanXoaChuyenDe.dart';
 class CauHoi25SuaChuyenDe extends StatefulWidget {
 	const CauHoi25SuaChuyenDe({super.key});
 	@override
@@ -35,7 +37,9 @@ class CauHoi25SuaChuyenDeState extends State<CauHoi25SuaChuyenDe> {
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -43,6 +47,7 @@ class CauHoi25SuaChuyenDeState extends State<CauHoi25SuaChuyenDe> {
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/q6sp0t8z_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Text(
 																			"Sửa chuyên đề",
@@ -260,7 +265,7 @@ class CauHoi25SuaChuyenDeState extends State<CauHoi25SuaChuyenDe> {
 																										),
 																									),
 																									Text(
-																										"▾",
+																										"â–¾",
 																										style: TextStyle(
 																											color: Color(0xFF757575),
 																											fontSize: 14,
@@ -281,7 +286,7 @@ class CauHoi25SuaChuyenDeState extends State<CauHoi25SuaChuyenDe> {
 																		child: SizedBox(),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi02DanhSachChuyenDe()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -307,7 +312,7 @@ class CauHoi25SuaChuyenDeState extends State<CauHoi25SuaChuyenDe> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi26XacNhanXoaChuyenDe()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -333,7 +338,7 @@ class CauHoi25SuaChuyenDeState extends State<CauHoi25SuaChuyenDe> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi02DanhSachChuyenDe()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi10ChonLoaiCauHoi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi16ThemCauHoiThanhCong.dart';
 class CauHoi12ThemCauHoiDungSai extends StatefulWidget {
 	const CauHoi12ThemCauHoiDungSai({super.key});
 	@override
@@ -38,7 +40,9 @@ class CauHoi12ThemCauHoiDungSaiState extends State<CauHoi12ThemCauHoiDungSai> {
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+																						onTap: () { Navigator.maybePop(context); },
+																						child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -47,8 +51,9 @@ class CauHoi12ThemCauHoiDungSaiState extends State<CauHoi12ThemCauHoiDungSai> {
 																							fit: BoxFit.fill,
 																						)
 																					),
+																					),
 																					Text(
-																						"Thêm câu hỏi",
+																						"Thêm câu hỏi đúng/sai",
 																						style: TextStyle(
 																							color: Color(0xFF072C56),
 																							fontSize: 20,
@@ -218,461 +223,10 @@ class CauHoi12ThemCauHoiDungSaiState extends State<CauHoi12ThemCauHoiDungSai> {
 																											),
 																										),
 																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFF174D94),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 8, bottom: 8, left: 13, right: 13),
-																											margin: const EdgeInsets.only( bottom: 8),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														margin: const EdgeInsets.only( right: 11),
-																														child: Text(
-																															"a)",
-																															style: TextStyle(
-																																color: Color(0xFF072C56),
-																																fontSize: 14,
-																																fontWeight: FontWeight.bold,
-																															),
-																														),
-																													),
-																													Text(
-																														"Nhập nội dung ý a",
-																														style: TextStyle(
-																															color: Color(0xFF7A7A7A),
-																															fontSize: 13,
-																														),
-																													),
-																													Expanded(
-																														child: Container(
-																															width: double.infinity,
-																															child: SizedBox(),
-																														),
-																													),
-																													IntrinsicWidth(
-																														child: IntrinsicHeight(
-																															child: Row(
-																																children: [
-																																	InkWell(
-																																		onTap: () { print('Pressed'); },
-																																		child: IntrinsicWidth(
-																																			child: IntrinsicHeight(
-																																				child: Container(
-																																					decoration: BoxDecoration(
-																																						border: Border.all(
-																																							color: Color(0xFF14AE5C),
-																																							width: 1,
-																																						),
-																																						borderRadius: BorderRadius.circular(12),
-																																						color: Color(0xFF14AE5C),
-																																					),
-																																					padding: const EdgeInsets.only( top: 6, bottom: 6, left: 11, right: 11),
-																																					margin: const EdgeInsets.only( right: 4),
-																																					child: Column(
-																																						crossAxisAlignment: CrossAxisAlignment.start,
-																																						children: [
-																																							Text(
-																																								"Đúng",
-																																								style: TextStyle(
-																																									color: Color(0xFFFFFFFF),
-																																									fontSize: 12,
-																																									fontWeight: FontWeight.bold,
-																																								),
-																																							),
-																																						]
-																																					),
-																																				),
-																																			),
-																																		),
-																																	),
-																																	InkWell(
-																																		onTap: () { print('Pressed'); },
-																																		child: IntrinsicWidth(
-																																			child: IntrinsicHeight(
-																																				child: Container(
-																																					decoration: BoxDecoration(
-																																						border: Border.all(
-																																							color: Color(0xFFCBD5E1),
-																																							width: 1,
-																																						),
-																																						borderRadius: BorderRadius.circular(12),
-																																						color: Color(0xFFFFFFFF),
-																																					),
-																																					padding: const EdgeInsets.only( top: 6, bottom: 6, left: 11, right: 11),
-																																					child: Column(
-																																						crossAxisAlignment: CrossAxisAlignment.start,
-																																						children: [
-																																							Text(
-																																								"Sai",
-																																								style: TextStyle(
-																																									color: Color(0xFF6B7280),
-																																									fontSize: 12,
-																																									fontWeight: FontWeight.bold,
-																																								),
-																																							),
-																																						]
-																																					),
-																																				),
-																																			),
-																																		),
-																																	),
-																																]
-																															),
-																														),
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFF174D94),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 8, bottom: 8, left: 13, right: 13),
-																											margin: const EdgeInsets.only( bottom: 8),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														margin: const EdgeInsets.only( right: 12),
-																														child: Text(
-																															"b)",
-																															style: TextStyle(
-																																color: Color(0xFF072C56),
-																																fontSize: 14,
-																																fontWeight: FontWeight.bold,
-																															),
-																														),
-																													),
-																													Text(
-																														"Nhập nội dung ý b",
-																														style: TextStyle(
-																															color: Color(0xFF7A7A7A),
-																															fontSize: 13,
-																														),
-																													),
-																													Expanded(
-																														child: Container(
-																															width: double.infinity,
-																															child: SizedBox(),
-																														),
-																													),
-																													IntrinsicWidth(
-																														child: IntrinsicHeight(
-																															child: Row(
-																																children: [
-																																	InkWell(
-																																		onTap: () { print('Pressed'); },
-																																		child: IntrinsicWidth(
-																																			child: IntrinsicHeight(
-																																				child: Container(
-																																					decoration: BoxDecoration(
-																																						border: Border.all(
-																																							color: Color(0xFFCBD5E1),
-																																							width: 1,
-																																						),
-																																						borderRadius: BorderRadius.circular(12),
-																																						color: Color(0xFFFFFFFF),
-																																					),
-																																					padding: const EdgeInsets.only( top: 6, bottom: 6, left: 11, right: 11),
-																																					margin: const EdgeInsets.only( right: 4),
-																																					child: Column(
-																																						crossAxisAlignment: CrossAxisAlignment.start,
-																																						children: [
-																																							Text(
-																																								"Đúng",
-																																								style: TextStyle(
-																																									color: Color(0xFF6B7280),
-																																									fontSize: 12,
-																																									fontWeight: FontWeight.bold,
-																																								),
-																																							),
-																																						]
-																																					),
-																																				),
-																																			),
-																																		),
-																																	),
-																																	InkWell(
-																																		onTap: () { print('Pressed'); },
-																																		child: IntrinsicWidth(
-																																			child: IntrinsicHeight(
-																																				child: Container(
-																																					decoration: BoxDecoration(
-																																						border: Border.all(
-																																							color: Color(0xFFD92D20),
-																																							width: 1,
-																																						),
-																																						borderRadius: BorderRadius.circular(12),
-																																						color: Color(0xFFD92D20),
-																																					),
-																																					padding: const EdgeInsets.only( top: 6, bottom: 6, left: 11, right: 11),
-																																					child: Column(
-																																						crossAxisAlignment: CrossAxisAlignment.start,
-																																						children: [
-																																							Text(
-																																								"Sai",
-																																								style: TextStyle(
-																																									color: Color(0xFFFFFFFF),
-																																									fontSize: 12,
-																																									fontWeight: FontWeight.bold,
-																																								),
-																																							),
-																																						]
-																																					),
-																																				),
-																																			),
-																																		),
-																																	),
-																																]
-																															),
-																														),
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFF174D94),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 8, bottom: 8, left: 13, right: 13),
-																											margin: const EdgeInsets.only( bottom: 8),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														margin: const EdgeInsets.only( right: 11),
-																														child: Text(
-																															"c)",
-																															style: TextStyle(
-																																color: Color(0xFF072C56),
-																																fontSize: 14,
-																																fontWeight: FontWeight.bold,
-																															),
-																														),
-																													),
-																													Text(
-																														"Nhập nội dung ý c",
-																														style: TextStyle(
-																															color: Color(0xFF7A7A7A),
-																															fontSize: 13,
-																														),
-																													),
-																													Expanded(
-																														child: Container(
-																															width: double.infinity,
-																															child: SizedBox(),
-																														),
-																													),
-																													IntrinsicWidth(
-																														child: IntrinsicHeight(
-																															child: Row(
-																																children: [
-																																	InkWell(
-																																		onTap: () { print('Pressed'); },
-																																		child: IntrinsicWidth(
-																																			child: IntrinsicHeight(
-																																				child: Container(
-																																					decoration: BoxDecoration(
-																																						border: Border.all(
-																																							color: Color(0xFF14AE5C),
-																																							width: 1,
-																																						),
-																																						borderRadius: BorderRadius.circular(12),
-																																						color: Color(0xFF14AE5C),
-																																					),
-																																					padding: const EdgeInsets.only( top: 6, bottom: 6, left: 11, right: 11),
-																																					margin: const EdgeInsets.only( right: 4),
-																																					child: Column(
-																																						crossAxisAlignment: CrossAxisAlignment.start,
-																																						children: [
-																																							Text(
-																																								"Đúng",
-																																								style: TextStyle(
-																																									color: Color(0xFFFFFFFF),
-																																									fontSize: 12,
-																																									fontWeight: FontWeight.bold,
-																																								),
-																																							),
-																																						]
-																																					),
-																																				),
-																																			),
-																																		),
-																																	),
-																																	InkWell(
-																																		onTap: () { print('Pressed'); },
-																																		child: IntrinsicWidth(
-																																			child: IntrinsicHeight(
-																																				child: Container(
-																																					decoration: BoxDecoration(
-																																						border: Border.all(
-																																							color: Color(0xFFCBD5E1),
-																																							width: 1,
-																																						),
-																																						borderRadius: BorderRadius.circular(12),
-																																						color: Color(0xFFFFFFFF),
-																																					),
-																																					padding: const EdgeInsets.only( top: 6, bottom: 6, left: 11, right: 11),
-																																					child: Column(
-																																						crossAxisAlignment: CrossAxisAlignment.start,
-																																						children: [
-																																							Text(
-																																								"Sai",
-																																								style: TextStyle(
-																																									color: Color(0xFF6B7280),
-																																									fontSize: 12,
-																																									fontWeight: FontWeight.bold,
-																																								),
-																																							),
-																																						]
-																																					),
-																																				),
-																																			),
-																																		),
-																																	),
-																																]
-																															),
-																														),
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFF174D94),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 8, bottom: 8, left: 13, right: 13),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														margin: const EdgeInsets.only( right: 11),
-																														child: Text(
-																															"d)",
-																															style: TextStyle(
-																																color: Color(0xFF072C56),
-																																fontSize: 14,
-																																fontWeight: FontWeight.bold,
-																															),
-																														),
-																													),
-																													Text(
-																														"Nhập nội dung ý d",
-																														style: TextStyle(
-																															color: Color(0xFF7A7A7A),
-																															fontSize: 13,
-																														),
-																													),
-																													Expanded(
-																														child: Container(
-																															width: double.infinity,
-																															child: SizedBox(),
-																														),
-																													),
-																													IntrinsicWidth(
-																														child: IntrinsicHeight(
-																															child: Row(
-																																children: [
-																																	InkWell(
-																																		onTap: () { print('Pressed'); },
-																																		child: IntrinsicWidth(
-																																			child: IntrinsicHeight(
-																																				child: Container(
-																																					decoration: BoxDecoration(
-																																						border: Border.all(
-																																							color: Color(0xFFCBD5E1),
-																																							width: 1,
-																																						),
-																																						borderRadius: BorderRadius.circular(12),
-																																						color: Color(0xFFFFFFFF),
-																																					),
-																																					padding: const EdgeInsets.only( top: 6, bottom: 6, left: 11, right: 11),
-																																					margin: const EdgeInsets.only( right: 4),
-																																					child: Column(
-																																						crossAxisAlignment: CrossAxisAlignment.start,
-																																						children: [
-																																							Text(
-																																								"Đúng",
-																																								style: TextStyle(
-																																									color: Color(0xFF6B7280),
-																																									fontSize: 12,
-																																									fontWeight: FontWeight.bold,
-																																								),
-																																							),
-																																						]
-																																					),
-																																				),
-																																			),
-																																		),
-																																	),
-																																	InkWell(
-																																		onTap: () { print('Pressed'); },
-																																		child: IntrinsicWidth(
-																																			child: IntrinsicHeight(
-																																				child: Container(
-																																					decoration: BoxDecoration(
-																																						border: Border.all(
-																																							color: Color(0xFFD92D20),
-																																							width: 1,
-																																						),
-																																						borderRadius: BorderRadius.circular(12),
-																																						color: Color(0xFFD92D20),
-																																					),
-																																					padding: const EdgeInsets.only( top: 6, bottom: 6, left: 11, right: 11),
-																																					child: Column(
-																																						crossAxisAlignment: CrossAxisAlignment.start,
-																																						children: [
-																																							Text(
-																																								"Sai",
-																																								style: TextStyle(
-																																									color: Color(0xFFFFFFFF),
-																																									fontSize: 12,
-																																									fontWeight: FontWeight.bold,
-																																								),
-																																							),
-																																						]
-																																					),
-																																				),
-																																			),
-																																		),
-																																	),
-																																]
-																															),
-																														),
-																													),
-																												]
-																											),
-																										),
-																									),
+																									_buildStatementEntry('a)', 'Nhập nội dung ý a', 11),
+																									_buildStatementEntry('b)', 'Nhập nội dung ý b', 12),
+																									_buildStatementEntry('c)', 'Nhập nội dung ý c', 11),
+																									_buildStatementEntry('d)', 'Nhập nội dung ý d', 12),
 																								]
 																							),
 																						),
@@ -742,7 +296,7 @@ class CauHoi12ThemCauHoiDungSaiState extends State<CauHoi12ThemCauHoiDungSai> {
 																				children: [
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi10ChonLoaiCauHoi()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -774,7 +328,7 @@ class CauHoi12ThemCauHoiDungSaiState extends State<CauHoi12ThemCauHoiDungSai> {
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi16ThemCauHoiThanhCong()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -819,4 +373,60 @@ class CauHoi12ThemCauHoiDungSaiState extends State<CauHoi12ThemCauHoiDungSai> {
 			),
 		);
 	}
+	Widget _buildStatementEntry(String label, String hint, double labelSpacing) {
+		return IntrinsicHeight(
+			child: Container(
+				decoration: BoxDecoration(
+					border: Border.all(color: const Color(0xFF174D94), width: 1),
+					borderRadius: BorderRadius.circular(10),
+					color: const Color(0xFFFFFFFF),
+				),
+				padding: const EdgeInsets.only(top: 8, bottom: 8, left: 13, right: 13),
+				margin: const EdgeInsets.only(bottom: 8),
+				width: double.infinity,
+				child: Row(
+					children: [
+						Container(
+							margin: EdgeInsets.only(right: labelSpacing),
+							child: Text(label, style: const TextStyle(color: Color(0xFF072C56), fontSize: 14, fontWeight: FontWeight.bold)),
+						),
+						Text(hint, style: const TextStyle(color: Color(0xFF7A7A7A), fontSize: 13)),
+						const Expanded(child: SizedBox(width: double.infinity)),
+						IntrinsicWidth(
+							child: IntrinsicHeight(
+								child: Row(
+									children: [
+										_buildChoiceButton('Đúng', selected: true),
+										_buildChoiceButton('Sai', selected: false),
+									],
+								),
+							),
+						),
+					],
+				),
+			),
+		);
+	}
+
+	Widget _buildChoiceButton(String label, {required bool selected}) {
+		final color = selected ? const Color(0xFF14AE5C) : const Color(0xFFCBD5E1);
+		return InkWell(
+			onTap: () { print('Pressed'); },
+			child: IntrinsicWidth(
+				child: IntrinsicHeight(
+					child: Container(
+						decoration: BoxDecoration(
+							border: Border.all(color: color, width: 1),
+							borderRadius: BorderRadius.circular(12),
+							color: selected ? const Color(0xFF14AE5C) : const Color(0xFFFFFFFF),
+						),
+						padding: const EdgeInsets.only(top: 6, bottom: 6, left: 11, right: 11),
+						margin: selected ? const EdgeInsets.only(right: 4) : EdgeInsets.zero,
+						child: Text(label, style: TextStyle(color: selected ? const Color(0xFFFFFFFF) : const Color(0xFF6B7280), fontSize: 12, fontWeight: FontWeight.bold)),
+					),
+				),
+			),
+		);
+	}
+
 }

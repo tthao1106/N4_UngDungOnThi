@@ -39,7 +39,10 @@ class De05TaoDeBuoc2CauTrucToanState extends State<De05TaoDeBuoc2CauTrucToan > {
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+														key: const ValueKey('admin-exam-back'),
+														onTap: () => Navigator.maybePop(context),
+														child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -47,7 +50,7 @@ class De05TaoDeBuoc2CauTrucToanState extends State<De05TaoDeBuoc2CauTrucToan > {
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/fxwbde8x_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
-																					),
+																					)),
 																					Text(
 																						"Cấu trúc đề",
 																						style: TextStyle(

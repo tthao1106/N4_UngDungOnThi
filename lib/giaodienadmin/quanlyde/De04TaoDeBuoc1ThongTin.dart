@@ -43,7 +43,10 @@ class De04TaoDeBuoc1ThongTinState extends State<De04TaoDeBuoc1ThongTin> {
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+														key: const ValueKey('admin-exam-back'),
+														onTap: () => Navigator.maybePop(context),
+														child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -51,7 +54,7 @@ class De04TaoDeBuoc1ThongTinState extends State<De04TaoDeBuoc1ThongTin> {
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/ndbshxap_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
-																					),
+																					)),
 																					Text(
 																						"Tạo đề mới",
 																						style: TextStyle(

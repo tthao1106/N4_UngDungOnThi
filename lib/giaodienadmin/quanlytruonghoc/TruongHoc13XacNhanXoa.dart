@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc09ChiTietTruong.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc14XoaThanhCong.dart';
 class TruongHoc13XacNhanXoa extends StatefulWidget {
 	const TruongHoc13XacNhanXoa({super.key});
 	@override
@@ -54,7 +56,7 @@ class TruongHoc13XacNhanXoaState extends State<TruongHoc13XacNhanXoa> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc14XoaThanhCong()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -80,7 +82,7 @@ class TruongHoc13XacNhanXoaState extends State<TruongHoc13XacNhanXoa> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc09ChiTietTruong()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

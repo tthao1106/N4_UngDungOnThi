@@ -1,16 +1,73 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT04XacNhanGui.dart';
 class ThongBaoHT03ChonTruongNhan extends StatefulWidget {
 	const ThongBaoHT03ChonTruongNhan({super.key});
 	@override
 	ThongBaoHT03ChonTruongNhanState createState() => ThongBaoHT03ChonTruongNhanState();
 }
 class ThongBaoHT03ChonTruongNhanState extends State<ThongBaoHT03ChonTruongNhan> {
-	String textField1 = '';
-	String textField2 = '';
-	String textField3 = '';
-	String textField4 = '';
-	String textField5 = '';
-	String textField6 = '';
+	final List<String> _schoolNames = List.filled(6, '');
+	static const List<String> _schoolHints = [
+		"THPT Nguyễn Du • Hà Nội",
+		"THPT Lê Quý Đôn • Hải Phòng",
+		"THPT Lê Lợi • Hà Tĩnh",
+		"THPT Minh Khai • TP.HCM",
+		"THPT Phan Chu Trinh • Đà Nẵng",
+		"THPT Trần Phú • Hà Nội",
+	];
+
+	Widget _schoolField(String hint, ValueChanged<String> onChanged) {
+		return IntrinsicHeight(
+			child: Container(
+				decoration: BoxDecoration(
+					border: Border.all(color: Color(0xFF000000), width: 1),
+					borderRadius: BorderRadius.circular(10),
+					color: Color(0xFFFFFFFF),
+				),
+				margin: const EdgeInsets.only(bottom: 12),
+				width: double.infinity,
+				child: Row(
+					children: [
+						Container(
+							decoration: BoxDecoration(
+								borderRadius: BorderRadius.circular(5),
+								color: Color(0xFF0D99FF),
+							),
+							padding: const EdgeInsets.only(top: 2, bottom: 2, left: 4, right: 4),
+							margin: const EdgeInsets.only(left: 15, right: 10),
+							child: Text(
+								"✅",
+								style: TextStyle(
+									color: Color(0xFFFFFFFF),
+									fontSize: 14,
+									fontWeight: FontWeight.bold,
+								),
+							),
+						),
+						Expanded(
+							child: Container(
+								alignment: Alignment.center,
+								margin: const EdgeInsets.only(right: 4),
+								width: double.infinity,
+								child: TextField(
+									style: TextStyle(color: Color(0xFF000000), fontSize: 14),
+									onChanged: onChanged,
+									decoration: InputDecoration(
+										hintText: hint,
+										isDense: true,
+										contentPadding: const EdgeInsets.symmetric(vertical: 15),
+										border: InputBorder.none,
+										focusedBorder: InputBorder.none,
+										filled: false,
+									),
+								),
+							),
+						),
+					],
+				),
+			),
+		);
+	}
 	@override
 	Widget build(BuildContext context) {
 		return Scaffold(
@@ -38,7 +95,9 @@ class ThongBaoHT03ChonTruongNhanState extends State<ThongBaoHT03ChonTruongNhan> 
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -47,8 +106,9 @@ class ThongBaoHT03ChonTruongNhanState extends State<ThongBaoHT03ChonTruongNhan> 
 																				fit: BoxFit.fill,
 																			)
 																		),
+																		),
 																		Text(
-																			"Chọn trường nhận",
+																			"Chọn trường nhận thông báo",
 																			style: TextStyle(
 																				color: Color(0xFF072C56),
 																				fontSize: 20,
@@ -123,7 +183,7 @@ class ThongBaoHT03ChonTruongNhanState extends State<ThongBaoHT03ChonTruongNhan> 
 																									crossAxisAlignment: CrossAxisAlignment.start,
 																									children: [
 																										Text(
-																											"✓",
+																											"✅",
 																											style: TextStyle(
 																												color: Color(0xFFFFFFFF),
 																												fontSize: 14,
@@ -147,420 +207,12 @@ class ThongBaoHT03ChonTruongNhanState extends State<ThongBaoHT03ChonTruongNhan> 
 																			),
 																		),
 																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0xFF000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFFFFFFF),
-																			),
-																			margin: const EdgeInsets.only( bottom: 12),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								decoration: BoxDecoration(
-																									borderRadius: BorderRadius.circular(5),
-																									color: Color(0xFF0D99FF),
-																								),
-																								padding: const EdgeInsets.only( top: 2, bottom: 2, left: 4, right: 4),
-																								margin: const EdgeInsets.only( left: 15, right: 10),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Text(
-																											"✓",
-																											style: TextStyle(
-																												color: Color(0xFFFFFFFF),
-																												fontSize: 14,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								alignment: Alignment.center,
-																								margin: const EdgeInsets.only( right: 4),
-																								width: double.infinity,
-																								child: TextField(
-																									style: TextStyle(
-																										color: Color(0xFF000000),
-																										fontSize: 14,
-																									),
-																									onChanged: (value) { 
-																										setState(() { textField1 = value; });
-																									},
-																									decoration: InputDecoration(
-																										hintText: "THPT Nguyễn Du • Hà Nội",
-																										isDense: true,
-																										contentPadding: const EdgeInsets.symmetric(vertical: 15),
-																										border: InputBorder.none,
-																										focusedBorder: InputBorder.none,
-																										filled: false,
-																									),
-																								),
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0xFF000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFFFFFFF),
-																			),
-																			margin: const EdgeInsets.only( bottom: 12),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								decoration: BoxDecoration(
-																									borderRadius: BorderRadius.circular(5),
-																									color: Color(0xFF0D99FF),
-																								),
-																								padding: const EdgeInsets.only( top: 2, bottom: 2, left: 4, right: 4),
-																								margin: const EdgeInsets.only( left: 15, right: 10),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Text(
-																											"✓",
-																											style: TextStyle(
-																												color: Color(0xFFFFFFFF),
-																												fontSize: 14,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								alignment: Alignment.center,
-																								margin: const EdgeInsets.only( right: 4),
-																								width: double.infinity,
-																								child: TextField(
-																									style: TextStyle(
-																										color: Color(0xFF000000),
-																										fontSize: 14,
-																									),
-																									onChanged: (value) { 
-																										setState(() { textField2 = value; });
-																									},
-																									decoration: InputDecoration(
-																										hintText: "THPT Lê Quý Đôn • Hải Phòng",
-																										isDense: true,
-																										contentPadding: const EdgeInsets.symmetric(vertical: 15),
-																										border: InputBorder.none,
-																										focusedBorder: InputBorder.none,
-																										filled: false,
-																									),
-																								),
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0xFF000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFFFFFFF),
-																			),
-																			margin: const EdgeInsets.only( bottom: 12),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								decoration: BoxDecoration(
-																									borderRadius: BorderRadius.circular(5),
-																									color: Color(0xFF0D99FF),
-																								),
-																								padding: const EdgeInsets.only( top: 2, bottom: 2, left: 4, right: 4),
-																								margin: const EdgeInsets.only( left: 15, right: 10),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Text(
-																											"✓",
-																											style: TextStyle(
-																												color: Color(0xFFFFFFFF),
-																												fontSize: 14,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								alignment: Alignment.center,
-																								margin: const EdgeInsets.only( right: 4),
-																								width: double.infinity,
-																								child: TextField(
-																									style: TextStyle(
-																										color: Color(0xFF000000),
-																										fontSize: 14,
-																									),
-																									onChanged: (value) { 
-																										setState(() { textField3 = value; });
-																									},
-																									decoration: InputDecoration(
-																										hintText: "THPT Lê Lợi • Hà Tĩnh",
-																										isDense: true,
-																										contentPadding: const EdgeInsets.symmetric(vertical: 15),
-																										border: InputBorder.none,
-																										focusedBorder: InputBorder.none,
-																										filled: false,
-																									),
-																								),
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0xFF000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFFFFFFF),
-																			),
-																			margin: const EdgeInsets.only( bottom: 12),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								decoration: BoxDecoration(
-																									borderRadius: BorderRadius.circular(5),
-																									color: Color(0xFF0D99FF),
-																								),
-																								padding: const EdgeInsets.only( top: 2, bottom: 2, left: 4, right: 4),
-																								margin: const EdgeInsets.only( left: 15, right: 10),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Text(
-																											"✓",
-																											style: TextStyle(
-																												color: Color(0xFFFFFFFF),
-																												fontSize: 14,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								alignment: Alignment.center,
-																								margin: const EdgeInsets.only( right: 4),
-																								width: double.infinity,
-																								child: TextField(
-																									style: TextStyle(
-																										color: Color(0xFF000000),
-																										fontSize: 14,
-																									),
-																									onChanged: (value) { 
-																										setState(() { textField4 = value; });
-																									},
-																									decoration: InputDecoration(
-																										hintText: "THPT Minh Khai • TP.HCM",
-																										isDense: true,
-																										contentPadding: const EdgeInsets.symmetric(vertical: 15),
-																										border: InputBorder.none,
-																										focusedBorder: InputBorder.none,
-																										filled: false,
-																									),
-																								),
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0xFF000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFFFFFFF),
-																			),
-																			margin: const EdgeInsets.only( bottom: 12),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								decoration: BoxDecoration(
-																									borderRadius: BorderRadius.circular(5),
-																									color: Color(0xFF0D99FF),
-																								),
-																								padding: const EdgeInsets.only( top: 2, bottom: 2, left: 4, right: 4),
-																								margin: const EdgeInsets.only( left: 15, right: 10),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Text(
-																											"✓",
-																											style: TextStyle(
-																												color: Color(0xFFFFFFFF),
-																												fontSize: 14,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								alignment: Alignment.center,
-																								margin: const EdgeInsets.only( right: 4),
-																								width: double.infinity,
-																								child: TextField(
-																									style: TextStyle(
-																										color: Color(0xFF000000),
-																										fontSize: 14,
-																									),
-																									onChanged: (value) { 
-																										setState(() { textField5 = value; });
-																									},
-																									decoration: InputDecoration(
-																										hintText: "THPT Phan Chu Trinh • Đà Nẵng",
-																										isDense: true,
-																										contentPadding: const EdgeInsets.symmetric(vertical: 15),
-																										border: InputBorder.none,
-																										focusedBorder: InputBorder.none,
-																										filled: false,
-																									),
-																								),
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0xFF000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFFFFFFF),
-																			),
-																			margin: const EdgeInsets.only( bottom: 12),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								decoration: BoxDecoration(
-																									borderRadius: BorderRadius.circular(5),
-																									color: Color(0xFF0D99FF),
-																								),
-																								padding: const EdgeInsets.only( top: 2, bottom: 2, left: 4, right: 4),
-																								margin: const EdgeInsets.only( left: 15, right: 10),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Text(
-																											"✓",
-																											style: TextStyle(
-																												color: Color(0xFFFFFFFF),
-																												fontSize: 14,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								alignment: Alignment.center,
-																								margin: const EdgeInsets.only( right: 4),
-																								width: double.infinity,
-																								child: TextField(
-																									style: TextStyle(
-																										color: Color(0xFF000000),
-																										fontSize: 14,
-																									),
-																									onChanged: (value) { 
-																										setState(() { textField6 = value; });
-																									},
-																									decoration: InputDecoration(
-																										hintText: "THPT Trần Phú • Hà Nội",
-																										isDense: true,
-																										contentPadding: const EdgeInsets.symmetric(vertical: 15),
-																										border: InputBorder.none,
-																										focusedBorder: InputBorder.none,
-																										filled: false,
-																									),
-																								),
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
+							..._schoolHints.asMap().entries.map((entry) {
+								return _schoolField(
+									entry.value,
+									(value) => setState(() => _schoolNames[entry.key] = value),
+								);
+							}),
 																	Container(
 																		margin: const EdgeInsets.only( bottom: 12),
 																		height: 4,
@@ -568,7 +220,7 @@ class ThongBaoHT03ChonTruongNhanState extends State<ThongBaoHT03ChonTruongNhan> 
 																		child: SizedBox(),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongBaoHT04XacNhanGui()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

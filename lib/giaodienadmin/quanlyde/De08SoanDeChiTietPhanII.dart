@@ -38,7 +38,10 @@ class De08SoanDeChiTietPhanIIState extends State<De08SoanDeChiTietPhanII> {
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+														key: const ValueKey('admin-exam-back'),
+														onTap: () => Navigator.maybePop(context),
+														child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -46,7 +49,7 @@ class De08SoanDeChiTietPhanIIState extends State<De08SoanDeChiTietPhanII> {
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/uyoky77w_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
-																					),
+																					)),
 																					Text(
 																						"Phần II – Đúng sai",
 																						style: TextStyle(

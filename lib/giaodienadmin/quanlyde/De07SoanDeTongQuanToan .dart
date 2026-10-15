@@ -38,7 +38,10 @@ class De07SoanDeTongQuanToanState extends State<De07SoanDeTongQuanToan > {
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+														key: const ValueKey('admin-exam-back'),
+														onTap: () => Navigator.maybePop(context),
+														child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -46,7 +49,7 @@ class De07SoanDeTongQuanToanState extends State<De07SoanDeTongQuanToan > {
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/y468mo88_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
-																					),
+																					)),
 																					Text(
 																						"Soạn đề",
 																						style: TextStyle(

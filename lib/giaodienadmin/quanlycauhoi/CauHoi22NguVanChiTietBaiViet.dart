@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi33SuaCauHoiNguVanViet.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoiXoaCauHoi.dart';
 class CauHoi22NguVanChiTietBaiViet extends StatefulWidget {
 	const CauHoi22NguVanChiTietBaiViet({super.key});
 	@override
@@ -38,7 +40,9 @@ class CauHoi22NguVanChiTietBaiVietState extends State<CauHoi22NguVanChiTietBaiVi
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+																						onTap: () { Navigator.maybePop(context); },
+																						child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -46,6 +50,7 @@ class CauHoi22NguVanChiTietBaiVietState extends State<CauHoi22NguVanChiTietBaiVi
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/uim3eyon_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
+																					),
 																					),
 																					Text(
 																						"Chi tiết câu hỏi",
@@ -256,181 +261,13 @@ class CauHoi22NguVanChiTietBaiVietState extends State<CauHoi22NguVanChiTietBaiVi
 																											),
 																										),
 																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFCBD5E1),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 9, bottom: 9, left: 13, right: 13),
-																											margin: const EdgeInsets.only( bottom: 10, left: 17),
-																											width: double.infinity,
-																											child: Row(
-																												mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																												children: [
-																													Text(
-																														"Hình thức, bố cục bài văn",
-																														style: TextStyle(
-																															color: Color(0xFF000000),
-																															fontSize: 13,
-																														),
-																													),
-																													Text(
-																														"0,5đ",
-																														style: TextStyle(
-																															color: Color(0xFF072C56),
-																															fontSize: 13,
-																															fontWeight: FontWeight.bold,
-																														),
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFCBD5E1),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 9, bottom: 9, left: 13, right: 13),
-																											margin: const EdgeInsets.only( bottom: 10, left: 17),
-																											width: double.infinity,
-																											child: Row(
-																												mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																												children: [
-																													Text(
-																														"Mở bài – giới thiệu vấn đề",
-																														style: TextStyle(
-																															color: Color(0xFF000000),
-																															fontSize: 13,
-																														),
-																													),
-																													Text(
-																														"0,5đ",
-																														style: TextStyle(
-																															color: Color(0xFF072C56),
-																															fontSize: 13,
-																															fontWeight: FontWeight.bold,
-																														),
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFCBD5E1),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 9, bottom: 9, left: 13, right: 13),
-																											margin: const EdgeInsets.only( bottom: 10, left: 17),
-																											width: double.infinity,
-																											child: Row(
-																												mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																												children: [
-																													Text(
-																														"Thân bài – phân tích, dẫn chứng",
-																														style: TextStyle(
-																															color: Color(0xFF000000),
-																															fontSize: 13,
-																														),
-																													),
-																													Text(
-																														"2,5đ",
-																														style: TextStyle(
-																															color: Color(0xFF072C56),
-																															fontSize: 13,
-																															fontWeight: FontWeight.bold,
-																														),
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFCBD5E1),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 9, bottom: 9, left: 13, right: 13),
-																											margin: const EdgeInsets.only( bottom: 10, left: 17),
-																											width: double.infinity,
-																											child: Row(
-																												mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																												children: [
-																													Text(
-																														"Kết bài, liên hệ",
-																														style: TextStyle(
-																															color: Color(0xFF000000),
-																															fontSize: 13,
-																														),
-																													),
-																													Text(
-																														"0,25đ",
-																														style: TextStyle(
-																															color: Color(0xFF072C56),
-																															fontSize: 13,
-																															fontWeight: FontWeight.bold,
-																														),
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFCBD5E1),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 9, bottom: 9, left: 13, right: 13),
-																											margin: const EdgeInsets.only( left: 17),
-																											width: double.infinity,
-																											child: Row(
-																												mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																												children: [
-																													Text(
-																														"Chính tả, diễn đạt",
-																														style: TextStyle(
-																															color: Color(0xFF000000),
-																															fontSize: 13,
-																														),
-																													),
-																													Text(
-																														"0,25đ",
-																														style: TextStyle(
-																															color: Color(0xFF072C56),
-																															fontSize: 13,
-																															fontWeight: FontWeight.bold,
-																														),
-																													),
-																												]
-																											),
-																										),
-																									),
+																									...[
+																									_buildRubricRow("Hình thức, bố cục bài văn", "0,5đ"),
+																									_buildRubricRow("Mở bài – giới thiệu vấn đề", "0,5đ"),
+																									_buildRubricRow("Thân bài – phân tích, dẫn chứng", "2,5đ"),
+																									_buildRubricRow("Kết bài, liên hệ", "0,25đ"),
+																									_buildRubricRow("Chính tả, diễn đạt", "0,25đ", isLast: true),
+																									],
 																								]
 																							),
 																						),
@@ -501,7 +338,7 @@ class CauHoi22NguVanChiTietBaiVietState extends State<CauHoi22NguVanChiTietBaiVi
 																				children: [
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoiXoaCauHoi()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -549,7 +386,7 @@ class CauHoi22NguVanChiTietBaiVietState extends State<CauHoi22NguVanChiTietBaiVi
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi33SuaCauHoiNguVanViet()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -609,5 +446,8 @@ class CauHoi22NguVanChiTietBaiVietState extends State<CauHoi22NguVanChiTietBaiVi
 				),
 			),
 		);
+	}
+Widget _buildRubricRow(String criterion, String score, {bool isLast = false}) {
+		return IntrinsicHeight(child: Container(decoration: BoxDecoration(border: Border.all(color: const Color(0xFFCBD5E1), width: 1), borderRadius: BorderRadius.circular(10), color: const Color(0xFFFFFFFF)), padding: const EdgeInsets.only(top: 9, bottom: 9, left: 13, right: 13), margin: isLast ? const EdgeInsets.only(left: 17) : const EdgeInsets.only(bottom: 10, left: 17), width: double.infinity, child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(criterion, style: const TextStyle(color: Color(0xFF000000), fontSize: 13)), Text(score, style: const TextStyle(color: Color(0xFF072C56), fontSize: 13, fontWeight: FontWeight.bold))])));
 	}
 }

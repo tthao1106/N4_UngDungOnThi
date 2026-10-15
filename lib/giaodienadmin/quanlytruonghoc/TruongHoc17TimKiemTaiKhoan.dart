@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc16LocTaiKhoanGVTBMHS .dart';
 class TruongHoc17TimKiemTaiKhoan extends StatefulWidget {
 	const TruongHoc17TimKiemTaiKhoan({super.key});
 	@override
@@ -40,7 +41,9 @@ class TruongHoc17TimKiemTaiKhoanState extends State<TruongHoc17TimKiemTaiKhoan> 
 																				child: Row(
 																					crossAxisAlignment: CrossAxisAlignment.start,
 																					children: [
-																						Container(
+																						InkWell(
+																							onTap: () { Navigator.maybePop(context); },
+																							child: Container(
 																							margin: const EdgeInsets.only( right: 18),
 																							width: 35,
 																							height: 35,
@@ -48,6 +51,7 @@ class TruongHoc17TimKiemTaiKhoanState extends State<TruongHoc17TimKiemTaiKhoan> 
 																								"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/pnzf9qx2_expires_30_days.png",
 																								fit: BoxFit.fill,
 																							)
+																						),
 																						),
 																						Container(
 																							margin: const EdgeInsets.only( top: 3, right: 18),
@@ -71,7 +75,7 @@ class TruongHoc17TimKiemTaiKhoanState extends State<TruongHoc17TimKiemTaiKhoan> 
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc16LocTaiKhoanGVTBMHS()),); },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(
@@ -335,7 +339,7 @@ class TruongHoc17TimKiemTaiKhoanState extends State<TruongHoc17TimKiemTaiKhoan> 
 																														),
 																													),
 																													Text(
-																														"Trưởng bộ môn • Toán",
+																														"Trường bộ môn • Toán",
 																														style: TextStyle(
 																															color: Color(0xFF000000),
 																															fontSize: 12,

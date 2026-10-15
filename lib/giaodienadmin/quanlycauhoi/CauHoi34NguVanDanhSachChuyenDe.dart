@@ -1,313 +1,118 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi18NguVanDanhSachCauHoi.dart';
+
 class CauHoi34NguVanDanhSachChuyenDe extends StatefulWidget {
-	const CauHoi34NguVanDanhSachChuyenDe({super.key});
-	@override
-	CauHoi34NguVanDanhSachChuyenDeState createState() => CauHoi34NguVanDanhSachChuyenDeState();
+  const CauHoi34NguVanDanhSachChuyenDe({super.key});
+
+  @override
+  CauHoi34NguVanDanhSachChuyenDeState createState() => CauHoi34NguVanDanhSachChuyenDeState();
 }
+
 class CauHoi34NguVanDanhSachChuyenDeState extends State<CauHoi34NguVanDanhSachChuyenDe> {
-	@override
-	Widget build(BuildContext context) {
-		return Scaffold(
-			body: SafeArea(
-				child: Container(
-					constraints: const BoxConstraints.expand(),
-					color: Color(0xFFFFFFFF),
-					child: Column(
-						crossAxisAlignment: CrossAxisAlignment.start,
-						children: [
-							Expanded(
-								child: IntrinsicHeight(
-									child: Container(
-										color: Color(0xFFF6F4F0),
-										width: double.infinity,
-										height: double.infinity,
-										child: SingleChildScrollView(
-											padding: const EdgeInsets.only( top: 36),
-											child: Column(
-												crossAxisAlignment: CrossAxisAlignment.start,
-												children: [
-													IntrinsicWidth(
-														child: IntrinsicHeight(
-															child: Container(
-																margin: const EdgeInsets.only( bottom: 13, left: 27),
-																child: Row(
-																	children: [
-																		Container(
-																			margin: const EdgeInsets.only( right: 18),
-																			width: 35,
-																			height: 35,
-																			child: Image.network(
-																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/az9j2lf8_expires_30_days.png",
-																				fit: BoxFit.fill,
-																			)
-																		),
-																		Text(
-																			"Chuyên đề – Ngữ văn",
-																			style: TextStyle(
-																				color: Color(0xFF072C56),
-																				fontSize: 20,
-																				fontWeight: FontWeight.bold,
-																			),
-																		),
-																	]
-																),
-															),
-														),
-													),
-													IntrinsicHeight(
-														child: Container(
-															margin: const EdgeInsets.only( bottom: 48, left: 15, right: 15),
-															width: double.infinity,
-															child: Column(
-																crossAxisAlignment: CrossAxisAlignment.start,
-																children: [
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 12),
-																		child: Text(
-																			"1.400 câu hỏi • 4 chuyên đề",
-																			style: TextStyle(
-																				color: Color(0xFF4A5B6B),
-																				fontSize: 12,
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0xFF000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFF8EDED),
-																			),
-																			padding: const EdgeInsets.all(15),
-																			margin: const EdgeInsets.only( bottom: 12),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								width: double.infinity,
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Container(
-																											margin: const EdgeInsets.only( bottom: 3),
-																											child: Text(
-																												"Thơ hiện đại",
-																												style: TextStyle(
-																													color: Color(0xFF000000),
-																													fontSize: 14,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																										Text(
-																											"420 câu hỏi",
-																											style: TextStyle(
-																												color: Color(0xFF4A5B6B),
-																												fontSize: 12,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Text(
-																						"›",
-																						style: TextStyle(
-																							color: Color(0xFF0A3694),
-																							fontSize: 22,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0xFF000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFDFF0DC),
-																			),
-																			padding: const EdgeInsets.all(15),
-																			margin: const EdgeInsets.only( bottom: 12),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								width: double.infinity,
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Container(
-																											margin: const EdgeInsets.only( bottom: 3),
-																											child: Text(
-																												"Truyện hiện đại",
-																												style: TextStyle(
-																													color: Color(0xFF000000),
-																													fontSize: 14,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																										Text(
-																											"380 câu hỏi",
-																											style: TextStyle(
-																												color: Color(0xFF4A5B6B),
-																												fontSize: 12,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Text(
-																						"›",
-																						style: TextStyle(
-																							color: Color(0xFF0A3694),
-																							fontSize: 22,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0xFF000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFFDF7D6),
-																			),
-																			padding: const EdgeInsets.all(15),
-																			margin: const EdgeInsets.only( bottom: 12),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								width: double.infinity,
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Container(
-																											margin: const EdgeInsets.only( bottom: 3),
-																											child: Text(
-																												"Kịch",
-																												style: TextStyle(
-																													color: Color(0xFF000000),
-																													fontSize: 14,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																										Text(
-																											"190 câu hỏi",
-																											style: TextStyle(
-																												color: Color(0xFF4A5B6B),
-																												fontSize: 12,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Text(
-																						"›",
-																						style: TextStyle(
-																							color: Color(0xFF0A3694),
-																							fontSize: 22,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0xFF000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFF6E4F6),
-																			),
-																			padding: const EdgeInsets.all(15),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								width: double.infinity,
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Container(
-																											margin: const EdgeInsets.only( bottom: 3),
-																											child: Text(
-																												"Nghị luận văn học",
-																												style: TextStyle(
-																													color: Color(0xFF000000),
-																													fontSize: 14,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																										Text(
-																											"410 câu hỏi",
-																											style: TextStyle(
-																												color: Color(0xFF4A5B6B),
-																												fontSize: 12,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Text(
-																						"›",
-																						style: TextStyle(
-																							color: Color(0xFF0A3694),
-																							fontSize: 22,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																]
-															),
-														),
-													),
-												],
-											)
-										),
-									),
-								),
-							),
-						],
-					),
-				),
-			),
-		);
-	}
+  final List<_LiteratureTopic> _topics = const [
+    _LiteratureTopic('Thơ hiện đại', '420 câu hỏi', Color(0xFFF8EDED)),
+    _LiteratureTopic('Truyện hiện đại', '380 câu hỏi', Color(0xFFDFF0DC)),
+    _LiteratureTopic('Kịch', '190 câu hỏi', Color(0xFFFDF7D6)),
+    _LiteratureTopic('Nghị luận văn học', '410 câu hỏi', Color(0xFFF6E4F6)),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Container(
+          constraints: const BoxConstraints.expand(),
+          color: const Color(0xFFF6F4F0),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(top: 36, left: 15, right: 15),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(left: 12, bottom: 13),
+                  child: Row(
+                    children: [
+                      InkWell(
+                        borderRadius: BorderRadius.circular(18),
+                        onTap: () => Navigator.maybePop(context),
+                        child: const SizedBox(
+                          width: 35,
+                          height: 35,
+                          child: Icon(Icons.arrow_back_ios_new, color: Color(0xFF072C56), size: 24),
+                        ),
+                      ),
+                      const SizedBox(width: 18),
+                      Text(
+                        'Chuyên đề • Ngữ văn',
+                        style: TextStyle(
+                          color: Color(0xFF072C56),
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 12),
+                  child: Text(
+                    '1.400 câu hỏi • 4 chuyên đề',
+                    style: TextStyle(color: Color(0xFF4A5B6B), fontSize: 12),
+                  ),
+                ),
+                ..._topics.map(_topicButton),
+                const SizedBox(height: 48),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _topicButton(_LiteratureTopic topic) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(10),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const CauHoi18NguVanDanhSachCauHoi(),
+          ),
+        );
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.black),
+          borderRadius: BorderRadius.circular(10),
+          color: topic.color,
+        ),
+        padding: const EdgeInsets.all(15),
+        margin: const EdgeInsets.only(bottom: 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(topic.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 3),
+                  Text(topic.subtitle, style: const TextStyle(color: Color(0xFF4A5B6B), fontSize: 12)),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: Color(0xFF0A3694), size: 22),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LiteratureTopic {
+  const _LiteratureTopic(this.name, this.subtitle, this.color);
+
+  final String name;
+  final String subtitle;
+  final Color color;
 }

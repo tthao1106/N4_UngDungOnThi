@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytailieu/TaiLieu03DanhSachTaiLieu.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytailieu/TaiLieu05ChiTietTaiLieu.dart';
 class TaiLieu06XacNhanXoa extends StatefulWidget {
 	const TaiLieu06XacNhanXoa({super.key});
 	@override
@@ -66,62 +68,8 @@ class TaiLieu06XacNhanXoaState extends State<TaiLieu06XacNhanXoa> {
 																							textAlign: TextAlign.center,
 																						),
 																					),
-																					InkWell(
-																						onTap: () { print('Pressed'); },
-																						child: IntrinsicHeight(
-																							child: Container(
-																								decoration: BoxDecoration(
-																									borderRadius: BorderRadius.circular(15),
-																									color: Color(0xFFC0392B),
-																								),
-																								padding: const EdgeInsets.symmetric(vertical: 14),
-																								margin: const EdgeInsets.only( bottom: 12, left: 20, right: 20),
-																								width: double.infinity,
-																								child: Column(
-																									children: [
-																										Text(
-																											"Xóa tài liệu",
-																											style: TextStyle(
-																												color: Color(0xFFFFFFFF),
-																												fontSize: 15,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					InkWell(
-																						onTap: () { print('Pressed'); },
-																						child: IntrinsicHeight(
-																							child: Container(
-																								decoration: BoxDecoration(
-																									border: Border.all(
-																										color: Color(0xFF000000),
-																										width: 1,
-																									),
-																									borderRadius: BorderRadius.circular(15),
-																									color: Color(0xFFFFFFFF),
-																								),
-																								padding: const EdgeInsets.symmetric(vertical: 14),
-																								margin: const EdgeInsets.symmetric(horizontal: 20),
-																								width: double.infinity,
-																								child: Column(
-																									children: [
-																										Text(
-																											"Hủy",
-																											style: TextStyle(
-																												color: Color(0xFF072C56),
-																												fontSize: 15,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
+_actionButton(label: 'Xóa tài liệu', backgroundColor: Color(0xFFC0392B), textColor: Color(0xFFFFFFFF), margin: const EdgeInsets.only(bottom: 12, left: 20, right: 20), onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiLieu03DanhSachTaiLieu()),); }),
+_actionButton(label: 'Hủy', backgroundColor: Color(0xFFFFFFFF), textColor: Color(0xFF072C56), margin: const EdgeInsets.symmetric(horizontal: 20), outlined: true, onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiLieu05ChiTietTaiLieu()),); }),
 																				]
 																			),
 																		),
@@ -141,5 +89,41 @@ class TaiLieu06XacNhanXoaState extends State<TaiLieu06XacNhanXoa> {
 				),
 			),
 		);
+	}
+	Widget _actionButton({
+	  required String label,
+	  required Color backgroundColor,
+	  required Color textColor,
+	  required EdgeInsetsGeometry margin,
+	  required VoidCallback onTap,
+	  bool outlined = false,
+	}) {
+		return 																					InkWell(
+																						onTap: onTap,
+																						child: IntrinsicHeight(
+																							child: Container(
+																								decoration: BoxDecoration(
+												border: outlined ? Border.all(color: Color(0xFF000000), width: 1) : null,
+																									borderRadius: BorderRadius.circular(15),
+																									color: backgroundColor,
+																								),
+																								padding: const EdgeInsets.symmetric(vertical: 14),
+																								margin: margin,
+																								width: double.infinity,
+																								child: Column(
+																									children: [
+																										Text(
+																											label,
+																											style: TextStyle(
+																												color: textColor,
+																												fontSize: 15,
+																												fontWeight: FontWeight.bold,
+																											),
+																										),
+																									]
+																								),
+																							),
+																						),
+																					);
 	}
 }

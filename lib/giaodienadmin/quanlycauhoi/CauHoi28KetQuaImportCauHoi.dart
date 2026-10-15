@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi06DanhSachCauHoi.dart';
 class CauHoi28KetQuaImportCauHoi extends StatefulWidget {
 	const CauHoi28KetQuaImportCauHoi({super.key});
 	@override
@@ -32,7 +33,9 @@ class CauHoi28KetQuaImportCauHoiState extends State<CauHoi28KetQuaImportCauHoi> 
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -40,6 +43,7 @@ class CauHoi28KetQuaImportCauHoiState extends State<CauHoi28KetQuaImportCauHoi> 
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/cj5ih2td_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Text(
 																			"Kết quả import",
@@ -488,7 +492,7 @@ class CauHoi28KetQuaImportCauHoiState extends State<CauHoi28KetQuaImportCauHoi> 
 																		child: SizedBox(),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi06DanhSachCauHoi()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -514,7 +518,7 @@ class CauHoi28KetQuaImportCauHoiState extends State<CauHoi28KetQuaImportCauHoi> 
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi06DanhSachCauHoi()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

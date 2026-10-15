@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi15XacNhanXoaCauHoi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi29SuaCauHoiNhieuLuaChon.dart';
 class CauHoi14ChiTietCauHoiNhieuLuaChon extends StatefulWidget {
 	const CauHoi14ChiTietCauHoiNhieuLuaChon({super.key});
 	@override
@@ -38,7 +40,9 @@ class CauHoi14ChiTietCauHoiNhieuLuaChonState extends State<CauHoi14ChiTietCauHoi
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+																						onTap: () { Navigator.maybePop(context); },
+																						child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -46,6 +50,7 @@ class CauHoi14ChiTietCauHoiNhieuLuaChonState extends State<CauHoi14ChiTietCauHoi
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/kdbr03ab_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
+																					),
 																					),
 																					Text(
 																						"Chi tiết câu hỏi",
@@ -153,7 +158,7 @@ class CauHoi14ChiTietCauHoiNhieuLuaChonState extends State<CauHoi14ChiTietCauHoi
 																										margin: const EdgeInsets.only( bottom: 10),
 																										width: double.infinity,
 																										child: Text(
-																											"Cho hàm số y = x³ − 3x² + 2. Hàm số đồng biến trên khoảng nào dưới đây?",
+																											"Cho hàm số y = x³ - 3x² + 2. Hàm số đồng biến trên khoảng nào dưới đây?",
 																											style: TextStyle(
 																												color: Color(0xFF000000),
 																												fontSize: 14,
@@ -252,7 +257,7 @@ class CauHoi14ChiTietCauHoiNhieuLuaChonState extends State<CauHoi14ChiTietCauHoi
 																														),
 																													),
 																													Text(
-																														"(−∞; 2)",
+																														"(âˆ’âˆž; 2)",
 																														style: TextStyle(
 																															color: Color(0xFF000000),
 																															fontSize: 14,
@@ -303,7 +308,7 @@ class CauHoi14ChiTietCauHoiNhieuLuaChonState extends State<CauHoi14ChiTietCauHoi
 																														),
 																													),
 																													Text(
-																														"(−1; 1)",
+																														"(âˆ’1; 1)",
 																														style: TextStyle(
 																															color: Color(0xFF000000),
 																															fontSize: 14,
@@ -354,7 +359,7 @@ class CauHoi14ChiTietCauHoiNhieuLuaChonState extends State<CauHoi14ChiTietCauHoi
 																														),
 																													),
 																													Text(
-																														"(2; +∞)",
+																														"(2; +âˆž)",
 																														style: TextStyle(
 																															color: Color(0xFF000000),
 																															fontSize: 14,
@@ -469,7 +474,7 @@ class CauHoi14ChiTietCauHoiNhieuLuaChonState extends State<CauHoi14ChiTietCauHoi
 																				children: [
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi15XacNhanXoaCauHoi()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -517,7 +522,7 @@ class CauHoi14ChiTietCauHoiNhieuLuaChonState extends State<CauHoi14ChiTietCauHoi
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi29SuaCauHoiNhieuLuaChon()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(

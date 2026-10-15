@@ -39,7 +39,10 @@ class De14ChonCauHoiNguVanState extends State<De14ChonCauHoiNguVan> {
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+														key: const ValueKey('admin-exam-back'),
+														onTap: () => Navigator.maybePop(context),
+														child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -47,7 +50,7 @@ class De14ChonCauHoiNguVanState extends State<De14ChonCauHoiNguVan> {
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/am5prvxy_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
-																					),
+																					)),
 																					Text(
 																						"Chọn từ ngân hàng",
 																						style: TextStyle(

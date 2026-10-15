@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 class DashboardIPhone13146 extends StatefulWidget {
 	const DashboardIPhone13146({super.key});
 	@override
@@ -8,6 +9,7 @@ class DashboardIPhone13146State extends State<DashboardIPhone13146> {
 	@override
 	Widget build(BuildContext context) {
 		return Scaffold(
+			key: const ValueKey('admin-notifications-all'),
 			body: SafeArea(
 				child: Container(
 					constraints: const BoxConstraints.expand(),
@@ -32,14 +34,19 @@ class DashboardIPhone13146State extends State<DashboardIPhone13146> {
 																margin: const EdgeInsets.only( bottom: 49, left: 27),
 																child: Row(
 																	children: [
-																		Container(
-																			margin: const EdgeInsets.only( right: 22),
-																			width: 35,
-																			height: 35,
-																			child: Image.network(
-																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/ul1z2zeu_expires_30_days.png",
-																				fit: BoxFit.fill,
-																			)
+																		InkWell(
+																			key: const ValueKey('admin-back-notifications-all'),
+																			borderRadius: BorderRadius.circular(18),
+																			onTap: () => Navigator.maybePop(context),
+																			child: Container(
+																				margin: const EdgeInsets.only( right: 22),
+																				width: 35,
+																				height: 35,
+																				child: Image.network(
+																					"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/ul1z2zeu_expires_30_days.png",
+																					fit: BoxFit.fill,
+																				)
+																			),
 																		),
 																		Text(
 																			"Thông báo",
@@ -62,7 +69,8 @@ class DashboardIPhone13146State extends State<DashboardIPhone13146> {
 																children: [
 																	Expanded(
 																		child: InkWell(
-																			onTap: () { print('Pressed'); },
+																			key: const ValueKey('admin-notifications-all-tab'),
+																			onTap: () {},
 																			child: IntrinsicHeight(
 																				child: Container(
 																					decoration: BoxDecoration(
@@ -90,7 +98,11 @@ class DashboardIPhone13146State extends State<DashboardIPhone13146> {
 																	),
 																	Expanded(
 																		child: InkWell(
-																			onTap: () { print('Pressed'); },
+																			key: const ValueKey('admin-notifications-unread-tab'),
+																			onTap: () => Navigator.pushReplacementNamed(
+																				context,
+																				AdminRouteNames.unreadNotifications,
+																			),
 																			child: IntrinsicHeight(
 																				child: Container(
 																					decoration: BoxDecoration(

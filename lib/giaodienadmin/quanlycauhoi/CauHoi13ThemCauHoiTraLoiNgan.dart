@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi10ChonLoaiCauHoi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi16ThemCauHoiThanhCong.dart';
 class CauHoi13ThemCauHoiTraLoiNgan extends StatefulWidget {
 	const CauHoi13ThemCauHoiTraLoiNgan({super.key});
 	@override
@@ -38,7 +40,9 @@ class CauHoi13ThemCauHoiTraLoiNganState extends State<CauHoi13ThemCauHoiTraLoiNg
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+																						onTap: () { Navigator.maybePop(context); },
+																						child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -46,6 +50,7 @@ class CauHoi13ThemCauHoiTraLoiNganState extends State<CauHoi13ThemCauHoiTraLoiNg
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/c9kxyjhp_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
+																					),
 																					),
 																					Text(
 																						"Thêm câu hỏi",
@@ -238,7 +243,7 @@ class CauHoi13ThemCauHoiTraLoiNganState extends State<CauHoi13ThemCauHoiTraLoiNg
 																																	child: Column(
 																																		children: [
 																																			Text(
-																																				"−",
+																																				"-",
 																																				style: TextStyle(
 																																					color: Color(0xFF072C56),
 																																					fontSize: 24,
@@ -389,7 +394,7 @@ class CauHoi13ThemCauHoiTraLoiNganState extends State<CauHoi13ThemCauHoiTraLoiNg
 																												margin: const EdgeInsets.only( right: 31),
 																												width: double.infinity,
 																												child: Text(
-																													"Chấp nhận cả dấu chấm “.” thay dấu phẩy (1.5 = 1,5)",
+																													"Chấp nhận các đáp án đúng: -1,5; -1,50; -1,500; -1,5000",
 																													style: TextStyle(
 																														color: Color(0xFF000000),
 																														fontSize: 13,
@@ -481,7 +486,7 @@ class CauHoi13ThemCauHoiTraLoiNganState extends State<CauHoi13ThemCauHoiTraLoiNg
 																				children: [
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi10ChonLoaiCauHoi()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -513,7 +518,7 @@ class CauHoi13ThemCauHoiTraLoiNganState extends State<CauHoi13ThemCauHoiTraLoiNg
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi16ThemCauHoiThanhCong()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(

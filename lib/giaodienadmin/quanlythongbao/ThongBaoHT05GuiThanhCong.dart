@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT01DanhSachDaGui.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT06ChiTietThongBao.dart';
 class ThongBaoHT05GuiThanhCong extends StatefulWidget {
 	const ThongBaoHT05GuiThanhCong({super.key});
 	@override
@@ -32,7 +34,9 @@ class ThongBaoHT05GuiThanhCongState extends State<ThongBaoHT05GuiThanhCong> {
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -40,6 +44,7 @@ class ThongBaoHT05GuiThanhCongState extends State<ThongBaoHT05GuiThanhCong> {
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/fm6amv4u_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Text(
 																			"Thông báo hệ thống",
@@ -62,7 +67,7 @@ class ThongBaoHT05GuiThanhCongState extends State<ThongBaoHT05GuiThanhCong> {
 															child: Column(
 																children: [
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongBaoHT06ChiTietThongBao()),); },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(
@@ -76,7 +81,7 @@ class ThongBaoHT05GuiThanhCongState extends State<ThongBaoHT05GuiThanhCong> {
 																						crossAxisAlignment: CrossAxisAlignment.start,
 																						children: [
 																							Text(
-																								"✓",
+																								"✅",
 																								style: TextStyle(
 																									color: Color(0xFF168763),
 																									fontSize: 48,
@@ -117,7 +122,7 @@ class ThongBaoHT05GuiThanhCongState extends State<ThongBaoHT05GuiThanhCong> {
 																		child: SizedBox(),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongBaoHT06ChiTietThongBao()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -143,7 +148,7 @@ class ThongBaoHT05GuiThanhCongState extends State<ThongBaoHT05GuiThanhCong> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongBaoHT01DanhSachDaGui()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

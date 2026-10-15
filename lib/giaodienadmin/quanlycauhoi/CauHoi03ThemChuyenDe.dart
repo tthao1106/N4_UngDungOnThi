@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi02DanhSachChuyenDe.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi04ThemChuyenDeThanhCong.dart';
 class CauHoi03ThemChuyenDe extends StatefulWidget {
 	const CauHoi03ThemChuyenDe({super.key});
 	@override
@@ -33,7 +35,9 @@ class CauHoi03ThemChuyenDeState extends State<CauHoi03ThemChuyenDe> {
 																margin: const EdgeInsets.only( bottom: 39, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -41,6 +45,7 @@ class CauHoi03ThemChuyenDeState extends State<CauHoi03ThemChuyenDe> {
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/yno95ypk_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Text(
 																			"Thêm chuyên đề",
@@ -213,7 +218,7 @@ class CauHoi03ThemChuyenDeState extends State<CauHoi03ThemChuyenDe> {
 																mainAxisAlignment: MainAxisAlignment.spaceBetween,
 																children: [
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi02DanhSachChuyenDe()),); },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(
@@ -244,7 +249,7 @@ class CauHoi03ThemChuyenDeState extends State<CauHoi03ThemChuyenDe> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi04ThemChuyenDeThanhCong()),); },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi15XacNhanXoaCauHoi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi31SuaCauHoiTraLoiNgan.dart';
 class CauHoi24ChiTietCauHoiTraLoiNgan extends StatefulWidget {
 	const CauHoi24ChiTietCauHoiTraLoiNgan({super.key});
 	@override
@@ -38,7 +40,9 @@ class CauHoi24ChiTietCauHoiTraLoiNganState extends State<CauHoi24ChiTietCauHoiTr
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+																						onTap: () { Navigator.maybePop(context); },
+																						child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -46,6 +50,7 @@ class CauHoi24ChiTietCauHoiTraLoiNganState extends State<CauHoi24ChiTietCauHoiTr
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/0igkcrf2_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
+																					),
 																					),
 																					Text(
 																						"Chi tiết câu hỏi",
@@ -290,7 +295,7 @@ class CauHoi24ChiTietCauHoiTraLoiNganState extends State<CauHoi24ChiTietCauHoiTr
 																										margin: const EdgeInsets.only( left: 15),
 																										width: double.infinity,
 																										child: Text(
-																											"y′ = −2x + 4 = 0 ⇔ x = 2 ∈ [0; 3]. y(0) = 1, y(2) = 5, y(3) = 4. Vậy giá trị lớn nhất bằng 5.",
+																											"y' = −2x + 4 = 0 ⇔ x = 2 ∈ [0; 3]. y(0) = 1, y(2) = 5, y(3) = 4. Vậy giá trị lớn nhất bằng 5.",
 																											style: TextStyle(
 																												color: Color(0xFF000000),
 																												fontSize: 13,
@@ -360,7 +365,7 @@ class CauHoi24ChiTietCauHoiTraLoiNganState extends State<CauHoi24ChiTietCauHoiTr
 																				children: [
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi15XacNhanXoaCauHoi()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -408,7 +413,7 @@ class CauHoi24ChiTietCauHoiTraLoiNganState extends State<CauHoi24ChiTietCauHoiTr
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi31SuaCauHoiTraLoiNgan()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
