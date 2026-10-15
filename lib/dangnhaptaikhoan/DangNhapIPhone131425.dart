@@ -213,27 +213,19 @@ class DangNhapIPhone131425State extends State<DangNhapIPhone131425> {
 																			),
 																		),
 																	),
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 13),
-																		child: Text(
-																			"Gửi lại mã",
-																			style: TextStyle(
-																				color: Color(0xFF0E4974),
-																				fontSize: 13,
-																				fontWeight: FontWeight.bold,
-																			),
-																		),
-																	),
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 48),
-																		child: Text(
-																			"Đổi Email hoặc số điện thoại",
-																			style: TextStyle(
-																				color: Color(0xFF000000),
-																				fontSize: 15,
-																			),
-																		),
-																	),
+																	Expanded(
+  child: Container(
+    margin: const EdgeInsets.only(bottom: 48),
+    child: const Text(
+      "Đổi Email hoặc số điện thoại",
+      style: TextStyle(
+        color: Color(0xFF000000),
+        fontSize: 15,
+      ),
+      softWrap: true,
+    ),
+  ),
+),
 																]
 															),
 														),

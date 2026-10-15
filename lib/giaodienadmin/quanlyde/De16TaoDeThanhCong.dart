@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De04TaoDeBuoc1ThongTin.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De19XemDeToan%20.dart';
 class De16TaoDeThanhCong extends StatefulWidget {
 	const De16TaoDeThanhCong({super.key});
 	@override
@@ -146,7 +149,9 @@ class De16TaoDeThanhCongState extends State<De16TaoDeThanhCong> {
 																			child: Column(
 																				children: [
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () { 
+                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const De19XemDeToan()));
+                                             },
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -174,7 +179,9 @@ class De16TaoDeThanhCongState extends State<De16TaoDeThanhCong> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () { 
+                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const De01DanhSachDeThi()));
+                                            },
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -206,7 +213,9 @@ class De16TaoDeThanhCongState extends State<De16TaoDeThanhCong> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () { 
+                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const De04TaoDeBuoc1ThongTin()));
+                                             },
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(

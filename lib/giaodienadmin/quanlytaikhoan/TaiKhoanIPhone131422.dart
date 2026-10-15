@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131414.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131423.dart';
 class TaiKhoanIPhone131422 extends StatefulWidget {
 	const TaiKhoanIPhone131422({super.key});
 	@override
@@ -314,24 +316,28 @@ class TaiKhoanIPhone131422State extends State<TaiKhoanIPhone131422> {
 																			margin: const EdgeInsets.only( bottom: 8, left: 13),
 																			width: double.infinity,
 																			child: Row(
-																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																				children: [
-																					Text(
-																						"Đăng nhập lần cuối  01/10/2026  ",
-																						style: TextStyle(
-																							color: Color(0xFF000000),
-																							fontSize: 13,
-																						),
-																					),
-																					Text(
-																						"7 : 30",
-																						style: TextStyle(
-																							color: Color(0xFF000000),
-																							fontSize: 13,
-																						),
-																					),
-																				]
-																			),
+  children: [
+    Expanded(
+      child: Text(
+        "Đăng nhập lần cuối  01/10/2026",
+        style: const TextStyle(
+          color: Color(0xFF000000),
+          fontSize: 13,
+        ),
+        overflow: TextOverflow.ellipsis,
+        maxLines: 1,
+      ),
+    ),
+    const SizedBox(width: 8),
+    const Text(
+      "7 : 30",
+      style: TextStyle(
+        color: Color(0xFF000000),
+        fontSize: 13,
+      ),
+    ),
+  ],
+),
 																		),
 																	),
 																	IntrinsicHeight(
@@ -414,7 +420,9 @@ class TaiKhoanIPhone131422State extends State<TaiKhoanIPhone131422> {
 																children: [
 																	Expanded(
 																		child: InkWell(
-																			onTap: () { print('Pressed'); },
+																			onTap: () { 
+                                        Navigator.push(context, MaterialPageRoute(builder: (context) => TaiKhoanIPhone131423()));
+                                       },
 																			child: IntrinsicHeight(
 																				child: Container(
 																					decoration: BoxDecoration(
@@ -442,7 +450,10 @@ class TaiKhoanIPhone131422State extends State<TaiKhoanIPhone131422> {
 																	),
 																	Expanded(
 																		child: InkWell(
-																			onTap: () { print('Pressed'); },
+																			onTap: () { 
+                                      Navigator.push(context, MaterialPageRoute(builder: (context) => TaiKhoanIPhone131414()));
+                                     },
+                                       
 																			child: IntrinsicHeight(
 																				child: Container(
 																					decoration: BoxDecoration(

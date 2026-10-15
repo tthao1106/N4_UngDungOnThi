@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardMenuMoRong.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131415.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131422.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131429.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131430.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131431.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131432.dart';
 class TaiKhoanIPhone13149 extends StatefulWidget {
 	const TaiKhoanIPhone13149({super.key});
 	@override
@@ -33,6 +40,11 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
+                                    InkWell(
+                                      onTap: (){
+                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const DashboardMenuMoRong()));
+                                      },
+                                      child:
 																		Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
@@ -42,6 +54,7 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 																				fit: BoxFit.fill,
 																			)
 																		),
+                                    ),
 																		Text(
 																			"Quản lý tài khoản",
 																			style: TextStyle(
@@ -68,7 +81,9 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 																				child: Row(
 																					children: [
 																						InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone13149()));
+                            },
 																							child: IntrinsicWidth(
 																								child: IntrinsicHeight(
 																									child: Container(
@@ -96,7 +111,9 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 																							),
 																						),
 																						InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131429()));
+                            },
 																							child: IntrinsicWidth(
 																								child: IntrinsicHeight(
 																									child: Container(
@@ -128,7 +145,9 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 																							),
 																						),
 																						InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131430()));
+                            },
 																							child: IntrinsicWidth(
 																								child: IntrinsicHeight(
 																									child: Container(
@@ -168,7 +187,9 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 																			child: Row(
 																				children: [
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131432()));
+                            },
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -200,7 +221,9 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131431()));
+                            },
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -292,7 +315,10 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 															),
 														),
 													),
-													IntrinsicHeight(
+													InkWell(
+                            onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131422()));
+                            },
 														child: Container(
 															decoration: BoxDecoration(
 																border: Border.all(
@@ -357,7 +383,7 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 																						borderRadius: BorderRadius.circular(10),
 																						color: Color(0xFF97A9EA),
 																					),
-																					padding: const EdgeInsets.only( top: 4, bottom: 4, left: 20, right: 20),
+																					padding: const EdgeInsets.only( top: 4, bottom: 4, left: 10, right: 10),
 																					child: Column(
 																						crossAxisAlignment: CrossAxisAlignment.start,
 																						children: [
@@ -387,7 +413,10 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 															),
 														),
 													),
-													IntrinsicHeight(
+													InkWell(
+                            onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131422()));
+                            },
 														child: Container(
 															decoration: BoxDecoration(
 																border: Border.all(
@@ -480,7 +509,10 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 															),
 														),
 													),
-													IntrinsicHeight(
+													InkWell(
+                            onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131422()));
+                            },
 														child: Container(
 															decoration: BoxDecoration(
 																border: Border.all(
@@ -990,7 +1022,10 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 															),
 														),
 													),
-													IntrinsicHeight(
+													InkWell(
+                            onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => TaiKhoanIPhone131415()));
+                            },
 														child: Container(
 															margin: const EdgeInsets.only( bottom: 13),
 															width: double.infinity,
@@ -1010,77 +1045,7 @@ class TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
 															),
 														),
 													),
-													IntrinsicHeight(
-														child: Container(
-															color: Color(0xFFD8EFF4),
-															padding: const EdgeInsets.only( top: 14, bottom: 14, left: 22, right: 22),
-															margin: const EdgeInsets.only( bottom: 2),
-															width: double.infinity,
-															child: Row(
-																children: [
-																	Container(
-																		margin: const EdgeInsets.only( right: 41),
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/o851cwjt_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Container(
-																		width: 25,
-																		height: 25,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/jl5px7vy_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/5g0e0pza_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/4upi5dgt_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/31uk1nz8_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																]
-															),
-														),
-													),
+													
 												],
 											)
 										),

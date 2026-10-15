@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone13149.dart';
 class DashboardMenuMoRong extends StatefulWidget {
 	const DashboardMenuMoRong({super.key});
 	@override
@@ -32,6 +35,11 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
+                                    InkWell(
+                                      onTap: () {
+                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const DashboardIPhone13145()));
+                                      },
+                                      child: 
 																		Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
@@ -41,6 +49,7 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																				fit: BoxFit.fill,
 																			)
 																		),
+                                    ),
 																		Text(
 																			"Quản lý",
 																			style: TextStyle(
@@ -79,6 +88,11 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																								child: Column(
 																									crossAxisAlignment: CrossAxisAlignment.start,
 																									children: [
+                                                    InkWell(
+                                                      onTap: (){
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone13149()));
+                                                      },
+                                                    child:
 																										Container(
 																											margin: const EdgeInsets.only( bottom: 2),
 																											child: Text(
@@ -90,6 +104,7 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																												),
 																											),
 																										),
+                                                    ),
 																										Text(
 																											"1.284 tài khoản",
 																											style: TextStyle(
@@ -97,8 +112,10 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																												fontSize: 12,
 																											),
 																										),
+                                                    
 																									]
 																								),
+                                              
 																							),
 																						),
 																					),
@@ -235,7 +252,11 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																								child: Column(
 																									crossAxisAlignment: CrossAxisAlignment.start,
 																									children: [
-																										Container(
+                                                    InkWell(
+                                                      onTap: (){
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const De01DanhSachDeThi()));
+                                                      },
+																										child: Container(
 																											margin: const EdgeInsets.only( bottom: 2),
 																											child: Text(
 																												"Đề ôn / thi",
@@ -246,6 +267,7 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 																												),
 																											),
 																										),
+                                                    ),
 																										Text(
 																											"42 đề",
 																											style: TextStyle(
@@ -376,76 +398,7 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
 															),
 														),
 													),
-													IntrinsicHeight(
-														child: Container(
-															color: Color(0xFFD8EFF4),
-															padding: const EdgeInsets.only( top: 14, bottom: 14, left: 21, right: 21),
-															width: double.infinity,
-															child: Row(
-																children: [
-																	Container(
-																		margin: const EdgeInsets.only( right: 41),
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/4tj1m18v_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Container(
-																		width: 25,
-																		height: 25,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/cgmh6tr5_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/xnhgulkp_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/t786bwn4_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/pixbpa2f_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																]
-															),
-														),
-													),
+													
 												],
 											)
 										),

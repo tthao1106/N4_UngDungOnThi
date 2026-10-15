@@ -32,13 +32,16 @@ class CaNhan05NhatKyHoatDongState extends State<CaNhan05NhatKyHoatDong> {
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
-																			margin: const EdgeInsets.only( right: 18),
-																			width: 35,
-																			height: 35,
+																		InkWell(
+                                      onTap: (){
+                                        Navigator.pop(context);
+                                      },
 																			child: Image.network(
-																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/ugowjzmt_expires_30_days.png",
+																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/954atvrv_expires_30_days.png",
 																				fit: BoxFit.fill,
+                                        height: 30,
+                                        width: 30,
+                                        
 																			)
 																		),
 																		Text(
