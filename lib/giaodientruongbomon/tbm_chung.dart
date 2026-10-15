@@ -5,13 +5,10 @@ import 'package:ungdungonthi/giaodientruongbomon/quanlycauhoi/tbm_nganhang.dart'
 import 'package:ungdungonthi/giaodientruongbomon/thongke/tbm_tk.dart';
 import 'package:ungdungonthi/giaodientruongbomon/trangchu/tbm_dashboard.dart';
 
-/// ============================================================
-/// FILE DÙNG CHUNG CỦA GIAO DIỆN TRƯỞNG BỘ MÔN
-/// TbmBottomNav : thanh điều hướng 5 tab ở dưới cùng
-/// ============================================================
+// FILE DÙNG CHUNG CỦA GIAO DIỆN TRƯỞNG BỘ MÔN
+
 class TbmBottomNav extends StatelessWidget {
-  /// Tab đang chọn: 0 Trang chủ, 1 Duyệt, 2 Ngân hàng, 3 Thống kê, 4 Cá nhân
-  /// (-1 = không tab nào được tô sáng)
+
   final int chiSo;
 
   const TbmBottomNav({super.key, required this.chiSo});
@@ -42,8 +39,7 @@ class TbmBottomNav extends StatelessWidget {
                 Expanded(
                   child: InkWell(
                     onTap: () {
-                      if (i == chiSo) return; // đang đứng ở tab này rồi
-                      // pushReplacement: thay màn hình hiện tại, tránh chồng nhiều trang
+                      if (i == chiSo) return; 
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(builder: (context) => cacMuc[i].trang()),

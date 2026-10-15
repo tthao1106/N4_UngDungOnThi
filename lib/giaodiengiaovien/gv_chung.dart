@@ -5,18 +5,10 @@ import 'package:ungdungonthi/giaodiengiaovien/quanlycauhoi/gv_nganhangcauhoi.dar
 import 'package:ungdungonthi/giaodiengiaovien/quanlydethi/gv_quanlydethi.dart';
 import 'package:ungdungonthi/giaodiengiaovien/trangchu/gv_dashboard.dart';
 
-/// ============================================================
 /// FILE DÙNG CHUNG CỦA GIAO DIỆN GIÁO VIÊN
-/// 1) GvBottomNav : thanh điều hướng 5 tab ở dưới cùng
-/// 2) gvMoLuong / gvKetThucLuong : mở & đóng 1 "luồng nhiều bước"
-/// ============================================================
 
-/// Tên đặt cho route đầu tiên của 1 luồng (tạo đề, tạo câu hỏi...).
 const String kGvLuong = 'gv_luong';
 
-/// Mở màn hình ĐẦU TIÊN của 1 luồng nhiều bước.
-/// Dùng thay cho Navigator.push khi màn hình đó là điểm bắt đầu của luồng,
-/// để sau này gvKetThucLuong biết phải quay về đâu.
 void gvMoLuong(BuildContext context, Widget manHinh) {
   Navigator.push(
     context,
@@ -27,7 +19,6 @@ void gvMoLuong(BuildContext context, Widget manHinh) {
   );
 }
 
-/// Đóng cả luồng: quay về màn hình đã mở luồng (dù đang ở bước thứ mấy).
 void gvKetThucLuong(BuildContext context) {
   final nav = Navigator.of(context);
   var timThay = false;
@@ -42,8 +33,7 @@ void gvKetThucLuong(BuildContext context) {
 }
 
 class GvBottomNav extends StatelessWidget {
-  /// Tab đang chọn: 0 Trang chủ, 1 Câu hỏi, 2 Đề thi, 3 Chấm bài, 4 Cá nhân
-  /// (-1 = không tab nào được tô sáng)
+
   final int chiSo;
 
   const GvBottomNav({super.key, required this.chiSo});
@@ -74,8 +64,7 @@ class GvBottomNav extends StatelessWidget {
                 Expanded(
                   child: InkWell(
                     onTap: () {
-                      if (i == chiSo) return; // đang đứng ở tab này rồi
-                      // pushReplacement: thay màn hình hiện tại, tránh chồng nhiều trang
+                      if (i == chiSo) return; 
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(builder: (context) => cacMuc[i].trang()),
