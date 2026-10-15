@@ -1,8 +1,39 @@
 import 'package:flutter/material.dart';
-class De05TaoDeBuoc2CauTrucToan  extends StatefulWidget {
-	const De05TaoDeBuoc2CauTrucToan ({super.key});
-	@override
-	De05TaoDeBuoc2CauTrucToanState createState() => De05TaoDeBuoc2CauTrucToanState();
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De07SoanDeTongQuanToan%20.dart';
+
+const _blue = Color(0xFF144497);
+const _navy = Color(0xFF072C56);
+const _green = Color(0xFF168763);
+const _grey = Color(0xFF6B7280);
+const _base = 'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/';
+
+Widget _img(String file, double w, double h, {double radius = 0}) => SizedBox(
+      width: w,
+      height: h,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.network('$_base$file', fit: BoxFit.fill),
+      ),
+    );
+
+/// Dữ liệu một phần của đề
+class _Part {
+  final String roman, title, subtitle, count, points, total;
+  final String minusIcon, plusIcon;
+  final double plusWidth;
+  final String? note;
+  const _Part({
+    required this.roman,
+    required this.title,
+    required this.subtitle,
+    required this.count,
+    required this.points,
+    required this.total,
+    required this.minusIcon,
+    required this.plusIcon,
+    this.plusWidth = 28,
+    this.note,
+  });
 }
 class De05TaoDeBuoc2CauTrucToanState extends State<De05TaoDeBuoc2CauTrucToan > {
 	String textField1 = '';
@@ -39,7 +70,10 @@ class De05TaoDeBuoc2CauTrucToanState extends State<De05TaoDeBuoc2CauTrucToan > {
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+														key: const ValueKey('admin-exam-back'),
+														onTap: () => Navigator.maybePop(context),
+														child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -47,7 +81,7 @@ class De05TaoDeBuoc2CauTrucToanState extends State<De05TaoDeBuoc2CauTrucToan > {
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/fxwbde8x_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
-																					),
+																					)),
 																					Text(
 																						"Cấu trúc đề",
 																						style: TextStyle(

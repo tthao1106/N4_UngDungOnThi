@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi06DanhSachCauHoi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi14ChiTietCauHoiNhieuLuaChon.dart';
 class CauHoi15XacNhanXoaCauHoi extends StatefulWidget {
 	const CauHoi15XacNhanXoaCauHoi({super.key});
 	@override
@@ -88,7 +90,7 @@ class CauHoi15XacNhanXoaCauHoiState extends State<CauHoi15XacNhanXoaCauHoi> {
 																								children: [
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi14ChiTietCauHoiNhieuLuaChon()),); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -120,7 +122,7 @@ class CauHoi15XacNhanXoaCauHoiState extends State<CauHoi15XacNhanXoaCauHoi> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi06DanhSachCauHoi()),); },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(

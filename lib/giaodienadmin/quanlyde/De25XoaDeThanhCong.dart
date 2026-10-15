@@ -28,7 +28,10 @@ class De25XoaDeThanhCongState extends State<De25XoaDeThanhCong> {
 												children: [
 													IntrinsicWidth(
 														child: IntrinsicHeight(
-															child: Container(
+															child: InkWell(
+														key: const ValueKey('admin-exam-back'),
+														onTap: () => Navigator.maybePop(context),
+														child: Container(
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
@@ -51,7 +54,7 @@ class De25XoaDeThanhCongState extends State<De25XoaDeThanhCong> {
 																		),
 																	]
 																),
-															),
+															)),
 														),
 													),
 													IntrinsicHeight(

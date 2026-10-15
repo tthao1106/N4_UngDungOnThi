@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc09ChiTietTruong.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc11XacNhanLuu.dart';
 class TruongHoc10ChinhSua extends StatefulWidget {
 	const TruongHoc10ChinhSua({super.key});
 	@override
@@ -38,7 +40,9 @@ class TruongHoc10ChinhSuaState extends State<TruongHoc10ChinhSua> {
 																child: Row(
 																	crossAxisAlignment: CrossAxisAlignment.start,
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -46,6 +50,7 @@ class TruongHoc10ChinhSuaState extends State<TruongHoc10ChinhSua> {
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/i8zoqyhj_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Container(
 																			margin: const EdgeInsets.only( top: 3, right: 18),
@@ -253,7 +258,7 @@ class TruongHoc10ChinhSuaState extends State<TruongHoc10ChinhSua> {
 																					setState(() { textField3 = value; });
 																				},
 																				decoration: InputDecoration(
-																					hintText: "Số 1 Đường Láng, Đống Đa",
+																					hintText: "Số 1 Đường Láng, Quận Đống Đa",
 																					isDense: true,
 																					contentPadding: const EdgeInsets.only( top: 10, bottom: 10, left: 23, right: 23),
 																					border: InputBorder.none,
@@ -319,7 +324,7 @@ class TruongHoc10ChinhSuaState extends State<TruongHoc10ChinhSua> {
 																mainAxisAlignment: MainAxisAlignment.spaceBetween,
 																children: [
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc09ChiTietTruong()),); },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(
@@ -350,7 +355,7 @@ class TruongHoc10ChinhSuaState extends State<TruongHoc10ChinhSua> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc11XacNhanLuu()),); },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(

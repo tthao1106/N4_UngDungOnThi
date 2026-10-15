@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc03BoLoc.dart';
 class TruongHoc04KhongCoKetQua extends StatefulWidget {
 	const TruongHoc04KhongCoKetQua({super.key});
 	@override
@@ -33,14 +34,17 @@ class TruongHoc04KhongCoKetQuaState extends State<TruongHoc04KhongCoKetQua> {
 																margin: const EdgeInsets.only( bottom: 19, left: 27),
 																child: Row(
 																	children: [
-																		Container(
-																			margin: const EdgeInsets.only( right: 18),
-																			width: 35,
-																			height: 35,
-																			child: Image.network(
-																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/3jdpq9y4_expires_30_days.png",
-																				fit: BoxFit.fill,
-																			)
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
+																				margin: const EdgeInsets.only( right: 18),
+																				width: 35,
+																				height: 35,
+																				child: Image.network(
+																					"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/3jdpq9y4_expires_30_days.png",
+																					fit: BoxFit.fill,
+																				)
+																			),
 																		),
 																		Text(
 																			"Quản lý trường học",
@@ -62,7 +66,7 @@ class TruongHoc04KhongCoKetQuaState extends State<TruongHoc04KhongCoKetQua> {
 															child: Column(
 																children: [
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc03BoLoc()),); },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(

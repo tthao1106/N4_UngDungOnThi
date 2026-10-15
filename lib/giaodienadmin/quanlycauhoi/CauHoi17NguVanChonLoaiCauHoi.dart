@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi19NguVanThemCauHoiDocHieu.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi20NguVanThemCauHoiViet.dart';
 class CauHoi17NguVanChonLoaiCauHoi extends StatefulWidget {
 	const CauHoi17NguVanChonLoaiCauHoi({super.key});
 	@override
@@ -39,7 +41,9 @@ class CauHoi17NguVanChonLoaiCauHoiState extends State<CauHoi17NguVanChonLoaiCauH
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+																						onTap: () { Navigator.maybePop(context); },
+																						child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -47,6 +51,7 @@ class CauHoi17NguVanChonLoaiCauHoiState extends State<CauHoi17NguVanChonLoaiCauH
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/biabx924_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
+																					),
 																					),
 																					Text(
 																						"Thêm câu hỏi",
@@ -68,7 +73,7 @@ class CauHoi17NguVanChonLoaiCauHoiState extends State<CauHoi17NguVanChonLoaiCauH
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
 																					Text(
-																						"Ngữ văn › Thơ hiện đại › Vận dụng",
+																						"Ngữ văn > Thơ hiện đại > Vận dụng",
 																						style: TextStyle(
 																							color: Color(0xFF144497),
 																							fontSize: 13,
@@ -109,7 +114,7 @@ class CauHoi17NguVanChonLoaiCauHoiState extends State<CauHoi17NguVanChonLoaiCauH
 																							child: Row(
 																								children: [
 																									InkWell(
-																										onTap: () { print('Pressed'); },
+																										onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi19NguVanThemCauHoiDocHieu()),); },
 																										child: IntrinsicWidth(
 																											child: IntrinsicHeight(
 																												child: Container(
@@ -200,7 +205,7 @@ class CauHoi17NguVanChonLoaiCauHoiState extends State<CauHoi17NguVanChonLoaiCauH
 																							child: Row(
 																								children: [
 																									InkWell(
-																										onTap: () { print('Pressed'); },
+																										onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi20NguVanThemCauHoiViet()),); },
 																										child: IntrinsicWidth(
 																											child: IntrinsicHeight(
 																												child: Container(

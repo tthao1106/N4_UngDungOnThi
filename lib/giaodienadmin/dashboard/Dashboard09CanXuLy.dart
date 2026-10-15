@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 class Dashboard09CanXuLy extends StatefulWidget {
 	const Dashboard09CanXuLy({super.key});
 	@override
@@ -9,6 +10,7 @@ class Dashboard09CanXuLyState extends State<Dashboard09CanXuLy> {
 	Widget build(BuildContext context) {
 		return Scaffold(
 			body: SafeArea(
+				bottom: false,
 				child: Container(
 					constraints: const BoxConstraints.expand(),
 					color: Color(0xFFFFFFFF),
@@ -291,76 +293,6 @@ class Dashboard09CanXuLyState extends State<Dashboard09CanXuLy> {
 															),
 														),
 													),
-													IntrinsicHeight(
-														child: Container(
-															color: Color(0xFFD8EFF4),
-															padding: const EdgeInsets.only( top: 14, bottom: 14, left: 21, right: 21),
-															width: double.infinity,
-															child: Row(
-																children: [
-																	Container(
-																		margin: const EdgeInsets.only( right: 41),
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/sbvfvzay_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Container(
-																		width: 25,
-																		height: 25,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/lyl1k5wc_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/gz87ra7o_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/q44pa5gi_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/eys8re04_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																]
-															),
-														),
-													),
 												],
 											)
 										),
@@ -370,6 +302,10 @@ class Dashboard09CanXuLyState extends State<Dashboard09CanXuLy> {
 						],
 					),
 				),
+			),
+			bottomNavigationBar: SafeArea(
+				top: false,
+				child: const AdminBottomNavigation(currentIndex: 3),
 			),
 		);
 	}

@@ -1,10 +1,63 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/lotrinhontap/LoTrinhHocTap.dart';
 class ThiepLapMucTieu extends StatefulWidget {
 	const ThiepLapMucTieu({super.key});
 	@override
 	ThiepLapMucTieuState createState() => ThiepLapMucTieuState();
 }
 class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
+	final Set<String> _selectedSubjects = {};
+	DateTime _examDate = DateTime(2027, 6, 11);
+	int? _dailyStudyHours;
+
+	void _toggleSubject(String subject) {
+		setState(() {
+			if (!_selectedSubjects.add(subject)) {
+				_selectedSubjects.remove(subject);
+			}
+		});
+	}
+
+	Future<void> _selectExamDate() async {
+		final now = DateTime.now();
+		final selectedDate = await showDatePicker(
+			context: context,
+			initialDate: _examDate.isBefore(now) ? now : _examDate,
+			firstDate: DateTime(now.year, now.month, now.day),
+			lastDate: DateTime(now.year + 10),
+		);
+
+		if (selectedDate != null && mounted) {
+			setState(() => _examDate = selectedDate);
+		}
+	}
+
+	Future<void> _selectDailyStudyHours() async {
+		final selectedHours = await showDialog<int>(
+			context: context,
+			builder: (context) => SimpleDialog(
+				title: const Text('Giờ học mỗi ngày'),
+				children: [
+					for (var hours = 1; hours <= 12; hours++)
+						SimpleDialogOption(
+							onPressed: () => Navigator.pop(context, hours),
+							child: Text('$hours giờ'),
+						),
+				],
+			),
+		);
+
+		if (selectedHours != null && mounted) {
+			setState(() => _dailyStudyHours = selectedHours);
+		}
+	}
+
+	String _formattedExamDate() {
+		final day = _examDate.day.toString().padLeft(2, '0');
+		final month = _examDate.month.toString().padLeft(2, '0');
+		return '$day/$month/${_examDate.year}';
+	}
+
 	@override
 	Widget build(BuildContext context) {
 		return Scaffold(
@@ -34,15 +87,20 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 															width: double.infinity,
 															child: Row(
 																children: [
-																	Container(
-																		margin: const EdgeInsets.only( left: 20, right: 10),
-																		width: 24,
-																		height: 24,
-																		child: Image.network(
+																	InkWell(
+																		onTap: () {
+																			Navigator.pop(context);
+																		},
+																		child: Container(
+																			margin: const EdgeInsets.only(left: 20, right: 10),
+																			width: 24,
+																			height: 24,
+																			child: Image.network(
 																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/5ps6a3YicO/9z072rpe_expires_30_days.png",
 																			fit: BoxFit.fill,
-																		)
-																	),
+																			),
+																		),
+																		),
 																	Text(
 																		"Lộ trình học tập",
 																		style: TextStyle(
@@ -158,12 +216,17 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																								children: [
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () => _toggleSubject('Toán'),
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
+																														color: _selectedSubjects.contains('Toán')
+																															? const Color(0xFFEAF0FF)
+																															: null,
 																														border: Border.all(
-																															color: Color(0xFF000000),
+																															color: _selectedSubjects.contains('Toán')
+																																? const Color(0xFF0045D1)
+																																: const Color(0xFF000000),
 																															width: 1,
 																														),
 																														borderRadius: BorderRadius.circular(20),
@@ -176,7 +239,9 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																															Text(
 																																"Toán",
 																																style: TextStyle(
-																																	color: Color(0xFF000000),
+																																	color: _selectedSubjects.contains('Toán')
+																																		? const Color(0xFF0045D1)
+																																		: const Color(0xFF000000),
 																																	fontSize: 15,
 																																	fontWeight: FontWeight.bold,
 																																),
@@ -189,12 +254,17 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () => _toggleSubject('Vật lý'),
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
+																														color: _selectedSubjects.contains('Vật lý')
+																															? const Color(0xFFEAF0FF)
+																															: null,
 																														border: Border.all(
-																															color: Color(0xFF000000),
+																															color: _selectedSubjects.contains('Vật lý')
+																																? const Color(0xFF0045D1)
+																																: const Color(0xFF000000),
 																															width: 1,
 																														),
 																														borderRadius: BorderRadius.circular(20),
@@ -207,7 +277,9 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																															Text(
 																																"Vật lý",
 																																style: TextStyle(
-																																	color: Color(0xFF000000),
+																																	color: _selectedSubjects.contains('Vật lý')
+																																		? const Color(0xFF0045D1)
+																																		: const Color(0xFF000000),
 																																	fontSize: 15,
 																																	fontWeight: FontWeight.bold,
 																																),
@@ -220,12 +292,17 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () => _toggleSubject('Hoá học'),
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
+																														color: _selectedSubjects.contains('Hoá học')
+																															? const Color(0xFFEAF0FF)
+																															: null,
 																														border: Border.all(
-																															color: Color(0xFF000000),
+																															color: _selectedSubjects.contains('Hoá học')
+																																? const Color(0xFF0045D1)
+																																: const Color(0xFF000000),
 																															width: 1,
 																														),
 																														borderRadius: BorderRadius.circular(20),
@@ -237,7 +314,9 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																															Text(
 																																"Hoá học",
 																																style: TextStyle(
-																																	color: Color(0xFF000000),
+																																	color: _selectedSubjects.contains('Hoá học')
+																																		? const Color(0xFF0045D1)
+																																		: const Color(0xFF000000),
 																																	fontSize: 15,
 																																	fontWeight: FontWeight.bold,
 																																),
@@ -259,13 +338,18 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																								child: Row(
 																									children: [
 																										InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () => _toggleSubject('Tiếng anh'),
 																											child: IntrinsicWidth(
 																												child: IntrinsicHeight(
 																													child: Container(
 																														decoration: BoxDecoration(
+																															color: _selectedSubjects.contains('Tiếng anh')
+																																? const Color(0xFFEAF0FF)
+																																: null,
 																															border: Border.all(
-																																color: Color(0xFF000000),
+																																color: _selectedSubjects.contains('Tiếng anh')
+																																	? const Color(0xFF0045D1)
+																																	: const Color(0xFF000000),
 																																width: 1,
 																															),
 																															borderRadius: BorderRadius.circular(20),
@@ -278,25 +362,32 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																																Text(
 																																	"Tiếng anh",
 																																	style: TextStyle(
-																																		color: Color(0xFF000000),
+																																		color: _selectedSubjects.contains('Tiếng anh')
+																																			? const Color(0xFF0045D1)
+																																			: const Color(0xFF000000),
 																																		fontSize: 15,
 																																		fontWeight: FontWeight.bold,
 																																	),
 																																),
-																															]
+																																]
 																														),
 																													),
 																												),
 																											),
 																										),
 																										InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () => _toggleSubject('Ngữ văn'),
 																											child: IntrinsicWidth(
 																												child: IntrinsicHeight(
 																													child: Container(
 																														decoration: BoxDecoration(
+																															color: _selectedSubjects.contains('Ngữ văn')
+																																? const Color(0xFFEAF0FF)
+																																: null,
 																															border: Border.all(
-																																color: Color(0xFF000000),
+																																color: _selectedSubjects.contains('Ngữ văn')
+																																	? const Color(0xFF0045D1)
+																																	: const Color(0xFF000000),
 																																width: 1,
 																															),
 																															borderRadius: BorderRadius.circular(20),
@@ -308,7 +399,9 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																																Text(
 																																	"Ngữ văn",
 																																	style: TextStyle(
-																																		color: Color(0xFF000000),
+																																		color: _selectedSubjects.contains('Ngữ văn')
+																																			? const Color(0xFF0045D1)
+																																			: const Color(0xFF000000),
 																																		fontSize: 15,
 																																		fontWeight: FontWeight.bold,
 																																	),
@@ -325,13 +418,18 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () => _toggleSubject('Sinh học'),
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
+																										color: _selectedSubjects.contains('Sinh học')
+																											? const Color(0xFFEAF0FF)
+																											: null,
 																										border: Border.all(
-																											color: Color(0xFF000000),
+																											color: _selectedSubjects.contains('Sinh học')
+																												? const Color(0xFF0045D1)
+																												: const Color(0xFF000000),
 																											width: 1,
 																										),
 																										borderRadius: BorderRadius.circular(20),
@@ -344,7 +442,9 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																											Text(
 																												"Sinh học",
 																												style: TextStyle(
-																													color: Color(0xFF000000),
+																													color: _selectedSubjects.contains('Sinh học')
+																														? const Color(0xFF0045D1)
+																														: const Color(0xFF000000),
 																													fontSize: 15,
 																													fontWeight: FontWeight.bold,
 																												),
@@ -366,8 +466,11 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																			child: Row(
 																				children: [
 																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
+																						child: InkWell(
+																							onTap: _selectExamDate,
+																							borderRadius: BorderRadius.circular(10),
+																							child: IntrinsicHeight(
+																								child: Container(
 																								decoration: BoxDecoration(
 																									borderRadius: BorderRadius.circular(10),
 																									color: Color(0xFFFFFFFF),
@@ -392,7 +495,7 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																										Container(
 																											margin: const EdgeInsets.only( bottom: 40, left: 27),
 																											child: Text(
-																												"11/06/2027",
+																												_formattedExamDate(),
 																												style: TextStyle(
 																													color: Color(0xFF000000),
 																													fontSize: 20,
@@ -402,12 +505,16 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																										),
 																									]
 																								),
+																								),
 																							),
 																						),
 																					),
 																					Expanded(
-																						child: IntrinsicHeight(
-																							child: Container(
+																						child: InkWell(
+																							onTap: _selectDailyStudyHours,
+																							borderRadius: BorderRadius.circular(10),
+																							child: IntrinsicHeight(
+																								child: Container(
 																								decoration: BoxDecoration(
 																									borderRadius: BorderRadius.circular(10),
 																									color: Color(0xFFFFFFFF),
@@ -430,25 +537,35 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
 																										Container(
 																											margin: const EdgeInsets.only( bottom: 43),
 																											child: Text(
-																												"--",
+																												_dailyStudyHours == null
+																													? "--"
+																													: "$_dailyStudyHours giờ",
 																												style: TextStyle(
 																													color: Color(0xFF000000),
 																													fontSize: 25,
 																													fontWeight: FontWeight.bold,
+																													),
 																												),
 																											),
-																										),
 																									]
 																								),
 																							),
 																						),
+																					),
 																					),
 																				]
 																			),
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () {
+																			Navigator.push(
+																				context,
+																				MaterialPageRoute(
+																					builder: (context) => const LoTrinhHocTap(),
+																				),
+																			);
+																		},
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc07XacNhanThem.dart';
 class TruongHoc06ThemTruongThongTinBoSung extends StatefulWidget {
 	const TruongHoc06ThemTruongThongTinBoSung({super.key});
 	@override
@@ -35,7 +36,9 @@ class TruongHoc06ThemTruongThongTinBoSungState extends State<TruongHoc06ThemTruo
 																margin: const EdgeInsets.only( bottom: 77, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 10),
 																			width: 35,
 																			height: 35,
@@ -43,6 +46,7 @@ class TruongHoc06ThemTruongThongTinBoSungState extends State<TruongHoc06ThemTruo
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/v64gu69v_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Text(
 																			"Thêm trường học",
@@ -367,7 +371,7 @@ class TruongHoc06ThemTruongThongTinBoSungState extends State<TruongHoc06ThemTruo
 															child: Column(
 																children: [
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc07XacNhanThem()),); },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(

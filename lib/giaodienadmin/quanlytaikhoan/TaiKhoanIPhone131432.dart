@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131413.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131415.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131422.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131429.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131430.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131431.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone13149.dart';
 class TaiKhoanIPhone131432 extends StatefulWidget {
 	const TaiKhoanIPhone131432({super.key});
 	@override
@@ -68,7 +75,9 @@ class TaiKhoanIPhone131432State extends State<TaiKhoanIPhone131432> {
 																				child: Row(
 																					children: [
 																						InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { 
+                                                Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone13149()));
+                                               },
 																							child: IntrinsicWidth(
 																								child: IntrinsicHeight(
 																									child: Container(
@@ -100,7 +109,9 @@ class TaiKhoanIPhone131432State extends State<TaiKhoanIPhone131432> {
 																							),
 																						),
 																						InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { 
+                                                Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131429()));
+                                               },
 																							child: IntrinsicWidth(
 																								child: IntrinsicHeight(
 																									child: Container(
@@ -132,7 +143,9 @@ class TaiKhoanIPhone131432State extends State<TaiKhoanIPhone131432> {
 																							),
 																						),
 																						InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { 
+                                                Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131430()));
+                                               },
 																							child: IntrinsicWidth(
 																								child: IntrinsicHeight(
 																									child: Container(
@@ -172,7 +185,9 @@ class TaiKhoanIPhone131432State extends State<TaiKhoanIPhone131432> {
 																			child: Row(
 																				children: [
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () { 
+                                                Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131432()));
+                                               },
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -200,7 +215,9 @@ class TaiKhoanIPhone131432State extends State<TaiKhoanIPhone131432> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () { 
+                                                Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131431()));
+                                               },
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
 																								child: Container(
@@ -292,21 +309,23 @@ class TaiKhoanIPhone131432State extends State<TaiKhoanIPhone131432> {
 															),
 														),
 													),
-													IntrinsicHeight(
-														child: Container(
-															decoration: BoxDecoration(
-																border: Border.all(
-																	color: Color(0x66000000),
-																	width: 1,
-																),
-																borderRadius: BorderRadius.circular(10),
-																color: Color(0xFFF8F5ED),
-															),
-															padding: const EdgeInsets.only( top: 10, bottom: 10, left: 9, right: 9),
-															margin: const EdgeInsets.only( bottom: 438, left: 15, right: 15),
-															width: double.infinity,
-															child: Row(
-																children: [
+													InkWell(
+                            onTap: () {
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone131422()));
+                            },
+                            borderRadius: BorderRadius.circular(10),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: const Color(0x66000000),
+                                  width: 1,
+                                ),
+                                borderRadius: BorderRadius.circular(10),
+                                color: const Color(0xFFF8EDED),
+                              ),
+                              // Giữ nguyên padding, margin và toàn bộ Row hiện tại
+                              child: Row(
+                                children: [
 																	Container(
 																		margin: const EdgeInsets.only( right: 14),
 																		width: 45,
@@ -382,7 +401,10 @@ class TaiKhoanIPhone131432State extends State<TaiKhoanIPhone131432> {
 															),
 														),
 													),
-													IntrinsicHeight(
+													InkWell(
+                            onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => TaiKhoanIPhone131415()));
+                            },
 														child: Container(
 															margin: const EdgeInsets.only( bottom: 48),
 															width: double.infinity,

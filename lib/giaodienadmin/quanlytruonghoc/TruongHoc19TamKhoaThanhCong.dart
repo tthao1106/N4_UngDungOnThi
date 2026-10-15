@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc01DanhSach.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc09ChiTietTruong.dart';
 class TruongHoc19TamKhoaThanhCong extends StatefulWidget {
 	const TruongHoc19TamKhoaThanhCong({super.key});
 	@override
@@ -32,7 +34,9 @@ class TruongHoc19TamKhoaThanhCongState extends State<TruongHoc19TamKhoaThanhCong
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -40,6 +44,7 @@ class TruongHoc19TamKhoaThanhCongState extends State<TruongHoc19TamKhoaThanhCong
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/zwn97fr6_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Text(
 																			"Chi tiết trường học",
@@ -62,7 +67,7 @@ class TruongHoc19TamKhoaThanhCongState extends State<TruongHoc19TamKhoaThanhCong
 															child: Column(
 																children: [
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc09ChiTietTruong()),); },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(
@@ -92,7 +97,7 @@ class TruongHoc19TamKhoaThanhCongState extends State<TruongHoc19TamKhoaThanhCong
 																	Container(
 																		margin: const EdgeInsets.only( bottom: 12),
 																		child: Text(
-																			"Đã tạm khóa trường",
+																			"Đã tạm khóa thành công",
 																			style: TextStyle(
 																				color: Color(0xFF072C56),
 																				fontSize: 20,
@@ -103,10 +108,11 @@ class TruongHoc19TamKhoaThanhCongState extends State<TruongHoc19TamKhoaThanhCong
 																	Container(
 																		margin: const EdgeInsets.only( bottom: 12),
 																		child: Text(
-																			"Trường THPT Nguyễn Du hiện ở trạng thái Tạm khóa.",
+																			"Trường THPT Nguyễn Du hiện ở trạng thái tạm khóa.",
 																			style: TextStyle(
 																				color: Color(0xFF4A5B6B),
 																				fontSize: 13,
+                                        
 																			),
 																		),
 																	),
@@ -117,7 +123,7 @@ class TruongHoc19TamKhoaThanhCongState extends State<TruongHoc19TamKhoaThanhCong
 																		child: SizedBox(),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc09ChiTietTruong()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -143,7 +149,7 @@ class TruongHoc19TamKhoaThanhCongState extends State<TruongHoc19TamKhoaThanhCong
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc01DanhSach()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

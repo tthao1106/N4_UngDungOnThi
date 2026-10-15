@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 class De19XemDeToan  extends StatefulWidget {
 	const De19XemDeToan ({super.key});
 	@override
@@ -37,7 +38,12 @@ class De19XemDeToanState extends State<De19XemDeToan > {
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+                                          InkWell(
+                                            onTap: ()
+                                            {
+                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const De01DanhSachDeThi()));
+                                            },
+																					child: Container(
 																						margin: const EdgeInsets.only( top: 36, left: 27),
 																						width: 35,
 																						height: 35,
@@ -46,6 +52,7 @@ class De19XemDeToanState extends State<De19XemDeToan > {
 																							fit: BoxFit.fill,
 																						)
 																					),
+                                          ),
 																					Expanded(
 																						child: Container(
 																							width: double.infinity,

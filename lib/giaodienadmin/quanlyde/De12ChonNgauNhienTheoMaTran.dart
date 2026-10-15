@@ -1,9 +1,63 @@
 import 'package:flutter/material.dart';
-class De12ChonNgauNhienTheoMaTran extends StatefulWidget {
-	const De12ChonNgauNhienTheoMaTran({super.key});
-	@override
-	De12ChonNgauNhienTheoMaTranState createState() => De12ChonNgauNhienTheoMaTranState();
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De15TaoDeBuoc4XemLai.dart';
+
+const _blue = Color(0xFF144497);
+const _navy = Color(0xFF072C56);
+const _green = Color(0xFF168763);
+const _grey = Color(0xFF6B7280);
+const _border = Color(0xFFCBD5E1);
+const _base = 'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/';
+
+Widget _img(String file, double w, double h, {double radius = 0}) => SizedBox(
+      width: w,
+      height: h,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.network('$_base$file', fit: BoxFit.fill),
+      ),
+    );
+
+const _topics = [
+  'Hàm số và đồ thị',
+  'Mũ và Logarit',
+  'Nguyên hàm – Tích phân',
+  'Hình học không gian',
+  'Tọa độ Oxyz',
+  'Xác suất – Thống kê',
+];
+
+/// Một mức độ khó: nhãn, màu, số câu có sẵn, số câu cần bốc và 2 nút −/+
+class _Level {
+  final String name, available, count, minusIcon, plusIcon;
+  final Color bg, fg;
+  const _Level(this.name, this.bg, this.fg, this.available, this.count, this.minusIcon,
+      this.plusIcon);
 }
+
+const _levels = [
+  _Level('Nhận biết', Color(0xFFD4E8D1), _green, '120', '1',
+      'sjm0lusd_expires_30_days.png', 'ixanugcu_expires_30_days.png'),
+  _Level('Thông hiểu', Color(0xFFD6E4F7), _blue, '98', '2',
+      '71xok9c3_expires_30_days.png', 'ngqo1de7_expires_30_days.png'),
+  _Level('Vận dụng', Color(0xFFFDE8CF), Color(0xFFB45309), '74', '2',
+      '3hjtvyy4_expires_30_days.png', 'a48r3fal_expires_30_days.png'),
+  _Level('Vận dụng cao', Color(0xFFF8D7D3), Color(0xFFB42318), '31', '1',
+      'gr5w313y_expires_30_days.png', 'ana11nad_expires_30_days.png'),
+];
+
+/// Hai tùy chọn dạng công tắc: nội dung và ảnh công tắc
+const _options = [
+  ('Loại trừ các câu đã có trong đề này', 'knajrv1g_expires_30_days.png'),
+  ('Không lặp câu đã dùng ở đề thi thử khác', 'x8jq30dz_expires_30_days.png'),
+];
+
+class De12ChonNgauNhienTheoMaTran extends StatefulWidget {
+  const De12ChonNgauNhienTheoMaTran({super.key});
+
+  @override
+  De12ChonNgauNhienTheoMaTranState createState() => De12ChonNgauNhienTheoMaTranState();
+}
+
 class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran> {
 	@override
 	Widget build(BuildContext context) {
@@ -38,7 +92,10 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+														key: const ValueKey('admin-exam-back'),
+														onTap: () => Navigator.maybePop(context),
+														child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -46,7 +103,7 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/xzi48z7u_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
-																					),
+																					)),
 																					Text(
 																						"Chọn ngẫu nhiên",
 																						style: TextStyle(

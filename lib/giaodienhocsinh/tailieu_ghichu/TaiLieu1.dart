@@ -1,10 +1,22 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/tailieu_ghichu/GhiChu.dart';
+import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
+
 class TaiLieu1 extends StatefulWidget {
 	const TaiLieu1({super.key});
 	@override
 	TaiLieu1State createState() => TaiLieu1State();
 }
 class TaiLieu1State extends State<TaiLieu1> {
+	String _selectedSubject = 'Tất cả';
+
+	void _openNotes() {
+		Navigator.push(
+			context,
+			MaterialPageRoute(builder: (context) => const GhiChu()),
+		);
+	}
+
 	String textField1 = '';
 	@override
 	Widget build(BuildContext context) {
@@ -56,14 +68,13 @@ class TaiLieu1State extends State<TaiLieu1> {
 																						height: 24,
 																						child: SizedBox(),
 																					),
-																					Container(
-																						margin: const EdgeInsets.only( top: 12, right: 2),
-																						width: 6,
-																						height: 12,
-																						child: Image.network(
+																					StudentBackButton(
+																						iconWidth: 6,
+																						iconHeight: 12,
+																						icon: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/92kpj1wm_expires_30_days.png",
 																							fit: BoxFit.fill,
-																						)
+																						),
 																					),
 																					Expanded(
 																						child: IntrinsicHeight(
@@ -93,7 +104,7 @@ class TaiLieu1State extends State<TaiLieu1> {
 																															),
 																														),
 																														InkWell(
-																															onTap: () { print('Pressed'); },
+																															onTap: _openNotes,
 																															child: IntrinsicWidth(
 																																child: IntrinsicHeight(
 																																	child: Container(
@@ -135,174 +146,30 @@ class TaiLieu1State extends State<TaiLieu1> {
 																											child: Container(
 																												margin: const EdgeInsets.only( right: 14),
 																												width: double.infinity,
-																												child: Stack(
-																													clipBehavior: Clip.none,
-																													children: [
-																														Column(
-																															crossAxisAlignment: CrossAxisAlignment.start,
-																															children: [
-																																IntrinsicHeight(
-																																	child: Container(
-																																		padding: const EdgeInsets.only( left: 4, right: 4),
-																																		width: double.infinity,
-																																		child: Row(
-																																			mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																																			children: [
-																																				Text(
-																																					"Tất cả",
-																																					style: TextStyle(
-																																						color: Color(0xFF000000),
-																																						fontSize: 12,
-																																					),
-																																				),
-																																				Text(
-																																					"Toán",
-																																					style: TextStyle(
-																																						color: Color(0xFF000000),
-																																						fontSize: 12,
-																																					),
-																																				),
-																																				IntrinsicWidth(
-																																					child: IntrinsicHeight(
-																																						child: Stack(
-																																							clipBehavior: Clip.none,
-																																							children: [
-																																								Column(
-																																									children: [
-																																										IntrinsicWidth(
-																																											child: IntrinsicHeight(
-																																												child: Row(
-																																													children: [
-																																														Container(
-																																															margin: const EdgeInsets.only( right: 50),
-																																															child: Text(
-																																																"Lý",
-																																																style: TextStyle(
-																																																	color: Color(0xFF000000),
-																																																	fontSize: 12,
-																																																),
-																																															),
-																																														),
-																																														IntrinsicWidth(
-																																															child: IntrinsicHeight(
-																																																child: Stack(
-																																																	clipBehavior: Clip.none,
-																																																	children: [
-																																																		Column(
-																																																			children: [
-																																																				IntrinsicWidth(
-																																																					child: IntrinsicHeight(
-																																																						child: Row(
-																																																							children: [
-																																																								Container(
-																																																									margin: const EdgeInsets.only( right: 32),
-																																																									child: Text(
-																																																										"Hóa",
-																																																										style: TextStyle(
-																																																											color: Color(0xFF000000),
-																																																											fontSize: 12,
-																																																										),
-																																																									),
-																																																								),
-																																																								InkWell(
-																																																									onTap: () { print('Pressed'); },
-																																																									child: IntrinsicWidth(
-																																																										child: IntrinsicHeight(
-																																																											child: Container(
-																																																												decoration: BoxDecoration(
-																																																													borderRadius: BorderRadius.circular(17),
-																																																													color: Color(0xFFECECEC),
-																																																												),
-																																																												padding: const EdgeInsets.only( top: 9, bottom: 9, left: 7, right: 7),
-																																																												child: Column(
-																																																													crossAxisAlignment: CrossAxisAlignment.start,
-																																																													children: [
-																																																														Text(
-																																																															"Tin Học",
-																																																															style: TextStyle(
-																																																																color: Color(0xFF000000),
-																																																																fontSize: 12,
-																																																															),
-																																																														),
-																																																													]
-																																																												),
-																																																											),
-																																																										),
-																																																									),
-																																																								),
-																																																							]
-																																																						),
-																																																					),
-																																																				),
-																																																			]
-																																																		),
-																																																		Positioned(
-																																																			top: 0,
-																																																			bottom: 0,
-																																																			left: 0,
-																																																			width: 59,
-																																																			child: Container(
-																																																				decoration: BoxDecoration(
-																																																					borderRadius: BorderRadius.circular(17),
-																																																					color: Color(0xFFECECEC),
-																																																				),
-																																																				transform: Matrix4.translationValues(-19, 0, 0),
-																																																				width: 59,
-																																																				child: SizedBox(),
-																																																			),
-																																																		),
-																																																	]
-																																																),
-																																															),
-																																														),
-																																													]
-																																												),
-																																											),
-																																										),
-																																									]
-																																								),
-																																								Positioned(
-																																									top: 0,
-																																									bottom: 0,
-																																									left: 0,
-																																									width: 59,
-																																									child: Container(
-																																										decoration: BoxDecoration(
-																																											borderRadius: BorderRadius.circular(17),
-																																											color: Color(0xFFECECEC),
-																																										),
-																																										transform: Matrix4.translationValues(-24, 0, 0),
-																																										width: 59,
-																																										child: SizedBox(),
-																																									),
-																																								),
-																																							]
-																																						),
-																																					),
-																																				),
-																																			]
-																																		),
-																																	),
-																																),
-																															]
-																														),
-																														Positioned(
-																															top: 0,
-																															bottom: 0,
-																															left: 0,
-																															width: 59,
-																															child: Container(
-																																decoration: BoxDecoration(
-																																	borderRadius: BorderRadius.circular(17),
-																																	color: Color(0xFFFC7779),
-																																),
-																																transform: Matrix4.translationValues(-9, 0, 0),
-																																width: 59,
-																																child: SizedBox(),
-																															),
-																														),
-																													]
-																												),
+																												child: Wrap(
+  spacing: 8,
+  runSpacing: 8,
+  children: [
+    for (final subject in const ['Tất cả', 'Toán', 'Lý', 'Hóa', 'Tin Học'])
+      InkWell(
+        onTap: () => setState(() => _selectedSubject = subject),
+        borderRadius: BorderRadius.circular(17),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(17),
+            color: _selectedSubject.toLowerCase() == subject.toLowerCase()
+                ? const Color(0xFFD2E1FC)
+                : const Color(0xFFECECEC),
+          ),
+          child: Text(
+            subject,
+            style: const TextStyle(color: Color(0xFF000000), fontSize: 12),
+          ),
+        ),
+      ),
+  ],
+),
 																											),
 																										),
 																									]

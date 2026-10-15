@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi24ChiTietCauHoiTraLoiNgan.dart';
 class CauHoi31SuaCauHoiTraLoiNgan extends StatefulWidget {
 	const CauHoi31SuaCauHoiTraLoiNgan({super.key});
 	@override
@@ -35,7 +36,9 @@ class CauHoi31SuaCauHoiTraLoiNganState extends State<CauHoi31SuaCauHoiTraLoiNgan
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -43,6 +46,7 @@ class CauHoi31SuaCauHoiTraLoiNganState extends State<CauHoi31SuaCauHoiTraLoiNgan
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/2bwv67rt_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Text(
 																			"Sửa câu hỏi",
@@ -308,7 +312,7 @@ class CauHoi31SuaCauHoiTraLoiNganState extends State<CauHoi31SuaCauHoiTraLoiNgan
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi24ChiTietCauHoiTraLoiNgan()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

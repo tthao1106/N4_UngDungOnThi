@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
 class TroGiupPhanHoi extends StatefulWidget {
 	const TroGiupPhanHoi({super.key});
 	@override
@@ -49,13 +50,11 @@ class TroGiupPhanHoiState extends State<TroGiupPhanHoi> {
 																			child: Row(
 																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
 																				children: [
-																					Container(
-																						width: 24,
-																						height: 24,
-																						child: Image.network(
+																					StudentBackButton(
+																						icon: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/3swdjdgf_expires_30_days.png",
 																							fit: BoxFit.fill,
-																						)
+																						),
 																					),
 																					Text(
 																						"Trợ giúp & Phản hồi",

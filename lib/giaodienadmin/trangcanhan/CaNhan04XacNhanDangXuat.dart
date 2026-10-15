@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/dangnhaptaikhoan/DangNhap.dart';
+import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone13142.dart';
 class CaNhan04XacNhanDangXuat extends StatefulWidget {
 	const CaNhan04XacNhanDangXuat({super.key});
 	@override
@@ -67,7 +69,9 @@ class CaNhan04XacNhanDangXuatState extends State<CaNhan04XacNhanDangXuat> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () { 
+                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const DangNhap()));
+                                             },
 																						child: IntrinsicHeight(
 																							child: Container(
 																								decoration: BoxDecoration(
@@ -93,7 +97,9 @@ class CaNhan04XacNhanDangXuatState extends State<CaNhan04XacNhanDangXuat> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () {
+                                              Navigator.pop(context);
+                                             },
 																						child: IntrinsicHeight(
 																							child: Container(
 																								decoration: BoxDecoration(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi14ChiTietCauHoiNhieuLuaChon.dart';
 class CauHoi29SuaCauHoiNhieuLuaChon extends StatefulWidget {
 	const CauHoi29SuaCauHoiNhieuLuaChon({super.key});
 	@override
@@ -37,7 +38,9 @@ class CauHoi29SuaCauHoiNhieuLuaChonState extends State<CauHoi29SuaCauHoiNhieuLua
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -45,6 +48,7 @@ class CauHoi29SuaCauHoiNhieuLuaChonState extends State<CauHoi29SuaCauHoiNhieuLua
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/ws7nq11s_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Text(
 																			"Sửa câu hỏi",
@@ -189,7 +193,7 @@ class CauHoi29SuaCauHoiNhieuLuaChonState extends State<CauHoi29SuaCauHoiNhieuLua
 																										setState(() { textField2 = value; });
 																									},
 																									decoration: InputDecoration(
-																										hintText: "A. (−1; 1)",
+																										hintText: "A. (âˆ’1; 1)",
 																										isDense: true,
 																										contentPadding: const EdgeInsets.symmetric(vertical: 13),
 																										border: InputBorder.none,
@@ -231,7 +235,7 @@ class CauHoi29SuaCauHoiNhieuLuaChonState extends State<CauHoi29SuaCauHoiNhieuLua
 																									crossAxisAlignment: CrossAxisAlignment.start,
 																									children: [
 																										Text(
-																											"✓",
+																											"âœ“",
 																											style: TextStyle(
 																												color: Color(0xFFFFFFFF),
 																												fontSize: 13,
@@ -258,7 +262,7 @@ class CauHoi29SuaCauHoiNhieuLuaChonState extends State<CauHoi29SuaCauHoiNhieuLua
 																										setState(() { textField3 = value; });
 																									},
 																									decoration: InputDecoration(
-																										hintText: "B. (−∞; −1)",
+																										hintText: "B. (âˆ’âˆž; âˆ’1)",
 																										isDense: true,
 																										contentPadding: const EdgeInsets.symmetric(vertical: 13),
 																										border: InputBorder.none,
@@ -374,7 +378,7 @@ class CauHoi29SuaCauHoiNhieuLuaChonState extends State<CauHoi29SuaCauHoiNhieuLua
 																										setState(() { textField5 = value; });
 																									},
 																									decoration: InputDecoration(
-																										hintText: "D. (−2; 0)",
+																										hintText: "D. (âˆ’2; 0)",
 																										isDense: true,
 																										contentPadding: const EdgeInsets.symmetric(vertical: 13),
 																										border: InputBorder.none,
@@ -440,7 +444,7 @@ class CauHoi29SuaCauHoiNhieuLuaChonState extends State<CauHoi29SuaCauHoiNhieuLua
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi14ChiTietCauHoiNhieuLuaChon()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoan31KhoaTaiKhoanThanhCong.dart';
 class TaiKhoanIPhone131414 extends StatefulWidget {
 	const TaiKhoanIPhone131414({super.key});
 	@override
@@ -54,7 +55,9 @@ class TaiKhoanIPhone131414State extends State<TaiKhoanIPhone131414> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { 
+                                      Navigator.push(context, MaterialPageRoute(builder: (context) => TaiKhoan31KhoaTaiKhoanThanhCong()));
+                                     },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -80,7 +83,7 @@ class TaiKhoanIPhone131414State extends State<TaiKhoanIPhone131414> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.pop(context);},
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

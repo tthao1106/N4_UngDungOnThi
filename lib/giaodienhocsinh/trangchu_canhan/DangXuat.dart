@@ -137,7 +137,9 @@ class DangXuatState extends State<DangXuat> {
 																								crossAxisAlignment: CrossAxisAlignment.start,
 																								children: [
 																									InkWell(
-																										onTap: () { print('Pressed'); },
+																										onTap: () {
+																											Navigator.of(context).popUntil((route) => route.isFirst);
+																										},
 																										child: IntrinsicHeight(
 																											child: Container(
 																												decoration: BoxDecoration(
@@ -163,7 +165,7 @@ class DangXuatState extends State<DangXuat> {
 																										),
 																									),
 																									InkWell(
-																										onTap: () { print('Pressed'); },
+																										onTap: () => Navigator.pop(context),
 																										child: IntrinsicHeight(
 																											child: Container(
 																												decoration: BoxDecoration(

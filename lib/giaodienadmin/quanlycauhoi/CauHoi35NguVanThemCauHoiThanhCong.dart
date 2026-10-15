@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi17NguVanChonLoaiCauHoi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi18NguVanDanhSachCauHoi.dart';
 class CauHoi35NguVanThemCauHoiThanhCong extends StatefulWidget {
 	const CauHoi35NguVanThemCauHoiThanhCong({super.key});
 	@override
@@ -32,7 +34,9 @@ class CauHoi35NguVanThemCauHoiThanhCongState extends State<CauHoi35NguVanThemCau
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -40,6 +44,7 @@ class CauHoi35NguVanThemCauHoiThanhCongState extends State<CauHoi35NguVanThemCau
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/mubkyyvg_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Text(
 																			"Thêm câu hỏi",
@@ -62,7 +67,7 @@ class CauHoi35NguVanThemCauHoiThanhCongState extends State<CauHoi35NguVanThemCau
 															child: Column(
 																children: [
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi18NguVanDanhSachCauHoi()),); },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(
@@ -76,7 +81,7 @@ class CauHoi35NguVanThemCauHoiThanhCongState extends State<CauHoi35NguVanThemCau
 																						crossAxisAlignment: CrossAxisAlignment.start,
 																						children: [
 																							Text(
-																								"✓",
+																								"âœ“",
 																								style: TextStyle(
 																									color: Color(0xFF168763),
 																									fontSize: 48,
@@ -117,7 +122,7 @@ class CauHoi35NguVanThemCauHoiThanhCongState extends State<CauHoi35NguVanThemCau
 																		child: SizedBox(),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi18NguVanDanhSachCauHoi()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(
@@ -143,7 +148,7 @@ class CauHoi35NguVanThemCauHoiThanhCongState extends State<CauHoi35NguVanThemCau
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi17NguVanChonLoaiCauHoi()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

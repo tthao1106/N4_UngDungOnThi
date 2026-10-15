@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi18NguVanDanhSachCauHoi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi35NguVanThemCauHoiThanhCong.dart';
 class CauHoi20NguVanThemCauHoiViet extends StatefulWidget {
 	const CauHoi20NguVanThemCauHoiViet({super.key});
 	@override
@@ -40,7 +42,9 @@ class CauHoi20NguVanThemCauHoiVietState extends State<CauHoi20NguVanThemCauHoiVi
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+																						onTap: () { Navigator.maybePop(context); },
+																						child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -48,6 +52,7 @@ class CauHoi20NguVanThemCauHoiVietState extends State<CauHoi20NguVanThemCauHoiVi
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/b1cwawre_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
+																					),
 																					),
 																					Text(
 																						"Thêm câu hỏi",
@@ -658,7 +663,7 @@ class CauHoi20NguVanThemCauHoiVietState extends State<CauHoi20NguVanThemCauHoiVi
 																				children: [
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi18NguVanDanhSachCauHoi()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -690,7 +695,7 @@ class CauHoi20NguVanThemCauHoiVietState extends State<CauHoi20NguVanThemCauHoiVi
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi35NguVanThemCauHoiThanhCong()),); },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(

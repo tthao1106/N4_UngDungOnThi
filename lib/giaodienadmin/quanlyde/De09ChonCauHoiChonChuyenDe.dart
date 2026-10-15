@@ -1,9 +1,51 @@
 import 'package:flutter/material.dart';
-class De09ChonCauHoiChonChuyenDe extends StatefulWidget {
-	const De09ChonCauHoiChonChuyenDe({super.key});
-	@override
-	De09ChonCauHoiChonChuyenDeState createState() => De09ChonCauHoiChonChuyenDeState();
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De10ChonCauHoiDanhSach.dart';
+
+const _blue = Color(0xFF144497);
+const _navy = Color(0xFF072C56);
+const _grey = Color(0xFF6B7280);
+const _base = 'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/';
+
+// Màu 4 mức độ: nhận biết, thông hiểu, vận dụng, vận dụng cao
+const _levelColors = [
+  Color(0xFF14AE5C),
+  Color(0xFF3B6FD4),
+  Color(0xFFF59E0B),
+  Color(0xFFD92D20),
+];
+
+Widget _img(String file, double size, {double radius = 0}) => SizedBox(
+      width: size,
+      height: size,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.network('$_base$file', fit: BoxFit.fill),
+      ),
+    );
+
+/// Dữ liệu một chuyên đề: tên, số câu, biểu tượng, tỉ lệ 4 mức độ
+class _Topic {
+  final String name, count, icon;
+  final List<int> levels;
+  const _Topic(this.name, this.count, this.icon, this.levels);
 }
+
+const _topics = [
+  _Topic('Hàm số và đồ thị', '96 câu', 'iv747tkl_expires_30_days.png', [61, 90, 90, 49]),
+  _Topic('Mũ và Logarit', '64 câu', 'oaupby2f_expires_30_days.png', [64, 91, 91, 45]),
+  _Topic('Nguyên hàm – Tích phân', '72 câu', 'up5frswb_expires_30_days.png', [65, 89, 89, 49]),
+  _Topic('Hình học không gian', '58 câu', 'l3nfrkzj_expires_30_days.png', [60, 90, 90, 50]),
+  _Topic('Tọa độ Oxyz', '61 câu', '1atbklau_expires_30_days.png', [67, 91, 91, 43]),
+  _Topic('Xác suất – Thống kê', '48 câu', '4ed6d6ef_expires_30_days.png', [73, 91, 91, 36]),
+];
+
+class De09ChonCauHoiChonChuyenDe extends StatefulWidget {
+  const De09ChonCauHoiChonChuyenDe({super.key});
+
+  @override
+  De09ChonCauHoiChonChuyenDeState createState() => De09ChonCauHoiChonChuyenDeState();
+}
+
 class De09ChonCauHoiChonChuyenDeState extends State<De09ChonCauHoiChonChuyenDe> {
 	String textField1 = '';
 	String textField2 = '';
@@ -40,7 +82,10 @@ class De09ChonCauHoiChonChuyenDeState extends State<De09ChonCauHoiChonChuyenDe> 
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
-																					Container(
+																					InkWell(
+														key: const ValueKey('admin-exam-back'),
+														onTap: () => Navigator.maybePop(context),
+														child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
 																						height: 35,
@@ -48,7 +93,7 @@ class De09ChonCauHoiChonChuyenDeState extends State<De09ChonCauHoiChonChuyenDe> 
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/47dx7kgl_expires_30_days.png",
 																							fit: BoxFit.fill,
 																						)
-																					),
+																					)),
 																					Text(
 																						"Chọn từ ngân hàng",
 																						style: TextStyle(

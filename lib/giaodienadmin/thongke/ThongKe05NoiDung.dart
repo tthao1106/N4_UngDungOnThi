@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe01TongQuan.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe02TheoTruong.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe03TheoMon.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe04TaiKhoan.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe06HeThong.dart';
 class ThongKe05NoiDung extends StatefulWidget {
 	const ThongKe05NoiDung({super.key});
 	@override
@@ -32,15 +38,21 @@ class ThongKe05NoiDungState extends State<ThongKe05NoiDung> {
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+
+                                    InkWell(
+                                      onTap: (){
+                                        Navigator.push(context, MaterialPageRoute(builder: (context) => DashboardIPhone13145()));
+                                      },
+                                      child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
 																			child: Image.network(
-																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/pegqebdr_expires_30_days.png",
+																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/skt3jf76_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
-																		),
+																		)
+                                    ),
 																		Text(
 																			"Thống kê hệ thống",
 																			style: TextStyle(
@@ -77,7 +89,9 @@ class ThongKe05NoiDungState extends State<ThongKe05NoiDung> {
 																								children: [
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { 
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe01TongQuan()));
+                                                       },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -109,7 +123,9 @@ class ThongKe05NoiDungState extends State<ThongKe05NoiDung> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { 
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe02TheoTruong()));
+                                                       },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -141,7 +157,9 @@ class ThongKe05NoiDungState extends State<ThongKe05NoiDung> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { 
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe04TaiKhoan()));
+                                                       },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -181,7 +199,9 @@ class ThongKe05NoiDungState extends State<ThongKe05NoiDung> {
 																								children: [
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { 
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe05NoiDung()));
+                                                       },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -209,7 +229,9 @@ class ThongKe05NoiDungState extends State<ThongKe05NoiDung> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { 
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe03TheoMon()));
+                                                       },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -241,7 +263,9 @@ class ThongKe05NoiDungState extends State<ThongKe05NoiDung> {
 																									),
 																									Expanded(
 																										child: InkWell(
-																											onTap: () { print('Pressed'); },
+																											onTap: () { 
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe06HeThong()));
+                                                       },
 																											child: IntrinsicHeight(
 																												child: Container(
 																													decoration: BoxDecoration(
@@ -1095,76 +1119,7 @@ class ThongKe05NoiDungState extends State<ThongKe05NoiDung> {
 															),
 														),
 													),
-													IntrinsicHeight(
-														child: Container(
-															color: Color(0xFFD8EFF4),
-															padding: const EdgeInsets.only( top: 14, bottom: 14, left: 22, right: 22),
-															width: double.infinity,
-															child: Row(
-																children: [
-																	Container(
-																		margin: const EdgeInsets.only( right: 41),
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/gangn65x_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Container(
-																		width: 25,
-																		height: 25,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/k22w7okn_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/uhffe1mh_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/7j5iqoee_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Expanded(
-																		child: Container(
-																			width: double.infinity,
-																			child: SizedBox(),
-																		),
-																	),
-																	Container(
-																		width: 30,
-																		height: 30,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/exfkz5bs_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																]
-															),
-														),
-													),
+													
 												],
 											)
 										),

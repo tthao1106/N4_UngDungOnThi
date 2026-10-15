@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi22NguVanChiTietBaiViet.dart';
 class CauHoi33SuaCauHoiNguVanViet extends StatefulWidget {
 	const CauHoi33SuaCauHoiNguVanViet({super.key});
 	@override
@@ -34,7 +35,9 @@ class CauHoi33SuaCauHoiNguVanVietState extends State<CauHoi33SuaCauHoiNguVanViet
 																margin: const EdgeInsets.only( bottom: 13, left: 27),
 																child: Row(
 																	children: [
-																		Container(
+																		InkWell(
+																			onTap: () { Navigator.maybePop(context); },
+																			child: Container(
 																			margin: const EdgeInsets.only( right: 18),
 																			width: 35,
 																			height: 35,
@@ -42,6 +45,7 @@ class CauHoi33SuaCauHoiNguVanVietState extends State<CauHoi33SuaCauHoiNguVanViet
 																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/tj60hen6_expires_30_days.png",
 																				fit: BoxFit.fill,
 																			)
+																		),
 																		),
 																		Text(
 																			"Sửa câu hỏi",
@@ -132,7 +136,7 @@ class CauHoi33SuaCauHoiNguVanVietState extends State<CauHoi33SuaCauHoiNguVanViet
 																										),
 																									),
 																									Text(
-																										"▾",
+																										"â–¾",
 																										style: TextStyle(
 																											color: Color(0xFF757575),
 																											fontSize: 14,
@@ -301,7 +305,7 @@ class CauHoi33SuaCauHoiNguVanVietState extends State<CauHoi33SuaCauHoiNguVanViet
 																		),
 																	),
 																	InkWell(
-																		onTap: () { print('Pressed'); },
+																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const CauHoi22NguVanChiTietBaiViet()),); },
 																		child: IntrinsicHeight(
 																			child: Container(
 																				decoration: BoxDecoration(

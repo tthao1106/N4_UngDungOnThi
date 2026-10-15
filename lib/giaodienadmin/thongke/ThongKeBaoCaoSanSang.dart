@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe01TongQuan.dart';
 class ThongKeBaoCaoSanSang extends StatefulWidget {
 	const ThongKeBaoCaoSanSang({super.key});
 	@override
@@ -38,6 +39,11 @@ class ThongKeBaoCaoSanSangState extends State<ThongKeBaoCaoSanSang> {
 																			child: Row(
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
+                                          InkWell(
+                                            onTap: (){
+                                              Navigator.pop(context);
+                                            },
+                                          child:
 																					Container(
 																						margin: const EdgeInsets.only( left: 24, right: 18),
 																						width: 38,
@@ -47,6 +53,7 @@ class ThongKeBaoCaoSanSangState extends State<ThongKeBaoCaoSanSang> {
 																							fit: BoxFit.fill,
 																						)
 																					),
+                                          ),
 																					Text(
 																						"Báo cáo sẵn sàng",
 																						style: TextStyle(
@@ -99,7 +106,7 @@ class ThongKeBaoCaoSanSangState extends State<ThongKeBaoCaoSanSang> {
 																										),
 																									),
 																									Container(
-																										width: 186,
+																										width: double.infinity,
 																										child: Text(
 																											"Báo cáo thống kê đã sẵn sàng.\nBạn có thể tải tệp về thiết bị.",
 																											style: TextStyle(
@@ -422,7 +429,9 @@ class ThongKeBaoCaoSanSangState extends State<ThongKeBaoCaoSanSang> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { print('Pressed'); },
+																						onTap: () { 
+                                              Navigator.pop(context);
+                                             },
 																						child: IntrinsicHeight(
 																							child: Container(
 																								decoration: BoxDecoration(
@@ -454,101 +463,7 @@ class ThongKeBaoCaoSanSangState extends State<ThongKeBaoCaoSanSang> {
 																			),
 																		),
 																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			color: Color(0xFFD9F0F4),
-																			padding: const EdgeInsets.only( top: 9, bottom: 9, left: 17, right: 17),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					Expanded(
-																						child: Container(
-																							decoration: BoxDecoration(
-																								borderRadius: BorderRadius.circular(10),
-																							),
-																							margin: const EdgeInsets.only( right: 36),
-																							height: 42,
-																							width: double.infinity,
-																							child: ClipRRect(
-																								borderRadius: BorderRadius.circular(10),
-																								child: Image.network(
-																									"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/ck0m9il5_expires_30_days.png",
-																									fit: BoxFit.fill,
-																								)
-																							)
-																						),
-																					),
-																					Expanded(
-																						child: Container(
-																							decoration: BoxDecoration(
-																								borderRadius: BorderRadius.circular(10),
-																							),
-																							margin: const EdgeInsets.only( right: 36),
-																							height: 42,
-																							width: double.infinity,
-																							child: ClipRRect(
-																								borderRadius: BorderRadius.circular(10),
-																								child: Image.network(
-																									"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/9ruyl6f0_expires_30_days.png",
-																									fit: BoxFit.fill,
-																								)
-																							)
-																						),
-																					),
-																					Expanded(
-																						child: Container(
-																							decoration: BoxDecoration(
-																								borderRadius: BorderRadius.circular(10),
-																							),
-																							margin: const EdgeInsets.only( right: 36),
-																							height: 42,
-																							width: double.infinity,
-																							child: ClipRRect(
-																								borderRadius: BorderRadius.circular(10),
-																								child: Image.network(
-																									"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/j24xiie4_expires_30_days.png",
-																									fit: BoxFit.fill,
-																								)
-																							)
-																						),
-																					),
-																					Expanded(
-																						child: Container(
-																							decoration: BoxDecoration(
-																								borderRadius: BorderRadius.circular(10),
-																							),
-																							margin: const EdgeInsets.only( right: 36),
-																							height: 42,
-																							width: double.infinity,
-																							child: ClipRRect(
-																								borderRadius: BorderRadius.circular(10),
-																								child: Image.network(
-																									"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/bzxbn4mc_expires_30_days.png",
-																									fit: BoxFit.fill,
-																								)
-																							)
-																						),
-																					),
-																					Expanded(
-																						child: Container(
-																							decoration: BoxDecoration(
-																								borderRadius: BorderRadius.circular(10),
-																							),
-																							height: 42,
-																							width: double.infinity,
-																							child: ClipRRect(
-																								borderRadius: BorderRadius.circular(10),
-																								child: Image.network(
-																									"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/779skoo3_expires_30_days.png",
-																									fit: BoxFit.fill,
-																								)
-																							)
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
+																	
 																]
 															),
 														),
