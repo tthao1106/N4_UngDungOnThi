@@ -670,7 +670,7 @@ class ThemLichHocState extends State<ThemLichHoc> {
 																														borderRadius: BorderRadius.circular(10),
 																														color: Color(0xFFC9FFEE),
 																													),
-																													padding: const EdgeInsets.only( top: 10, bottom: 10, left: 14, right: 14),
+																													padding: const EdgeInsets.only( top: 10, bottom: 10, left: 14),
 																													child: Column(
 																														children: [
 																															Container(

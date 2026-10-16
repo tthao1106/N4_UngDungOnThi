@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlydanhmuc/DanhMuc01TongQuan.dart';
+import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe01TongQuan.dart';
 
 class AdminRouteNames {
   static const dashboard = '/admin/dashboard';
@@ -72,7 +74,7 @@ class AdminBottomNavigation extends StatelessWidget {
             icon: Icons.checklist_outlined,
             label: 'Cần xử lý',
             keyValue: AdminRouteNames.pending,
-            onTap: null,
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const DanhMuc01TongQuan())),
             isActive: currentIndex == 3,
             allowActiveTap: allowActiveTap,
           ),
@@ -85,7 +87,8 @@ class AdminBottomNavigation extends StatelessWidget {
             icon: Icons.notifications_none_outlined,
             label: 'Thông báo',
             keyValue: AdminRouteNames.notifications,
-            onTap: null,
+                        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe01TongQuan())),
+
             isActive: currentIndex == 2,
             allowActiveTap: allowActiveTap,
           ),

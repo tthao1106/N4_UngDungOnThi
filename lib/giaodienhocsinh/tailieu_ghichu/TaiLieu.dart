@@ -145,7 +145,7 @@ class TaiLieuState extends State<TaiLieu> {
 																	),
 																	IntrinsicHeight(
 																		child: Container(
-																			margin: const EdgeInsets.only( bottom: 22, left: 29, right: 29),
+																			margin: const EdgeInsets.only( bottom: 22, left: 10, right: 10),
 																			width: double.infinity,
 																			child: Row(
 																				children: [
@@ -164,7 +164,8 @@ class TaiLieuState extends State<TaiLieu> {
 																									child: Row(
 																										mainAxisAlignment: MainAxisAlignment.center,
 																										children: [
-																											Container(
+                                                      Expanded(
+                                                      child: Container(
 																												margin: const EdgeInsets.only( right: 2),
 																												width: 24,
 																												height: 24,
@@ -173,6 +174,7 @@ class TaiLieuState extends State<TaiLieu> {
 																													fit: BoxFit.fill,
 																												)
 																											),
+                                                      ),
 																											Container(
 																												margin: const EdgeInsets.only( right: 14),
 																												child: Text(
@@ -180,9 +182,10 @@ class TaiLieuState extends State<TaiLieu> {
 																													style: TextStyle(
 																														color: Color(0xFFEA2C7E),
 																														fontSize: 13,
-																														fontWeight: FontWeight.bold,
+                                                            fontWeight: FontWeight.bold,
 																													),
-																												),
+																															
+																											),
 																											),
 																											Container(
 																												width: 19,
@@ -675,6 +678,7 @@ class TaiLieuState extends State<TaiLieu> {
 																							child: Column(
 																								crossAxisAlignment: CrossAxisAlignment.start,
 																								children: [
+                                                  
 																									Container(
 																										margin: const EdgeInsets.only( bottom: 8),
 																										child: Text(
@@ -708,7 +712,7 @@ class TaiLieuState extends State<TaiLieu> {
 																					),
 																					Container(
 																						margin: const EdgeInsets.only( right: 1),
-																						width: 18,
+																						width: 10,
 																						height: 18,
 																						child: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/p0tjrmo8_expires_30_days.png",
@@ -716,8 +720,8 @@ class TaiLieuState extends State<TaiLieu> {
 																						)
 																					),
 																					Container(
-																						width: 19,
-																						height: 19,
+																						width: 10,
+																						height: 10,
 																						child: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/qh2pstdu_expires_30_days.png",
 																							fit: BoxFit.fill,
@@ -799,8 +803,8 @@ class TaiLieuState extends State<TaiLieu> {
 																					),
 																					Container(
 																						margin: const EdgeInsets.only( right: 1),
-																						width: 18,
-																						height: 18,
+																						width: 15,
+																						height: 15,
 																						child: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/fak906q9_expires_30_days.png",
 																							fit: BoxFit.fill,
@@ -863,7 +867,7 @@ class TaiLieuState extends State<TaiLieu> {
 																								crossAxisAlignment: CrossAxisAlignment.start,
 																								children: [
 																									Container(
-																										margin: const EdgeInsets.only( bottom: 7, right: 29),
+																										margin: const EdgeInsets.only( bottom: 7),
 																										child: Text(
 																											"Từ vựng cần nhớ\n",
 																											style: TextStyle(
@@ -900,8 +904,8 @@ class TaiLieuState extends State<TaiLieu> {
 																						)
 																					),
 																					Container(
-																						width: 19,
-																						height: 19,
+																						width: 10,
+																						height: 10,
 																						child: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/ltqks3ex_expires_30_days.png",
 																							fit: BoxFit.fill,
@@ -983,8 +987,8 @@ class TaiLieuState extends State<TaiLieu> {
 																					),
 																					Container(
 																						margin: const EdgeInsets.only( right: 1),
-																						width: 18,
-																						height: 18,
+																						width: 15,
+																						height: 15,
 																						child: Image.network(
 																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/csvh3h2f_expires_30_days.png",
 																							fit: BoxFit.fill,

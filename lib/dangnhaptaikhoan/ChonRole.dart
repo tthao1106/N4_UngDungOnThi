@@ -554,6 +554,12 @@ class ChonRoleState extends State<ChonRole> {
 
                           ),
 
+                          InkWell(
+                            onTap: (){
+                              Navigator.pop(context);
+                            },
+                            child: 
+                            
                           Container(
 
                             margin: const EdgeInsets.only( bottom: 31, left: 40),
@@ -572,6 +578,7 @@ class ChonRoleState extends State<ChonRole> {
 
                             ),
 
+                          ),
                           ),
 
                         ],

@@ -28,7 +28,15 @@ class _Section {
     this.tappableRows = false,
   });
 }
-class De06TaoDeBuoc2CauTrucNguVanState extends State<De06TaoDeBuoc2CauTrucNguVan > {
+
+class De06TaoDeBuoc2CauTrucNguVan extends StatefulWidget
+{
+  const De06TaoDeBuoc2CauTrucNguVan({super.key});
+  @override
+  De06TaoDeBuoc2CauTrucNguVanState createState() => De06TaoDeBuoc2CauTrucNguVanState();
+  
+}
+class De06TaoDeBuoc2CauTrucNguVanState extends State<De06TaoDeBuoc2CauTrucNguVan> {
 	String textField1 = '';
 	@override
 	Widget build(BuildContext context) {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlyde/De07SoanDeTongQuanToan%20.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De07SoanDeTongQuanToan.dart';
 
 const _blue = Color(0xFF144497);
 const _navy = Color(0xFF072C56);
@@ -35,7 +35,16 @@ class _Part {
     this.note,
   });
 }
-class De05TaoDeBuoc2CauTrucToanState extends State<De05TaoDeBuoc2CauTrucToan > {
+
+class De05TaoDeBuoc2CauTrucToan extends StatefulWidget
+{
+  const De05TaoDeBuoc2CauTrucToan({super.key});
+
+  @override
+  De05TaoDeBuoc2CauTrucToanState createState() => De05TaoDeBuoc2CauTrucToanState();
+}
+
+class De05TaoDeBuoc2CauTrucToanState extends State<De05TaoDeBuoc2CauTrucToan> {
 	String textField1 = '';
 	@override
 	Widget build(BuildContext context) {

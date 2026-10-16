@@ -69,7 +69,6 @@ class CaNhan01HoSoState extends State<CaNhan01HoSo> {
                 ),
               ),
             ),
-            _bottomNav(),
           ],
         ),
       ),
@@ -187,69 +186,5 @@ class CaNhan01HoSoState extends State<CaNhan01HoSo> {
     context,
     MaterialPageRoute(builder: (_) => page),
   );
-  }  
-
-  Widget _bottomNav() {
-  final items = [
-    (Icons.home, 'Trang chủ'),
-    (Icons.view_list, 'Danh mục'),
-    (Icons.padding, 'Tổng quan'),
-    (Icons.bar_chart, 'Thống kê'),
-    (Icons.person, 'Cá nhân'),
-  ];
-
-  return Container(
-    color: const Color(0xFFD8EFF4),
-    padding: const EdgeInsets.symmetric(
-      vertical: 12,
-      horizontal: 8,
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: items.map((item) {
-        return InkWell(
-          onTap: () {
-            switch (item.$2) {
-              case 'Trang chủ':
-                _openPage(DashboardIPhone13145());
-                break;
-              case 'Danh mục':
-                _openPage(DashboardMenuMoRong());
-                break;
-              case 'Tổng quan':
-                _openPage(DanhMuc01TongQuan());
-                break;
-              case 'Thống kê':
-                _openPage(ThongKe01TongQuan());
-                break;
-              case 'Cá nhân':
-                
-                break;
-            }
-          },
-          borderRadius: BorderRadius.circular(12),
-          child: Padding(
-            padding: const EdgeInsets.all(5),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(item.$1, size: 26, color: _title),
-                const SizedBox(height: 3),
-                Text(
-                  item.$2,
-                  style: const TextStyle(
-                    fontSize: 10,
-                    color: _title,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      }).toList(),
-    ),
-  );
-
-}
-
+  } 
 }

@@ -1013,9 +1013,7 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                             ),
                                           ),
                                           Container(
-                                            margin: const EdgeInsets.only(
-                                              right: 54,
-                                            ),
+                                            
                                             child: Text(
                                               "Cần kiểm tra và xử lý",
                                               style: TextStyle(
@@ -1035,14 +1033,7 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                       child: SizedBox(),
                                     ),
                                   ),
-                                  Text(
-                                    "10 : 34",
-                                    style: TextStyle(
-                                      color: Color(0xFF000000),
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
+                                  
                                 ],
                               ),
                             ),

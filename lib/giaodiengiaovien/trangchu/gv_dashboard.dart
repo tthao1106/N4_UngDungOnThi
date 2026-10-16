@@ -435,14 +435,18 @@ class GvDashboard extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   spacing: 8,
                                   children: [
+                                    Flexible(child: 
                                     Text(
                                       'Tạo câu hỏi',
+      
+                                      overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         color: Colors.white,
                                         fontSize: 14,
                                         fontFamily: 'Inter',
                                         fontWeight: FontWeight.w600,
                                       ),
+                                    ),
                                     ),
                                   ],
                                 ),
@@ -472,6 +476,7 @@ class GvDashboard extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   spacing: 8,
                                   children: [
+                                    Flexible(child:
                                     Text(
                                       'Tạo đề',
                                       style: TextStyle(
@@ -480,6 +485,7 @@ class GvDashboard extends StatelessWidget {
                                         fontFamily: 'Inter',
                                         fontWeight: FontWeight.w600,
                                       ),
+                                    ),
                                     ),
                                   ],
                                 ),
@@ -512,6 +518,7 @@ class GvDashboard extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   spacing: 8,
                                   children: [
+                                    Flexible(child: 
                                     Text(
                                       'Giao bài',
                                       style: TextStyle(
@@ -520,6 +527,7 @@ class GvDashboard extends StatelessWidget {
                                         fontFamily: 'Inter',
                                         fontWeight: FontWeight.w600,
                                       ),
+                                    ),
                                     ),
                                   ],
                                 ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlyde/De05TaoDeBuoc2CauTrucToan .dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De05TaoDeBuoc2CauTrucToan.dart';
 
 const _blue = Color(0xFF144497);
 const _navy = Color(0xFF072C56);
