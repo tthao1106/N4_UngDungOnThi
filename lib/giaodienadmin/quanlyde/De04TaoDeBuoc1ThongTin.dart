@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De05TaoDeBuoc2CauTrucToan.dart';
 
 const _blue = Color(0xFF144497);
@@ -16,6 +17,44 @@ Widget _img(String file, double size, {double radius = 0}) => SizedBox(
       ),
     );
 
+
+Widget _buildStep(int number, String label, bool active) {
+  return Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 8,
+          vertical: 4,
+        ),
+        margin: const EdgeInsets.only(right: 5),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(11),
+          color: active ? const Color(0xFF072C56) : Colors.white,
+          border: active
+              ? null
+              : Border.all(color: const Color(0xFF9AA6BD)),
+        ),
+        child: Text(
+          '$number',
+          style: TextStyle(
+            color: active ? Colors.white : const Color(0xFF9AA6BD),
+            fontSize: 11,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+      Text(
+        label,
+        style: TextStyle(
+          color: active ? const Color(0xFF072C56) : const Color(0xFF6B7280),
+          fontSize: 11,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ],
+  );
+}
 class De04TaoDeBuoc1ThongTin extends StatefulWidget {
   const De04TaoDeBuoc1ThongTin({super.key});
 
@@ -63,8 +102,10 @@ class De04TaoDeBuoc1ThongTinState extends State<De04TaoDeBuoc1ThongTin> {
 																				crossAxisAlignment: CrossAxisAlignment.start,
 																				children: [
 																					InkWell(
-														key: const ValueKey('admin-exam-back'),
-														onTap: () => Navigator.maybePop(context),
+                                            onTap: (){
+                                              Navigator.push(context, MaterialPageRoute(builder: (context) => De01DanhSachDeThi()));
+                                            },
+														
 														child: Container(
 																						margin: const EdgeInsets.only( left: 27, right: 18),
 																						width: 35,
@@ -98,202 +139,18 @@ class De04TaoDeBuoc1ThongTinState extends State<De04TaoDeBuoc1ThongTin> {
 																							padding: const EdgeInsets.only( left: 6, right: 6),
 																							margin: const EdgeInsets.only( bottom: 12),
 																							width: double.infinity,
-																							child: Row(
-																								children: [
-																									Expanded(
-																										child: IntrinsicHeight(
-																											child: Container(
-																												margin: const EdgeInsets.only( right: 14),
-																												width: double.infinity,
-																												child: Row(
-																													children: [
-																														IntrinsicWidth(
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	decoration: BoxDecoration(
-																																		borderRadius: BorderRadius.circular(11),
-																																		color: Color(0xFF072C56),
-																																	),
-																																	padding: const EdgeInsets.only( top: 4, bottom: 4, left: 8, right: 8),
-																																	margin: const EdgeInsets.only( right: 5),
-																																	child: Column(
-																																		crossAxisAlignment: CrossAxisAlignment.start,
-																																		children: [
-																																			Text(
-																																				"1",
-																																				style: TextStyle(
-																																					color: Color(0xFFFFFFFF),
-																																					fontSize: 11,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																														Text(
-																															"Thông tin",
-																															style: TextStyle(
-																																color: Color(0xFF072C56),
-																																fontSize: 11,
-																																fontWeight: FontWeight.bold,
-																															),
-																														),
-																													]
-																												),
-																											),
-																										),
-																									),
-																									Expanded(
-																										child: IntrinsicHeight(
-																											child: Container(
-																												margin: const EdgeInsets.only( right: 14),
-																												width: double.infinity,
-																												child: Row(
-																													children: [
-																														IntrinsicWidth(
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	decoration: BoxDecoration(
-																																		border: Border.all(
-																																			color: Color(0xFF9AA6BD),
-																																			width: 1,
-																																		),
-																																		borderRadius: BorderRadius.circular(11),
-																																		color: Color(0xFFFFFFFF),
-																																	),
-																																	padding: const EdgeInsets.only( top: 4, bottom: 4, left: 8, right: 8),
-																																	margin: const EdgeInsets.only( right: 5),
-																																	child: Column(
-																																		crossAxisAlignment: CrossAxisAlignment.start,
-																																		children: [
-																																			Text(
-																																				"2",
-																																				style: TextStyle(
-																																					color: Color(0xFF9AA6BD),
-																																					fontSize: 11,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																														Text(
-																															"Cấu trúc",
-																															style: TextStyle(
-																																color: Color(0xFF6B7280),
-																																fontSize: 11,
-																																fontWeight: FontWeight.bold,
-																															),
-																														),
-																													]
-																												),
-																											),
-																										),
-																									),
-																									Expanded(
-																										child: IntrinsicHeight(
-																											child: Container(
-																												margin: const EdgeInsets.only( right: 14),
-																												width: double.infinity,
-																												child: Row(
-																													children: [
-																														IntrinsicWidth(
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	decoration: BoxDecoration(
-																																		border: Border.all(
-																																			color: Color(0xFF9AA6BD),
-																																			width: 1,
-																																		),
-																																		borderRadius: BorderRadius.circular(11),
-																																		color: Color(0xFFFFFFFF),
-																																	),
-																																	padding: const EdgeInsets.only( top: 4, bottom: 4, left: 7, right: 7),
-																																	margin: const EdgeInsets.only( right: 5),
-																																	child: Column(
-																																		crossAxisAlignment: CrossAxisAlignment.start,
-																																		children: [
-																																			Text(
-																																				"3",
-																																				style: TextStyle(
-																																					color: Color(0xFF9AA6BD),
-																																					fontSize: 11,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																														Text(
-																															"Chọn câu",
-																															style: TextStyle(
-																																color: Color(0xFF6B7280),
-																																fontSize: 11,
-																																fontWeight: FontWeight.bold,
-																															),
-																														),
-																													]
-																												),
-																											),
-																										),
-																									),
-																									Expanded(
-																										child: IntrinsicHeight(
-																											child: Container(
-																												width: double.infinity,
-																												child: Row(
-																													children: [
-																														IntrinsicWidth(
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	decoration: BoxDecoration(
-																																		border: Border.all(
-																																			color: Color(0xFF9AA6BD),
-																																			width: 1,
-																																		),
-																																		borderRadius: BorderRadius.circular(11),
-																																		color: Color(0xFFFFFFFF),
-																																	),
-																																	padding: const EdgeInsets.only( top: 4, bottom: 4, left: 7, right: 7),
-																																	margin: const EdgeInsets.only( right: 5),
-																																	child: Column(
-																																		crossAxisAlignment: CrossAxisAlignment.start,
-																																		children: [
-																																			Text(
-																																				"4",
-																																				style: TextStyle(
-																																					color: Color(0xFF9AA6BD),
-																																					fontSize: 11,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																														Text(
-																															"Xem lại",
-																															style: TextStyle(
-																																color: Color(0xFF6B7280),
-																																fontSize: 11,
-																																fontWeight: FontWeight.bold,
-																															),
-																														),
-																													]
-																												),
-																											),
-																										),
-																									),
-																								]
-																							),
-																						),
+                                              child:
+																							Wrap(
+                                                  spacing: 12,
+                                                  runSpacing: 10,
+                                                  children: [
+                                                    _buildStep(1, 'Thông tin', true),
+                                                    _buildStep(2, 'Cấu trúc', false),
+                                                    _buildStep(3, 'Chọn câu', false),
+                                                    _buildStep(4, 'Xem lại', false),
+                                                  ],
+                                                ),
+                                                                                            ),
 																					),
 																					IntrinsicHeight(
 																						child: Container(
@@ -740,7 +597,8 @@ class De04TaoDeBuoc1ThongTinState extends State<De04TaoDeBuoc1ThongTin> {
 																				children: [
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () {                                              Navigator.push(context, MaterialPageRoute(builder: (context) => De01DanhSachDeThi()));
+ },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -772,7 +630,9 @@ class De04TaoDeBuoc1ThongTinState extends State<De04TaoDeBuoc1ThongTin> {
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () {
+                                                Navigator.push(context, MaterialPageRoute(builder: (context)=>De05TaoDeBuoc2CauTrucToan()));
+                                              },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(

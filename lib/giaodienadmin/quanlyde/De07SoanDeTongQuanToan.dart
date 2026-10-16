@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De05TaoDeBuoc2CauTrucToan.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De09ChonCauHoiChonChuyenDe.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De11XemNhanhCauHoi.dart';
 
@@ -97,6 +99,11 @@ class De07SoanDeTongQuanToanState extends State<De07SoanDeTongQuanToan> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
+                                          InkWell(
+                                            onTap: (){
+                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const De05TaoDeBuoc2CauTrucToan()));
+                                            },
+                                            child: 
                                           Container(
                                             margin: const EdgeInsets.only(
                                               left: 27,
@@ -108,6 +115,7 @@ class De07SoanDeTongQuanToanState extends State<De07SoanDeTongQuanToan> {
                                               "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/y468mo88_expires_30_days.png",
                                               fit: BoxFit.fill,
                                             ),
+                                          ),
                                           ),
                                           Text(
                                             "Soạn đề",
@@ -1525,7 +1533,7 @@ class De07SoanDeTongQuanToanState extends State<De07SoanDeTongQuanToan> {
                                           Expanded(
                                             child: InkWell(
                                               onTap: () {
-                                                print('Pressed');
+                                                Navigator.push(context, MaterialPageRoute(builder: (context) => De01DanhSachDeThi()));
                                               },
                                               child: IntrinsicHeight(
                                                 child: Container(

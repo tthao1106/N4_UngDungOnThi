@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De15TaoDeBuoc4XemLai.dart';
 
 const _blue = Color(0xFF144497);
@@ -339,30 +340,33 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																																		),
 																																	),
 																																	InkWell(
-																																		onTap: () { print('Pressed'); },
+																																		onTap: () { },
 																																		child: IntrinsicWidth(
 																																			child: IntrinsicHeight(
 																																				child: Container(
 																																					decoration: BoxDecoration(
 																																						border: Border.all(
 																																							color: Color(0xFF174D94),
-																																							width: 1,
+																																							
 																																						),
 																																						borderRadius: BorderRadius.circular(14),
 																																						color: Color(0xFFFFFFFF),
 																																					),
-																																					padding: const EdgeInsets.only( top: 7, bottom: 7, left: 14, right: 14),
+																																					padding: const EdgeInsets.only( top: 7, bottom: 7, left: 14),
 																																					child: Column(
 																																						crossAxisAlignment: CrossAxisAlignment.start,
 																																						children: [
+                                                                              Flexible(child: 
 																																							Text(
 																																								"Xác suất – Thống kê",
+                                                                                softWrap: true,
 																																								style: TextStyle(
 																																									color: Color(0xFF072C56),
 																																									fontSize: 12,
 																																									fontWeight: FontWeight.bold,
 																																								),
 																																							),
+                                                                              )
 																																						]
 																																					),
 																																				),
@@ -493,14 +497,13 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																															),
 																														),
 																													),
-																													Expanded(
-																														child: Container(
-																															margin: const EdgeInsets.only( right: 8),
-																															height: 1,
-																															width: double.infinity,
-																															child: SizedBox(),
-																														),
-																													),
+																													Container(
+  margin: const EdgeInsets.only(right: 8),
+  height: 1,
+  width: 12,
+  color: Colors.transparent,
+),
+																												
 																													Expanded(
 																														child: IntrinsicHeight(
 																															child: Container(
@@ -606,14 +609,12 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																															),
 																														),
 																													),
-																													Expanded(
-																														child: Container(
-																															margin: const EdgeInsets.only( right: 8),
-																															height: 1,
-																															width: double.infinity,
-																															child: SizedBox(),
-																														),
-																													),
+																													Container(
+  margin: const EdgeInsets.only(right: 8),
+  height: 1,
+  width: 12,
+  color: Colors.transparent,
+),
 																													Expanded(
 																														child: IntrinsicHeight(
 																															child: Container(
@@ -719,14 +720,12 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																															),
 																														),
 																													),
-																													Expanded(
-																														child: Container(
-																															margin: const EdgeInsets.only( right: 8),
-																															height: 1,
-																															width: double.infinity,
-																															child: SizedBox(),
-																														),
-																													),
+																													Container(
+  margin: const EdgeInsets.only(right: 8),
+  height: 1,
+  width: 12,
+  color: Colors.transparent,
+),
 																													Expanded(
 																														child: IntrinsicHeight(
 																															child: Container(
@@ -831,14 +830,12 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																															),
 																														),
 																													),
-																													Expanded(
-																														child: Container(
-																															margin: const EdgeInsets.only( right: 8),
-																															height: 1,
-																															width: double.infinity,
-																															child: SizedBox(),
-																														),
-																													),
+																													Container(
+  margin: const EdgeInsets.only(right: 8),
+  height: 1,
+  width: 12,
+  color: Colors.transparent,
+),
 																													Expanded(
 																														child: IntrinsicHeight(
 																															child: Container(
@@ -898,7 +895,7 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																							),
 																						),
 																					),
-																					IntrinsicHeight(
+																					Flexible(
 																						child: Container(
 																							decoration: BoxDecoration(
 																								border: Border.all(
@@ -909,18 +906,22 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																								color: Color(0xFFFFFFFF),
 																							),
 																							padding: const EdgeInsets.all(13),
+                                              
 																							margin: const EdgeInsets.only( bottom: 12),
 																							width: double.infinity,
 																							child: Row(
 																								mainAxisAlignment: MainAxisAlignment.spaceBetween,
 																								children: [
+                                                  Flexible(child: 
 																									Text(
 																										"Loại trừ các câu đã có trong đề này",
+                                                    softWrap: true,
 																										style: TextStyle(
 																											color: Color(0xFF000000),
 																											fontSize: 13,
 																										),
 																									),
+                                                  ),
 																									Container(
 																										decoration: BoxDecoration(
 																											borderRadius: BorderRadius.circular(11),
@@ -955,13 +956,16 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																							child: Row(
 																								mainAxisAlignment: MainAxisAlignment.spaceBetween,
 																								children: [
+                                                  Flexible(child: 
 																									Text(
 																										"Không lặp câu đã dùng ở đề thi thử khác",
+                                                    softWrap: true,
 																										style: TextStyle(
 																											color: Color(0xFF000000),
 																											fontSize: 13,
 																										),
 																									),
+                                                  ),
 																									Container(
 																										decoration: BoxDecoration(
 																											borderRadius: BorderRadius.circular(11),
@@ -994,7 +998,9 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																				children: [
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { 
+                                                Navigator.push(context, MaterialPageRoute(builder: (context) => const De01DanhSachDeThi()));
+                                               },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -1026,7 +1032,9 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () { 
+                                                Navigator.pop(context);
+                                               },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(
@@ -1053,14 +1061,17 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																													)
 																												)
 																											),
+                                                      Flexible(child:
 																											Text(
 																												"Bốc ngẫu nhiên",
+                                                        softWrap: true,
 																												style: TextStyle(
 																													color: Color(0xFFFFFFFF),
 																													fontSize: 16,
 																													fontWeight: FontWeight.bold,
 																												),
 																											),
+                                                      ),
 																										]
 																									),
 																								),

@@ -33,7 +33,7 @@ class _Topic {
 const _topics = [
   _Topic('Hàm số và đồ thị', '96 câu', 'iv747tkl_expires_30_days.png', [61, 90, 90, 49]),
   _Topic('Mũ và Logarit', '64 câu', 'oaupby2f_expires_30_days.png', [64, 91, 91, 45]),
-  _Topic('Nguyên hàm – Tích phân', '72 câu', 'up5frswb_expires_30_days.png', [65, 89, 89, 49]),
+  _Topic('Nguyên hàm', '72 câu', 'up5frswb_expires_30_days.png', [65, 89, 89, 49]),
   _Topic('Hình học không gian', '58 câu', 'l3nfrkzj_expires_30_days.png', [60, 90, 90, 50]),
   _Topic('Tọa độ Oxyz', '61 câu', '1atbklau_expires_30_days.png', [67, 91, 91, 43]),
   _Topic('Xác suất – Thống kê', '48 câu', '4ed6d6ef_expires_30_days.png', [73, 91, 91, 36]),
@@ -220,7 +220,10 @@ class De09ChonCauHoiChonChuyenDeState extends State<De09ChonCauHoiChonChuyenDe> 
 																							),
 																						),
 																					),
-																					IntrinsicHeight(
+																					InkWell(
+                                            onTap: (){
+                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const De10ChonCauHoiDanhSach()));
+                                            },
 																						child: Container(
 																							decoration: BoxDecoration(
 																								border: Border.all(
@@ -473,7 +476,7 @@ class De09ChonCauHoiChonChuyenDeState extends State<De09ChonCauHoiChonChuyenDe> 
 																											child: Row(
 																												children: [
 																													Text(
-																														"Nguyên hàm – Tích phân",
+																														"Nguyên hàm",
 																														style: TextStyle(
 																															color: Color(0xFF072C56),
 																															fontSize: 15,

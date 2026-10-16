@@ -1005,7 +1005,9 @@ class De10ChonCauHoiDanhSachState extends State<De10ChonCauHoiDanhSach> {
 																											),
 																											Expanded(
 																												child: InkWell(
-																													onTap: () { print('Pressed'); },
+																													onTap: () { 
+                                                            Navigator.push(context, MaterialPageRoute(builder: (context) => const De08SoanDeChiTietPhanII()));
+                                                          },
 																													child: IntrinsicHeight(
 																														child: Container(
 																															decoration: BoxDecoration(
@@ -1020,20 +1022,15 @@ class De10ChonCauHoiDanhSachState extends State<De10ChonCauHoiDanhSach> {
 																																	Container(
 																																		decoration: BoxDecoration(
 																																			borderRadius: BorderRadius.circular(10),
+                                                                    
 																																		),
-																																		margin: const EdgeInsets.only( right: 8),
-																																		width: 18,
-																																		height: 18,
-																																		child: ClipRRect(
-																																			borderRadius: BorderRadius.circular(10),
-																																			child: Image.network(
-																																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/gtpwsrb5_expires_30_days.png",
-																																				fit: BoxFit.fill,
-																																			)
-																																		)
+                                                                    
+																																		
+																																		
+																																		
 																																	),
 																																	Text(
-																																		"Thêm vào đề (1)",
+																																		"Thêm vào đề",
 																																		style: TextStyle(
 																																			color: Color(0xFFFFFFFF),
 																																			fontSize: 16,
