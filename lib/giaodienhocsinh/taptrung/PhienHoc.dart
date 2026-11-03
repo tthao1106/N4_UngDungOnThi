@@ -2,272 +2,446 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 
+class FocusTheme {
+  static const mint = Color(0xFFBCE8DA);
+  static const green = Color(0xFF398D7C);
+  static const blue = Color(0xFFBBDDF7);
+  static const lavender = Color(0xFFDCD1F5);
+  static const purple = Color(0xFF7563A8);
+  static const peach = Color(0xFFFFDEC9);
+  static const pink = Color(0xFFF6A5B6);
+  static const background = Color(0xFFF7F9FC);
+  static const text = Color(0xFF30384B);
+  static const muted = Color(0xFF81899A);
+
+  static BoxDecoration card() => BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: const Color(0xFFECEEF3)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0B566078),
+            blurRadius: 16,
+            offset: Offset(0, 5),
+          ),
+        ],
+      );
+}
+
+class FocusStore {
+  static final ValueNotifier<Map<String, int>> studySeconds =
+      ValueNotifier({
+    'Toán': 0,
+    'Ngữ văn': 0,
+    'Tiếng Anh': 0,
+  });
+
+  static void add(String subject, int seconds) {
+    if (seconds <= 0) return;
+
+    studySeconds.value = {
+      ...studySeconds.value,
+      subject: (studySeconds.value[subject] ?? 0) + seconds,
+    };
+  }
+
+  static String format(int seconds) {
+    final hours = seconds ~/ 3600;
+    final minutes = (seconds % 3600) ~/ 60;
+    final remaining = seconds % 60;
+
+    String two(int value) => value.toString().padLeft(2, '0');
+
+    return '${two(hours)}:${two(minutes)}:${two(remaining)}';
+  }
+}
+
 class PhienHoc extends StatefulWidget {
-  const PhienHoc({super.key});
+  final String subject;
+  final int durationMinutes;
+  final bool isCountdown;
+
+  const PhienHoc({
+    super.key,
+    this.subject = 'Toán',
+    this.durationMinutes = 25,
+    this.isCountdown = true,
+  });
 
   @override
   State<PhienHoc> createState() => PhienHocState();
 }
 
-class PhienHocState extends State<PhienHoc> {
-  bool _isPaused = false;
-  int _remainingSeconds = 25 * 60;
+class PhienHocState extends State<PhienHoc>
+    with WidgetsBindingObserver {
   Timer? _timer;
+  late final int _targetSeconds;
+
+  int _elapsed = 0;
+  int _elapsedBeforeRun = 0;
+  DateTime? _startedAt;
+
+  bool _paused = false;
+  bool _finished = false;
+  bool _confirming = false;
 
   @override
   void initState() {
     super.initState();
-    _startTimer();
-  }
+    WidgetsBinding.instance.addObserver(this);
 
-  // Bắt đầu đếm ngược
-  void _startTimer() {
-    _timer?.cancel();
+    _targetSeconds = widget.durationMinutes * 60;
+    _startedAt = DateTime.now();
 
     _timer = Timer.periodic(
-      const Duration(seconds: 1),
-      (timer) {
-        if (_isPaused) return;
-
-        if (_remainingSeconds > 0) {
-          setState(() {
-            _remainingSeconds--;
-          });
-        } else {
-          timer.cancel();
-          _showFinishedDialog();
-        }
-      },
+      const Duration(milliseconds: 250),
+      (_) => _tick(),
     );
   }
 
-  // Tạm dừng hoặc tiếp tục
+  int _actualElapsed() {
+    if (_startedAt == null) return _elapsedBeforeRun;
+
+    return _elapsedBeforeRun +
+        DateTime.now().difference(_startedAt!).inSeconds;
+  }
+
+  void _tick() {
+    if (!mounted || _paused || _finished) return;
+
+    final seconds = _actualElapsed().clamp(0, _targetSeconds);
+
+    if (seconds != _elapsed) {
+      setState(() => _elapsed = seconds);
+    }
+
+    if (seconds >= _targetSeconds) {
+      _complete();
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _tick();
+    }
+  }
+
   void _togglePause() {
+    if (_finished) return;
+
     setState(() {
-      _isPaused = !_isPaused;
+      if (_paused) {
+        _startedAt = DateTime.now();
+        _paused = false;
+      } else {
+        _elapsedBeforeRun =
+            _actualElapsed().clamp(0, _targetSeconds);
+        _elapsed = _elapsedBeforeRun;
+        _startedAt = null;
+        _paused = true;
+      }
     });
   }
 
-  // Hiển thị thời gian
-  String get _formattedTime {
-    final minutes = _remainingSeconds ~/ 60;
-    final seconds = _remainingSeconds % 60;
+  Future<void> _complete() async {
+    if (_finished || !mounted) return;
 
-    return '${minutes.toString().padLeft(2, '0')}:'
-        '${seconds.toString().padLeft(2, '0')}';
-  }
+    _finished = true;
+    _timer?.cancel();
+    FocusStore.add(widget.subject, _targetSeconds);
 
-  // Thông báo hoàn thành phiên học
-  void _showFinishedDialog() {
-    if (!mounted) return;
+    setState(() {
+      _elapsed = _targetSeconds;
+      _startedAt = null;
+    });
 
-    showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: const Text("Hoàn thành phiên học"),
-          content: const Text(
-            "Bạn đã hoàn thành 25 phút học tập!",
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-                Navigator.pop(context);
-              },
-              child: const Text("Đóng"),
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Hoàn thành phiên học! 🎉'),
+        content: Text(
+          'Bạn đã học ${widget.subject} trong '
+          '${widget.durationMinutes} phút.',
+        ),
+        actions: [
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: FocusTheme.green,
             ),
-          ],
-        );
-      },
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Hoàn tất'),
+          ),
+        ],
+      ),
     );
+
+    if (mounted) Navigator.pop(context);
   }
 
-  // Kết thúc phiên học
-  void _endSession() {
-    final wasPaused = _isPaused;
+  Future<bool> _confirmEnd() async {
+    if (_finished) return true;
+    if (_confirming) return false;
 
-    setState(() {
-      _isPaused = true;
-    });
+    _confirming = true;
+    final wasPaused = _paused;
 
-    showDialog(
+    if (!wasPaused) {
+      _elapsedBeforeRun =
+          _actualElapsed().clamp(0, _targetSeconds);
+      _elapsed = _elapsedBeforeRun;
+      _startedAt = null;
+      setState(() => _paused = true);
+    }
+
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: const Text("Kết thúc phiên học"),
-          content: const Text(
-            "Bạn có chắc chắn muốn kết thúc phiên học không?",
+      barrierDismissible: false,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Kết thúc phiên học?'),
+        content: Text(
+          'Bạn đã học ${FocusStore.format(_elapsed)}.\n'
+          'Thời gian đã học sẽ được lưu vào thống kê.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Tiếp tục học'),
           ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-
-                setState(() {
-                  _isPaused = wasPaused;
-                });
-              },
-              child: const Text("Hủy"),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: FocusTheme.green,
             ),
-            TextButton(
-              onPressed: () {
-                _timer?.cancel();
-                Navigator.pop(dialogContext);
-                Navigator.pop(context);
-              },
-              child: const Text(
-                "Kết thúc",
-                style: TextStyle(
-                  color: Colors.red,
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Kết thúc'),
+          ),
+        ],
+      ),
     );
+
+    _confirming = false;
+
+    if (!mounted) return false;
+
+    if (confirmed == true) {
+      _finished = true;
+      _timer?.cancel();
+      FocusStore.add(widget.subject, _elapsed);
+      return true;
+    }
+
+    if (!wasPaused) {
+      setState(() {
+        _startedAt = DateTime.now();
+        _paused = false;
+      });
+    }
+
+    return false;
+  }
+
+  Future<void> _endSession() async {
+    if (await _confirmEnd() && mounted) {
+      Navigator.pop(context);
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFEEF1F7),
-      body: SafeArea(
-        child: Container(
-          width: double.infinity,
-          height: double.infinity,
-          color: const Color(0xFF007979),
+    final displaySeconds =
+        widget.isCountdown ? _targetSeconds - _elapsed : _elapsed;
+
+    final progress = _targetSeconds == 0
+        ? 0.0
+        : (_elapsed / _targetSeconds).clamp(0.0, 1.0);
+
+    final date = DateTime.now();
+    final dateText =
+        '${date.day.toString().padLeft(2, '0')}/'
+        '${date.month.toString().padLeft(2, '0')}/'
+        '${date.year}';
+
+    return PopScope(
+      canPop: _finished,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop && !_confirming) {
+          _endSession();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: FocusTheme.background,
+        body: SafeArea(
           child: Column(
             children: [
-              // Thông tin phía trên
               Padding(
-                padding: const EdgeInsets.only(
-                  top: 20,
-                  left: 16,
-                  right: 16,
-                ),
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
                 child: Row(
-                  mainAxisAlignment:
-                      MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      "D-256",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 15,
+                    IconButton(
+                      onPressed: _endSession,
+                      icon: const Icon(
+                        Icons.arrow_back_ios_new_rounded,
                       ),
                     ),
-                    Text(
-                      "${DateTime.now().day.toString().padLeft(2, '0')}/"
-                      "${DateTime.now().month.toString().padLeft(2, '0')}/"
-                      "${DateTime.now().year}",
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 15,
+                    const Expanded(
+                      child: Text(
+                        'Phiên tập trung',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w800,
+                          color: FocusTheme.text,
+                        ),
                       ),
                     ),
-                    const SizedBox(width: 41),
+                    const SizedBox(width: 48),
                   ],
                 ),
               ),
-
-              // Đồng hồ ở giữa
-              Expanded(
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        _formattedTime,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 60,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        "Toán",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 9,
+                ),
+                decoration: BoxDecoration(
+                  color: FocusTheme.lavender,
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Text(
+                  widget.subject,
+                  style: const TextStyle(
+                    color: FocusTheme.purple,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
                   ),
                 ),
               ),
-
-              // Nút Tạm dừng / Tiếp tục
-              InkWell(
-                onTap: _togglePause,
-                borderRadius: BorderRadius.circular(20),
-                child: Container(
-                  width: double.infinity,
-                  margin: const EdgeInsets.symmetric(
-                    horizontal: 25,
-                  ),
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 16,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFCECD8),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        _isPaused
-                            ? Icons.play_arrow_rounded
-                            : Icons.pause_rounded,
-                        color: const Color(0xFF007979),
-                        size: 33,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        _isPaused ? "Tiếp tục" : "Tạm dừng",
-                        style: const TextStyle(
-                          color: Color(0xFF007979),
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
               const SizedBox(height: 25),
-
-              // Nút Kết thúc phiên
-              InkWell(
-                onTap: _endSession,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 15,
-                    horizontal: 25,
-                  ),
-                  margin: const EdgeInsets.only(
-                    bottom: 35,
-                  ),
-                  child: const Text(
-                    "Kết thúc phiên",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+              SizedBox(
+                width: 285,
+                height: 285,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    SizedBox.expand(
+                      child: CircularProgressIndicator(
+                        value: progress,
+                        strokeWidth: 13,
+                        strokeCap: StrokeCap.round,
+                        backgroundColor: FocusTheme.mint,
+                        valueColor:
+                            const AlwaysStoppedAnimation<Color>(
+                          FocusTheme.green,
+                        ),
+                      ),
                     ),
-                  ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.spa_rounded,
+                          color: FocusTheme.green,
+                          size: 34,
+                        ),
+                        const SizedBox(height: 12),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            FocusStore.format(displaySeconds),
+                            style: const TextStyle(
+                              fontSize: 46,
+                              fontWeight: FontWeight.w900,
+                              color: FocusTheme.text,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          widget.isCountdown
+                              ? 'Đang đếm ngược'
+                              : 'Đang đếm giờ',
+                          style: const TextStyle(
+                            color: FocusTheme.muted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 26),
+              Text(
+                _paused
+                    ? 'Đã tạm dừng • Nghỉ một chút nhé'
+                    : 'Tập trung vào mục tiêu của bạn',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: FocusTheme.muted,
+                  fontSize: 15,
+                ),
+              ),
+              const Spacer(),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  children: [
+                    SizedBox(
+                      width: double.infinity,
+                      height: 58,
+                      child: FilledButton.icon(
+                        onPressed: _togglePause,
+                        style: FilledButton.styleFrom(
+                          backgroundColor: FocusTheme.green,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                        ),
+                        icon: Icon(
+                          _paused
+                              ? Icons.play_arrow_rounded
+                              : Icons.pause_rounded,
+                          size: 28,
+                        ),
+                        label: Text(
+                          _paused ? 'Tiếp tục' : 'Tạm dừng',
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 13),
+                    TextButton(
+                      onPressed: _endSession,
+                      child: const Text(
+                        'Kết thúc phiên',
+                        style: TextStyle(
+                          color: FocusTheme.purple,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      dateText,
+                      style: const TextStyle(
+                        color: FocusTheme.muted,
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: 15),
+                  ],
                 ),
               ),
             ],

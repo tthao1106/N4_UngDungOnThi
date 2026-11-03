@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/dethi/DeThi.dart';
 import 'package:ungdungonthi/giaodienhocsinh/lichhoc/LichHoc.dart';
@@ -16,8 +17,7 @@ class StudentBackButton extends StatelessWidget {
   });
 
   final Widget icon;
-  final double iconWidth;
-  final double iconHeight;
+  final double iconWidth, iconHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -28,21 +28,35 @@ class StudentBackButton extends StatelessWidget {
         width: 32,
         height: 32,
         child: Center(
-          child: SizedBox(width: iconWidth, height: iconHeight, child: icon),
+          child: SizedBox(
+            width: iconWidth,
+            height: iconHeight,
+            child: icon,
+          ),
         ),
       ),
     );
   }
 }
 
-void navigateToStudentSection(BuildContext context, StudentSection section) {
-  final Widget screen = switch (section) {
-    StudentSection.home => const TrangChu(),
-    StudentSection.exams => const DeThi(),
-    StudentSection.schedule => const LichHoc(),
-    StudentSection.documents => const TaiLieu(),
-    StudentSection.profile => const CaNhan(),
-  };
+Widget studentScreen(StudentSection section) => switch (section) {
+  StudentSection.home => const TrangChu(),
+  StudentSection.exams => const DeThi(),
+  StudentSection.schedule => const LichHoc(),
+  StudentSection.documents => const TaiLieu(),
+  StudentSection.profile => const CaNhan(),
+};
 
-  Navigator.push(context, MaterialPageRoute<void>(builder: (_) => screen));
+void navigateToStudentSection(
+  BuildContext context,
+  StudentSection section, {
+  StudentSection? currentSection,
+}) {
+  if (section == currentSection) return;
+
+  Navigator.of(context).pushReplacement(
+    MaterialPageRoute<void>(
+      builder: (_) => studentScreen(section),
+    ),
+  );
 }

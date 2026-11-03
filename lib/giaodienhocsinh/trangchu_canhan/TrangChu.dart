@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+
 import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
 import 'package:ungdungonthi/giaodienhocsinh/lotrinhontap/LoTrinhHocTap.dart';
 import 'package:ungdungonthi/giaodienhocsinh/ontap/TrangChonMonOnTap.dart';
@@ -6,1300 +8,729 @@ import 'package:ungdungonthi/giaodienhocsinh/ontap/TrangTracNghiem.dart';
 import 'package:ungdungonthi/giaodienhocsinh/taptrung/ChonMonHoc.dart';
 import 'package:ungdungonthi/giaodienhocsinh/thongbao/ThongBao.dart';
 import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/MucTieuHocTap.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/ChinhSuaThongTinCaNhan.dart';
 
 class TrangChu extends StatefulWidget {
   const TrangChu({super.key});
+
   @override
-  _TrangChuState createState() => _TrangChuState();
+  State<TrangChu> createState() => _TrangChuState();
 }
 
 class _TrangChuState extends State<TrangChu> {
-  void _open(Widget screen) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => screen));
+  static const Color ink = Color(0xFF16202E);
+  static const Color muted = Color(0xFF5B6472);
+  static const Color pink = Color(0xFFEF5DA8);
+
+  // ẢNH GỐC TỪ CODE CŨ
+  static const String avatarUrl =
+      'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/0fdtwh6o_expires_30_days.png';
+
+  static const String countdownBackground =
+      'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/lpiv5706_expires_30_days.png';
+
+  static const String countdownImage =
+      'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/17iha7bm_expires_30_days.png';
+
+  static const String goalBackground =
+      'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/y6c3d1fd_expires_30_days.png';
+
+  static const String goalImage =
+      'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/la31u95q_expires_30_days.png';
+
+  void _open(Widget page) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => page),
+    );
+  }
+
+  // HIỂN THỊ ẢNH, CÓ ICON DỰ PHÒNG NẾU LINK HẾT HẠN
+  Widget _image(
+    String url, {
+    double? width,
+    double? height,
+    BoxFit fit = BoxFit.contain,
+    IconData fallback = Icons.image_outlined,
+  }) {
+    return Image.network(
+      url,
+      width: width,
+      height: height,
+      fit: fit,
+      errorBuilder: (context, error, stackTrace) {
+        return SizedBox(
+          width: width,
+          height: height,
+          child: Icon(
+            fallback,
+            size: 30,
+            color: const Color(0xFFB48BA0),
+          ),
+        );
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: SafeArea(
-        child: Container(
-          constraints: const BoxConstraints.expand(),
-          color: Color(0xFFFFFFFF),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: IntrinsicHeight(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Color(0xFFFFF3F3), width: 1),
-                      color: Color(0xFFFFFFFF),
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Container(
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.white,
+                        Color(0xFFF8F0F4),
+                        Colors.white,
+                      ],
                     ),
-                    width: double.infinity,
-                    height: double.infinity,
-                    child: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          IntrinsicHeight(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment(-1, -1),
-                                  end: Alignment(-1, 1),
-                                  colors: [
-                                    Color(0xFFFFFFFF),
-                                    Color(0xB0F3EBEB),
-                                  ],
-                                ),
-                              ),
-                              padding: const EdgeInsets.only(top: 41),
-                              width: double.infinity,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  IntrinsicHeight(
-                                    child: Container(
-                                      margin: const EdgeInsets.only(
-                                        bottom: 20,
-                                        left: 16,
-                                        right: 16,
-                                      ),
-                                      width: double.infinity,
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Container(
-                                            margin: const EdgeInsets.only(
-                                              right: 13,
-                                            ),
-                                            width: 61,
-                                            height: 59,
-                                            child: Image.network(
-                                              "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/0fdtwh6o_expires_30_days.png",
-                                              fit: BoxFit.fill,
-                                            ),
-                                          ),
-                                          IntrinsicWidth(
-                                            child: IntrinsicHeight(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                          bottom: 5,
-                                                          right: 82,
-                                                        ),
-                                                    child: Text(
-                                                      "Xin chào,",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFF5B6472,
-                                                        ),
-                                                        fontSize: 12,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                          bottom: 9,
-                                                        ),
-                                                    child: Text(
-                                                      "Nguyễn Văn A 👋",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFF16202E,
-                                                        ),
-                                                        fontSize: 16,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  Text(
-                                                    "Tên THPT ABC - Lớp 12A1",
-                                                    style: TextStyle(
-                                                      color: Color(0xFF5B6472),
-                                                      fontSize: 11,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Container(
-                                              width: double.infinity,
-                                              child: SizedBox(),
-                                            ),
-                                          ),
-                                          InkWell(
-                                            onTap: () =>
-                                                _open(const ThongBao()),
-                                            borderRadius: BorderRadius.circular(
-                                              20,
-                                            ),
-                                            child: SizedBox(
-                                              width: 40,
-                                              height: 40,
-                                              child: Icon(
-                                                Icons.notifications_outlined,
-                                                color: Color(0xFF16202E),
-                                                size: 28,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  InkWell(
-                                    onTap: () => _open(const LoTrinhHocTap()),
-                                    child: IntrinsicHeight(
-                                      child: Container(
-                                        padding: const EdgeInsets.only(
-                                          top: 16,
-                                          bottom: 16,
-                                          left: 42,
-                                          right: 42,
-                                        ),
-                                        margin: const EdgeInsets.only(
-                                          bottom: 13,
-                                          left: 21,
-                                          right: 21,
-                                        ),
-                                        width: double.infinity,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
-                                          ),
-                                          image: DecorationImage(
-                                            image: NetworkImage(
-                                              "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/lpiv5706_expires_30_days.png",
-                                            ),
-                                            fit: BoxFit.fill,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            IntrinsicWidth(
-                                              child: IntrinsicHeight(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                            bottom: 7,
-                                                            right: 26,
-                                                          ),
-                                                      child: Text(
-                                                        "230 ngày",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFFFFFFFF,
-                                                          ),
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Text(
-                                                      "Kiểm tra lộ trình học",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFFFFFFFF,
-                                                        ),
-                                                        fontSize: 13,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                            Container(
-                                              width: 37,
-                                              height: 37,
-                                              child: Image.network(
-                                                "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/17iha7bm_expires_30_days.png",
-                                                fit: BoxFit.fill,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  InkWell(
-                                    onTap: () => _open(const MucTieuHocTap()),
-                                    child: IntrinsicHeight(
-                                      child: Container(
-                                        padding: const EdgeInsets.only(
-                                          top: 8,
-                                          bottom: 8,
-                                          left: 26,
-                                          right: 26,
-                                        ),
-                                        margin: const EdgeInsets.only(
-                                          bottom: 24,
-                                          left: 23,
-                                          right: 9,
-                                        ),
-                                        width: double.infinity,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            14,
-                                          ),
-                                          image: DecorationImage(
-                                            image: NetworkImage(
-                                              "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/y6c3d1fd_expires_30_days.png",
-                                            ),
-                                            fit: BoxFit.fill,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            IntrinsicWidth(
-                                              child: IntrinsicHeight(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                            bottom: 13,
-                                                          ),
-                                                      child: Text(
-                                                        "Mục tiêu của bạn",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF5B6472,
-                                                          ),
-                                                          fontSize: 12,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                            right: 38,
-                                                          ),
-                                                      child: Text(
-                                                        "8.0 🍀",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF1D7543,
-                                                          ),
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                            Container(
-                                              width: 44,
-                                              height: 44,
-                                              child: Image.network(
-                                                "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/la31u95q_expires_30_days.png",
-                                                fit: BoxFit.fill,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  Container(
-                                    margin: const EdgeInsets.only(
-                                      bottom: 18,
-                                      left: 26,
-                                    ),
-                                    child: Text(
-                                      "LỘ TRÌNH HÔM NAY",
-                                      style: TextStyle(
-                                        color: Color(0xFF16202E),
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                                  IntrinsicHeight(
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(12),
-                                        color: Color(0xFFF4F8FF),
-                                      ),
-                                      padding: const EdgeInsets.only(
-                                        top: 11,
-                                        bottom: 11,
-                                        left: 7,
-                                        right: 7,
-                                      ),
-                                      margin: const EdgeInsets.only(
-                                        bottom: 6,
-                                        left: 25,
-                                        right: 9,
-                                      ),
-                                      width: double.infinity,
-                                      child: Row(
-                                        children: [
-                                          InkWell(
-                                            onTap: () =>
-                                                _open(const TrangTracNghiem()),
-                                            child: IntrinsicWidth(
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          10,
-                                                        ),
-                                                    color: Color(0xFFD2E1FC),
-                                                  ),
-                                                  padding: const EdgeInsets.all(
-                                                    3,
-                                                  ),
-                                                  margin: const EdgeInsets.only(
-                                                    right: 16,
-                                                  ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Container(
-                                                        decoration: BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                5,
-                                                              ),
-                                                        ),
-                                                        width: 33,
-                                                        height: 33,
-                                                        child: ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                5,
-                                                              ),
-                                                          child: Image.network(
-                                                            "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/vxml5kew_expires_30_days.png",
-                                                            fit: BoxFit.fill,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          IntrinsicWidth(
-                                            child: IntrinsicHeight(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                          bottom: 11,
-                                                        ),
-                                                    child: Text(
-                                                      "Toán - Hàm số",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFF000000,
-                                                        ),
-                                                        fontSize: 16,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                          left: 2,
-                                                          right: 74,
-                                                        ),
-                                                    child: Text(
-                                                      "20 câu",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFF4A4C52,
-                                                        ),
-                                                        fontSize: 11,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Container(
-                                              width: double.infinity,
-                                              child: SizedBox(),
-                                            ),
-                                          ),
-                                          InkWell(
-                                            onTap: () =>
-                                                _open(const TrangTracNghiem()),
-                                            child: IntrinsicWidth(
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                    color: Color(0xFF487CCE),
-                                                  ),
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                        top: 12,
-                                                        bottom: 12,
-                                                        left: 13,
-                                                        right: 13,
-                                                      ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        "Bắt đầu",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFFFFFFFF,
-                                                          ),
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  IntrinsicHeight(
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(12),
-                                        color: Color(0xFFF4F8FF),
-                                      ),
-                                      padding: const EdgeInsets.only(
-                                        top: 11,
-                                        bottom: 11,
-                                        left: 7,
-                                        right: 7,
-                                      ),
-                                      margin: const EdgeInsets.only(
-                                        bottom: 6,
-                                        left: 25,
-                                        right: 9,
-                                      ),
-                                      width: double.infinity,
-                                      child: Row(
-                                        children: [
-                                          InkWell(
-                                            onTap: () => _open(
-                                              const TrangChonMonOnTap(),
-                                            ),
-                                            child: IntrinsicWidth(
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          10,
-                                                        ),
-                                                    color: Color(0xFFFFECDB),
-                                                  ),
-                                                  padding: const EdgeInsets.all(
-                                                    3,
-                                                  ),
-                                                  margin: const EdgeInsets.only(
-                                                    right: 16,
-                                                  ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Container(
-                                                        decoration: BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                5,
-                                                              ),
-                                                        ),
-                                                        width: 33,
-                                                        height: 33,
-                                                        child: const Icon(
-                                                          Icons
-                                                              .menu_book_rounded,
-                                                          color: Color(
-                                                            0xFFFF8737,
-                                                          ),
-                                                          size: 29,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: IntrinsicHeight(
-                                              child: Container(
-                                                margin: const EdgeInsets.only(
-                                                  right: 39,
-                                                ),
-                                                width: double.infinity,
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                            bottom: 8,
-                                                          ),
-                                                      child: Text(
-                                                        "Tiếng Anh - Reading",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF000000,
-                                                          ),
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                            left: 1,
-                                                          ),
-                                                      child: Text(
-                                                        "15 câu",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF4A4C52,
-                                                          ),
-                                                          fontSize: 11,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          InkWell(
-                                            onTap: () => _open(
-                                              const TrangChonMonOnTap(),
-                                            ),
-                                            child: IntrinsicWidth(
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                    color: Color(0xFF487CCE),
-                                                  ),
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                        top: 12,
-                                                        bottom: 12,
-                                                        left: 13,
-                                                        right: 13,
-                                                      ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        "Bắt đầu",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFFFFFFFF,
-                                                          ),
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  IntrinsicHeight(
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(12),
-                                        color: Color(0xFFF4F8FF),
-                                      ),
-                                      padding: const EdgeInsets.only(
-                                        top: 11,
-                                        bottom: 11,
-                                        left: 7,
-                                        right: 7,
-                                      ),
-                                      margin: const EdgeInsets.only(
-                                        bottom: 24,
-                                        left: 25,
-                                        right: 9,
-                                      ),
-                                      width: double.infinity,
-                                      child: Row(
-                                        children: [
-                                          InkWell(
-                                            onTap: () => _open(
-                                              const TrangChonMonOnTap(),
-                                            ),
-                                            child: IntrinsicWidth(
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          10,
-                                                        ),
-                                                    color: Color(0xFFDCF6DC),
-                                                  ),
-                                                  padding: const EdgeInsets.all(
-                                                    3,
-                                                  ),
-                                                  margin: const EdgeInsets.only(
-                                                    right: 16,
-                                                  ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Container(
-                                                        decoration: BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                5,
-                                                              ),
-                                                        ),
-                                                        width: 33,
-                                                        height: 33,
-                                                        child: ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                5,
-                                                              ),
-                                                          child: Image.network(
-                                                            "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/si761lch_expires_30_days.png",
-                                                            fit: BoxFit.fill,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: IntrinsicHeight(
-                                              child: Container(
-                                                margin: const EdgeInsets.only(
-                                                  right: 45,
-                                                ),
-                                                width: double.infinity,
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                            bottom: 8,
-                                                          ),
-                                                      child: Text(
-                                                        "Sinh Học - Tiến hóa",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF000000,
-                                                          ),
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                            left: 2,
-                                                          ),
-                                                      child: Text(
-                                                        "25 câu",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF4A4C52,
-                                                          ),
-                                                          fontSize: 11,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          InkWell(
-                                            onTap: () => _open(
-                                              const TrangChonMonOnTap(),
-                                            ),
-                                            child: IntrinsicWidth(
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                    color: Color(0xFF487CCE),
-                                                  ),
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                        top: 12,
-                                                        bottom: 12,
-                                                        left: 13,
-                                                        right: 13,
-                                                      ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        "Bắt đầu",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFFFFFFFF,
-                                                          ),
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  IntrinsicHeight(
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 11,
-                                      ),
-                                      margin: const EdgeInsets.only(
-                                        bottom: 84,
-                                        left: 20,
-                                        right: 9,
-                                      ),
-                                      width: double.infinity,
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          IntrinsicHeight(
-                                            child: Container(
-                                              margin: const EdgeInsets.only(
-                                                bottom: 28,
-                                                left: 9,
-                                                right: 25,
-                                              ),
-                                              width: double.infinity,
-                                              child: Row(
-                                                children: [
-                                                  Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                          right: 14,
-                                                        ),
-                                                    width: 44,
-                                                    height: 44,
-                                                    child: Image.network(
-                                                      "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/13inbtze_expires_30_days.png",
-                                                      fit: BoxFit.fill,
-                                                    ),
-                                                  ),
-                                                  Text(
-                                                    "Ôn tập hôm nay",
-                                                    style: TextStyle(
-                                                      color: Color(0xFF000000),
-                                                      fontSize: 16,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                    ),
-                                                  ),
-                                                  Expanded(
-                                                    child: Container(
-                                                      width: double.infinity,
-                                                      child: SizedBox(),
-                                                    ),
-                                                  ),
-                                                  InkWell(
-                                                    onTap: () => _open(
-                                                      const TrangChonMonOnTap(),
-                                                    ),
-                                                    child: IntrinsicWidth(
-                                                      child: IntrinsicHeight(
-                                                        child: Container(
-                                                          decoration: BoxDecoration(
-                                                            borderRadius:
-                                                                BorderRadius.circular(
-                                                                  8,
-                                                                ),
-                                                            color: Color(
-                                                              0xFFEA942B,
-                                                            ),
-                                                          ),
-                                                          padding:
-                                                              const EdgeInsets.only(
-                                                                top: 10,
-                                                                bottom: 10,
-                                                                left: 13,
-                                                                right: 13,
-                                                              ),
-                                                          child: Column(
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Text(
-                                                                "Ôn ngay",
-                                                                style: TextStyle(
-                                                                  color: Color(
-                                                                    0xFFFFFFFF,
-                                                                  ),
-                                                                  fontSize: 13,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .bold,
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                          IntrinsicHeight(
-                                            child: InkWell(
-                                              onTap: () =>
-                                                  _open(const ChonMonHoc()),
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                              child: Container(
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(8),
-                                                  color: const Color(
-                                                    0xFFEF5DA8,
-                                                  ),
-                                                ),
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 14,
-                                                      vertical: 8,
-                                                    ),
-                                                width: double.infinity,
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    const Text(
-                                                      "Chế độ tập trung",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFFFFFFFF,
-                                                        ),
-                                                        fontSize: 15,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                    Container(
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              8,
-                                                            ),
-                                                        color: const Color(
-                                                          0xFFFCDDEC,
-                                                        ),
-                                                      ),
-                                                      padding:
-                                                          const EdgeInsets.symmetric(
-                                                            horizontal: 13,
-                                                            vertical: 10,
-                                                          ),
-                                                      child: const Text(
-                                                        "Bắt đầu",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFFEF5DA8,
-                                                          ),
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  IntrinsicHeight(
-                                    child: Container(
-                                      color: Color(0xFFFFFFFF),
-                                      width: double.infinity,
-                                      child: Row(
-                                        children: [
-                                          Expanded(
-                                            child: InkWell(
-                                              onTap: () =>
-                                                  navigateToStudentSection(
-                                                    context,
-                                                    StudentSection.home,
-                                                  ),
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  padding:
-                                                      const EdgeInsets.symmetric(
-                                                        vertical: 7,
-                                                      ),
-                                                  width: double.infinity,
-                                                  child: Column(
-                                                    children: [
-                                                      Container(
-                                                        decoration: BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                16,
-                                                              ),
-                                                        ),
-                                                        margin:
-                                                            const EdgeInsets.only(
-                                                              bottom: 4,
-                                                            ),
-                                                        width: 56,
-                                                        height: 32,
-                                                        child: ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                16,
-                                                              ),
-                                                          child: Image.network(
-                                                            "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/62cylwgv_expires_30_days.png",
-                                                            fit: BoxFit.fill,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Text(
-                                                        "Trang chủ",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF49454F,
-                                                          ),
-                                                          fontSize: 12,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: InkWell(
-                                              onTap: () =>
-                                                  navigateToStudentSection(
-                                                    context,
-                                                    StudentSection.exams,
-                                                  ),
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  padding:
-                                                      const EdgeInsets.symmetric(
-                                                        vertical: 7,
-                                                      ),
-                                                  width: double.infinity,
-                                                  child: Column(
-                                                    children: [
-                                                      Container(
-                                                        decoration: BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                16,
-                                                              ),
-                                                        ),
-                                                        margin:
-                                                            const EdgeInsets.only(
-                                                              bottom: 4,
-                                                            ),
-                                                        width: 56,
-                                                        height: 32,
-                                                        child: ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                16,
-                                                              ),
-                                                          child: Image.network(
-                                                            "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/srpzk8lq_expires_30_days.png",
-                                                            fit: BoxFit.fill,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Text(
-                                                        "Đề thi",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF49454F,
-                                                          ),
-                                                          fontSize: 12,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: InkWell(
-                                              onTap: () =>
-                                                  navigateToStudentSection(
-                                                    context,
-                                                    StudentSection.schedule,
-                                                  ),
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  padding:
-                                                      const EdgeInsets.symmetric(
-                                                        vertical: 7,
-                                                      ),
-                                                  width: double.infinity,
-                                                  child: Column(
-                                                    children: [
-                                                      Container(
-                                                        decoration: BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                16,
-                                                              ),
-                                                        ),
-                                                        margin:
-                                                            const EdgeInsets.only(
-                                                              bottom: 4,
-                                                            ),
-                                                        width: 56,
-                                                        height: 32,
-                                                        child: ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                16,
-                                                              ),
-                                                          child: Image.network(
-                                                            "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/czyy99hi_expires_30_days.png",
-                                                            fit: BoxFit.fill,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Text(
-                                                        "Lịch học",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF49454F,
-                                                          ),
-                                                          fontSize: 12,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: InkWell(
-                                              onTap: () =>
-                                                  navigateToStudentSection(
-                                                    context,
-                                                    StudentSection.documents,
-                                                  ),
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  padding:
-                                                      const EdgeInsets.symmetric(
-                                                        vertical: 7,
-                                                      ),
-                                                  width: double.infinity,
-                                                  child: Column(
-                                                    children: [
-                                                      Container(
-                                                        decoration: BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                16,
-                                                              ),
-                                                        ),
-                                                        margin:
-                                                            const EdgeInsets.only(
-                                                              bottom: 4,
-                                                            ),
-                                                        width: 56,
-                                                        height: 32,
-                                                        child: ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                16,
-                                                              ),
-                                                          child: Image.network(
-                                                            "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/1r5pmg60_expires_30_days.png",
-                                                            fit: BoxFit.fill,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Text(
-                                                        "Tài liệu",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF49454F,
-                                                          ),
-                                                          fontSize: 12,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: InkWell(
-                                              onTap: () =>
-                                                  navigateToStudentSection(
-                                                    context,
-                                                    StudentSection.profile,
-                                                  ),
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  padding:
-                                                      const EdgeInsets.symmetric(
-                                                        vertical: 7,
-                                                      ),
-                                                  width: double.infinity,
-                                                  child: Column(
-                                                    children: [
-                                                      Container(
-                                                        decoration: BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                16,
-                                                              ),
-                                                        ),
-                                                        margin:
-                                                            const EdgeInsets.only(
-                                                              bottom: 4,
-                                                            ),
-                                                        width: 56,
-                                                        height: 32,
-                                                        child: ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                16,
-                                                              ),
-                                                          child: Image.network(
-                                                            "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/31vyzy5z_expires_30_days.png",
-                                                            fit: BoxFit.fill,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Text(
-                                                        "Cá nhân",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF49454F,
-                                                          ),
-                                                          fontSize: 12,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 22),
+
+                      _header(),
+
+                      const SizedBox(height: 20),
+
+                      _countdownBanner(),
+
+                      const SizedBox(height: 13),
+
+                      _goalBanner(),
+
+                      const SizedBox(height: 24),
+
+                      _title('LỘ TRÌNH HÔM NAY'),
+
+                      const SizedBox(height: 15),
+
+                      _lessonCard(
+                        title: 'Toán - Hàm số',
+                        subtitle: '20 câu',
+                        icon: Icons.calculate_rounded,
+                        background: const Color(0xFFDCEAFF),
+                        onTap: () {
+                          _open(const TrangTracNghiem());
+                        },
+                      ),
+
+                      _lessonCard(
+                        title: 'Tiếng Anh - Reading',
+                        subtitle: 'Luyện đọc hiểu',
+                        icon: Icons.translate_rounded,
+                        background: const Color(0xFFFFE8D8),
+                        onTap: () {
+                          _open(const TrangChonMonOnTap());
+                        },
+                      ),
+
+                      _lessonCard(
+                        title: 'Sinh học - Tiến hóa',
+                        subtitle: 'Ôn tập kiến thức',
+                        icon: Icons.biotech_rounded,
+                        background: const Color(0xFFDEF2DD),
+                        onTap: () {
+                          _open(const TrangChonMonOnTap());
+                        },
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      _reviewToday(),
+
+                      const SizedBox(height: 18),
+
+                      _focusMode(),
+
+                      const SizedBox(height: 26),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            _bottomNavigation(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // 1. AVATAR + TÊN HỌC SINH + THÔNG BÁO
+  Widget _header() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: ValueListenableBuilder<Map<String, String>>(
+        valueListenable: StudentProfile.data,
+        builder: (context, profile, _) {
+          return Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: _image(
+                  avatarUrl,
+                  width: 61,
+                  height: 59,
+                  fit: BoxFit.cover,
+                  fallback: Icons.person_rounded,
+                ),
+              ),
+
+              const SizedBox(width: 13),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Xin chào,',
+                      style: TextStyle(
+                        color: muted,
+                        fontSize: 12,
                       ),
                     ),
+
+                    const SizedBox(height: 5),
+
+                    Text(
+                      '${profile['name'] ?? 'Nguyễn Văn A'} 👋',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: ink,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: 7),
+
+                    Text(
+                      '${profile['school'] ?? 'THPT ABC'} - '
+                      'Lớp ${profile['class'] ?? '12A1'}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: muted,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              IconButton(
+                onPressed: () {
+                  _open(const ThongBao());
+                },
+                icon: const Icon(
+                  Icons.notifications_outlined,
+                  size: 28,
+                  color: ink,
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  // 2. BANNER ĐẾM NGÀY - GIỮ ẢNH GỐC
+  Widget _countdownBanner() {
+    return InkWell(
+      onTap: () {
+        _open(const LoTrinhHocTap());
+      },
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 21),
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 22,
+          vertical: 17,
+        ),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          color: const Color(0xFF9A9ED7),
+          image: const DecorationImage(
+            image: NetworkImage(countdownBackground),
+            fit: BoxFit.fill,
+          ),
+        ),
+        child: Row(
+          children: [
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '230 ngày',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  SizedBox(height: 7),
+
+                  Text(
+                    'Kiểm tra lộ trình học',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            _image(
+              countdownImage,
+              width: 45,
+              height: 45,
+              fallback: Icons.calendar_month_rounded,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // 3. BANNER MỤC TIÊU - GIỮ ẢNH GỐC
+  Widget _goalBanner() {
+    return InkWell(
+      onTap: () {
+        _open(const MucTieuHocTap());
+      },
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 23),
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 13,
+        ),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          color: const Color(0xFFEAF8EA),
+          image: const DecorationImage(
+            image: NetworkImage(goalBackground),
+            fit: BoxFit.fill,
+          ),
+        ),
+        child: Row(
+          children: [
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Mục tiêu của bạn',
+                    style: TextStyle(
+                      color: muted,
+                      fontSize: 12,
+                    ),
+                  ),
+
+                  SizedBox(height: 13),
+
+                  Text(
+                    '8.0 🍀',
+                    style: TextStyle(
+                      color: Color(0xFF1D7543),
+                      fontSize: 19,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            _image(
+              goalImage,
+              width: 48,
+              height: 48,
+              fallback: Icons.emoji_events_rounded,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // TIÊU ĐỀ MỤC
+  Widget _title(String title) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 26),
+      child: Text(
+        title,
+        style: const TextStyle(
+          color: ink,
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+
+  // 4. THẺ BÀI HỌC
+  Widget _lessonCard({
+    required String title,
+    required String subtitle,
+    required IconData icon,
+    required Color background,
+    required VoidCallback onTap,
+  }) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(23, 0, 23, 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 12,
+      ),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF4F8FF),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 53,
+            height: 53,
+            decoration: BoxDecoration(
+              color: background,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              icon,
+              size: 27,
+              color: ink,
+            ),
+          ),
+
+          const SizedBox(width: 12),
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: ink,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 6),
+
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    color: muted,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(width: 6),
+
+          InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(9),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 13,
+                vertical: 10,
+              ),
+              decoration: BoxDecoration(
+                color: const Color(0xFF487CCE),
+                borderRadius: BorderRadius.circular(9),
+              ),
+              child: const Text(
+                'Bắt đầu',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // 5. ÔN TẬP HÔM NAY
+  Widget _reviewToday() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 23),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF8EE),
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(
+          color: const Color(0xFFFFEDD6),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 50,
+            height: 50,
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFE4BE),
+              borderRadius: BorderRadius.circular(13),
+            ),
+            child: const Icon(
+              Icons.menu_book_rounded,
+              color: Color(0xFFD18A37),
+              size: 28,
+            ),
+          ),
+
+          const SizedBox(width: 12),
+
+          const Expanded(
+            child: Text(
+              'Ôn tập hôm nay',
+              style: TextStyle(
+                color: ink,
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+
+          _actionButton(
+            label: 'Ôn ngay',
+            color: const Color(0xFFEA942B),
+            onTap: () {
+              _open(const TrangChonMonOnTap());
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  // 6. CHẾ ĐỘ TẬP TRUNG
+  Widget _focusMode() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 23),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFEFF5),
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(
+          color: const Color(0xFFFADDE8),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 50,
+            height: 50,
+            decoration: BoxDecoration(
+              color: const Color(0xFFFBD9E8),
+              borderRadius: BorderRadius.circular(13),
+            ),
+            child: const Icon(
+              Icons.timer_outlined,
+              color: pink,
+              size: 28,
+            ),
+          ),
+
+          const SizedBox(width: 12),
+
+          const Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Chế độ tập trung',
+                  style: TextStyle(
+                    color: ink,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                SizedBox(height: 5),
+
+                Text(
+                  'Tập trung học hiệu quả hơn',
+                  style: TextStyle(
+                    color: muted,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          _actionButton(
+            label: 'Bắt đầu',
+            color: pink,
+            onTap: () {
+              _open(const ChonMonHoc());
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _actionButton({
+    required String label,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(9),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(9),
+        ),
+        child: Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
+  }
+
+  // 7. THANH ĐIỀU HƯỚNG DƯỚI CÙNG
+  Widget _bottomNavigation() {
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(
+          top: BorderSide(
+            color: Color(0xFFF0EAF0),
+          ),
+        ),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            _navItem(
+              title: 'Trang chủ',
+              icon: Icons.home_rounded,
+              section: StudentSection.home,
+              selected: true,
+            ),
+
+            _navItem(
+              title: 'Đề thi',
+              icon: Icons.assignment_outlined,
+              section: StudentSection.exams,
+            ),
+
+            _navItem(
+              title: 'Lịch học',
+              icon: Icons.calendar_month_outlined,
+              section: StudentSection.schedule,
+            ),
+
+            _navItem(
+              title: 'Tài liệu',
+              icon: Icons.folder_outlined,
+              section: StudentSection.documents,
+            ),
+
+            _navItem(
+              title: 'Cá nhân',
+              icon: Icons.person_outline_rounded,
+              section: StudentSection.profile,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _navItem({
+    required String title,
+    required IconData icon,
+    required StudentSection section,
+    bool selected = false,
+  }) {
+    return Expanded(
+      child: InkWell(
+        onTap: () {
+          if (!selected) {
+            navigateToStudentSection(context, section);
+          }
+        },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 2,
+            vertical: 9,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 52,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: selected
+                      ? const Color(0xFFFFE5F0)
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Icon(
+                  icon,
+                  size: 24,
+                  color: selected
+                      ? pink
+                      : muted,
+                ),
+              ),
+
+              const SizedBox(height: 4),
+
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    color: selected ? pink : muted,
+                    fontSize: 11,
+                    fontWeight: selected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                   ),
                 ),
               ),

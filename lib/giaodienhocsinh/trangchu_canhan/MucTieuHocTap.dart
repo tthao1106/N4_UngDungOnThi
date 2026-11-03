@@ -1,686 +1,301 @@
-import 'package:flutter/material.dart';
-import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
-class MucTieuHocTap extends StatefulWidget {
-	const MucTieuHocTap({super.key});
-	@override
-	MucTieuHocTapState createState() => MucTieuHocTapState();
-}
-class MucTieuHocTapState extends State<MucTieuHocTap> {
-	bool _showCompleted = false;
 
-	@override
-	Widget build(BuildContext context) {
-		return Scaffold(
-			body: SafeArea(
-				child: Container(
-					constraints: const BoxConstraints.expand(),
-					color: Color(0xFFFFFFFF),
-					child: Column(
-						crossAxisAlignment: CrossAxisAlignment.start,
-						children: [
-							Expanded(
-								child: IntrinsicHeight(
-									child: Container(
-										color: Color(0xFFFFFFFF),
-										width: double.infinity,
-										height: double.infinity,
-										child: SingleChildScrollView(
-											child: Column(
-												crossAxisAlignment: CrossAxisAlignment.start,
-												children: [
-													IntrinsicHeight(
-														child: Container(
-															decoration: BoxDecoration(
-																gradient: LinearGradient(
-																	begin: Alignment(-1, -1),
-																	end: Alignment(-1, 1),
-																	colors: [
-																		Color(0xFFFFFFFF),
-																		Color(0xB0F3EBEB),
-																	],
-																),
-															),
-															padding: const EdgeInsets.only( top: 48),
-															width: double.infinity,
-															child: Column(
-																crossAxisAlignment: CrossAxisAlignment.start,
-																children: [
-																	IntrinsicHeight(
-																		child: Container(
-																			margin: const EdgeInsets.only( bottom: 26, left: 14, right: 14),
-																			width: double.infinity,
-																			child: Row(
-																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																				children: [
-																					StudentBackButton(
-																						icon: Image.network(
-																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/xc0xau86_expires_30_days.png",
-																							fit: BoxFit.fill,
-																						),
-																					),
-																					Text(
-																						"Mục tiêu học tập",
-																						style: TextStyle(
-																							color: Color(0xFF16202E),
-																							fontSize: 22,
-																							fontWeight: FontWeight.bold,
-																						),
-																					),
-																					Container(
-																						decoration: BoxDecoration(
-																							borderRadius: BorderRadius.circular(100),
-																						),
-																						width: 34,
-																						height: 34,
-																						child: ClipRRect(
-																							borderRadius: BorderRadius.circular(100),
-																							child: Image.network(
-																								"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/cb8k10fd_expires_30_days.png",
-																								fit: BoxFit.fill,
-																							)
-																						)
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			margin: const EdgeInsets.only( bottom: 317, left: 20, right: 20),
-																			width: double.infinity,
-																			child: Column(
-																				crossAxisAlignment: CrossAxisAlignment.start,
-																				children: [
-																					IntrinsicHeight(
-																						child: Container(
-																							margin: const EdgeInsets.only( bottom: 30),
-																							width: double.infinity,
-																							child: Row(
-																								children: [
-																									Expanded(
-																										child: InkWell(
-																											onTap: () => setState(() => _showCompleted = false),
-																											child: IntrinsicHeight(
-																												child: Container(
-																													decoration: BoxDecoration(
-																														borderRadius: BorderRadius.circular(8),
-																														color: _showCompleted
-																															? Color(0xFFF1F2F6)
-																															: Color(0xFFFF3B7D),
-																													),
-																													padding: const EdgeInsets.symmetric(vertical: 10),
-																													margin: const EdgeInsets.only( right: 8),
-																													width: double.infinity,
-																													child: Column(
-																														children: [
-																															Text(
-																																"Hiện tại",
-																																style: TextStyle(
-																																	color: Color(0xFFFFFFFF),
-																																	fontSize: 16,
-																																	fontWeight: FontWeight.bold,
-																																),
-																															),
-																														]
-																													),
-																												),
-																											),
-																										),
-																									),
-																									Expanded(
-																										child: InkWell(
-																											onTap: () => setState(() => _showCompleted = true),
-																											child: IntrinsicHeight(
-																												child: Container(
-																													decoration: BoxDecoration(
-																														borderRadius: BorderRadius.circular(8),
-																														color: _showCompleted
-																															? Color(0xFFFF3B7D)
-																															: Color(0xFFF1F2F6),
-																													),
-																													padding: const EdgeInsets.symmetric(vertical: 10),
-																													width: double.infinity,
-																													child: Column(
-																														children: [
-																															Text(
-																																"Đã hoàn thành",
-																																style: TextStyle(
-																																	color: _showCompleted
-																																		? Color(0xFFFFFFFF)
-																																		: Color(0xFF667085),
-																																	fontSize: 16,
-																																	fontWeight: FontWeight.bold,
-																																),
-																															),
-																														]
-																													),
-																												),
-																											),
-																										),
-																									),
-																								]
-																							),
-																						),
-																					),
-																					IntrinsicHeight(
-																						child: Container(
-																							width: double.infinity,
-																							child: Column(
-																								crossAxisAlignment: CrossAxisAlignment.start,
-																								children: [
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFEEF0F4),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.all(12),
-																											margin: const EdgeInsets.only( bottom: 15),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														margin: const EdgeInsets.only( right: 10),
-																														width: 42,
-																														height: 42,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/xix5z1ni_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																													Expanded(
-																														child: IntrinsicHeight(
-																															child: Container(
-																																margin: const EdgeInsets.only( right: 10),
-																																width: double.infinity,
-																																child: Column(
-																																	crossAxisAlignment: CrossAxisAlignment.start,
-																																	children: [
-																																		Container(
-																																			margin: const EdgeInsets.only( bottom: 5),
-																																			child: Text(
-																																				"Duy trì học 2 giờ mỗi ngày",
-																																				style: TextStyle(
-																																					color: Color(0xFF17233C),
-																																					fontSize: 15,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		),
-																																		IntrinsicHeight(
-																																			child: Container(
-																																				margin: const EdgeInsets.only( bottom: 6),
-																																				width: double.infinity,
-																																				child: Row(
-																																					children: [
-																																						Expanded(
-																																							child: IntrinsicHeight(
-																																								child: Container(
-																																									decoration: BoxDecoration(
-																																										borderRadius: BorderRadius.circular(2),
-																																										color: Color(0xFFF0F1F5),
-																																									),
-																																									margin: const EdgeInsets.only( right: 22),
-																																									width: double.infinity,
-																																									child: Column(
-																																										crossAxisAlignment: CrossAxisAlignment.start,
-																																										children: [
-																																											Container(
-																																												decoration: BoxDecoration(
-																																													borderRadius: BorderRadius.circular(2),
-																																													color: Color(0xFFFF3B7D),
-																																												),
-																																												width: 137,
-																																												height: 4,
-																																												child: SizedBox(),
-																																											),
-																																										]
-																																									),
-																																								),
-																																							),
-																																						),
-																																						Text(
-																																							"70%",
-																																							style: TextStyle(
-																																								color: Color(0xFFFF3B7D),
-																																								fontSize: 13,
-																																								fontWeight: FontWeight.bold,
-																																							),
-																																						),
-																																					]
-																																				),
-																																			),
-																																		),
-																																		Text(
-																																			"01/10-31/10/2026",
-																																			style: TextStyle(
-																																				color: Color(0xFF667085),
-																																				fontSize: 13,
-																																			),
-																																		),
-																																	]
-																																),
-																															),
-																														),
-																													),
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														width: 18,
-																														height: 18,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/n9edcve3_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFEEF0F4),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.all(12),
-																											margin: const EdgeInsets.only( bottom: 15),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														margin: const EdgeInsets.only( right: 10),
-																														width: 42,
-																														height: 42,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/h1q2dxtv_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																													Expanded(
-																														child: IntrinsicHeight(
-																															child: Container(
-																																margin: const EdgeInsets.only( right: 10),
-																																width: double.infinity,
-																																child: Column(
-																																	crossAxisAlignment: CrossAxisAlignment.start,
-																																	children: [
-																																		Container(
-																																			margin: const EdgeInsets.only( bottom: 5),
-																																			child: Text(
-																																				"Hoàn thành môn Toán",
-																																				style: TextStyle(
-																																					color: Color(0xFF17233C),
-																																					fontSize: 15,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		),
-																																		IntrinsicHeight(
-																																			child: Container(
-																																				margin: const EdgeInsets.only( bottom: 6),
-																																				width: double.infinity,
-																																				child: Row(
-																																					children: [
-																																						Expanded(
-																																							child: IntrinsicHeight(
-																																								child: Container(
-																																									decoration: BoxDecoration(
-																																										borderRadius: BorderRadius.circular(2),
-																																										color: Color(0xFFF0F1F5),
-																																									),
-																																									margin: const EdgeInsets.only( right: 11),
-																																									width: double.infinity,
-																																									child: Column(
-																																										crossAxisAlignment: CrossAxisAlignment.start,
-																																										children: [
-																																											Container(
-																																												decoration: BoxDecoration(
-																																													borderRadius: BorderRadius.circular(2),
-																																													color: Color(0xFFFF3B7D),
-																																												),
-																																												width: 124,
-																																												height: 4,
-																																												child: SizedBox(),
-																																											),
-																																										]
-																																									),
-																																								),
-																																							),
-																																						),
-																																						Text(
-																																							"60%",
-																																							style: TextStyle(
-																																								color: Color(0xFFFF3B7D),
-																																								fontSize: 13,
-																																								fontWeight: FontWeight.bold,
-																																							),
-																																						),
-																																					]
-																																				),
-																																			),
-																																		),
-																																		Text(
-																																			"01/10-20/10/2026",
-																																			style: TextStyle(
-																																				color: Color(0xFF667085),
-																																				fontSize: 13,
-																																			),
-																																		),
-																																	]
-																																),
-																															),
-																														),
-																													),
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														width: 18,
-																														height: 18,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/n1s8pjp0_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFEEF0F4),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.all(12),
-																											margin: const EdgeInsets.only( bottom: 15),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														margin: const EdgeInsets.only( right: 10),
-																														width: 42,
-																														height: 42,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/fmhghm5x_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																													Expanded(
-																														child: IntrinsicHeight(
-																															child: Container(
-																																margin: const EdgeInsets.only( right: 10),
-																																width: double.infinity,
-																																child: Column(
-																																	crossAxisAlignment: CrossAxisAlignment.start,
-																																	children: [
-																																		Container(
-																																			margin: const EdgeInsets.only( bottom: 5),
-																																			child: Text(
-																																				"Đọc 5 cuốn sách",
-																																				style: TextStyle(
-																																					color: Color(0xFF17233C),
-																																					fontSize: 15,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		),
-																																		IntrinsicHeight(
-																																			child: Container(
-																																				margin: const EdgeInsets.only( bottom: 6),
-																																				width: double.infinity,
-																																				child: Row(
-																																					children: [
-																																						Expanded(
-																																							child: IntrinsicHeight(
-																																								child: Container(
-																																									decoration: BoxDecoration(
-																																										borderRadius: BorderRadius.circular(2),
-																																										color: Color(0xFFF0F1F5),
-																																									),
-																																									margin: const EdgeInsets.only( right: 15),
-																																									width: double.infinity,
-																																									child: Column(
-																																										crossAxisAlignment: CrossAxisAlignment.start,
-																																										children: [
-																																											Container(
-																																												decoration: BoxDecoration(
-																																													borderRadius: BorderRadius.circular(2),
-																																													color: Color(0xFFFF3B7D),
-																																												),
-																																												width: 81,
-																																												height: 4,
-																																												child: SizedBox(),
-																																											),
-																																										]
-																																									),
-																																								),
-																																							),
-																																						),
-																																						Text(
-																																							"40%",
-																																							style: TextStyle(
-																																								color: Color(0xFFFF3B7D),
-																																								fontSize: 13,
-																																								fontWeight: FontWeight.bold,
-																																							),
-																																						),
-																																					]
-																																				),
-																																			),
-																																		),
-																																		Text(
-																																			"01/10-31/12/2026",
-																																			style: TextStyle(
-																																				color: Color(0xFF667085),
-																																				fontSize: 13,
-																																			),
-																																		),
-																																	]
-																																),
-																															),
-																														),
-																													),
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														width: 18,
-																														height: 18,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/gr0qn35e_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFEEF0F4),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.all(12),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														margin: const EdgeInsets.only( right: 10),
-																														width: 42,
-																														height: 42,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/uum08oip_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																													Expanded(
-																														child: IntrinsicHeight(
-																															child: Container(
-																																margin: const EdgeInsets.only( right: 10),
-																																width: double.infinity,
-																																child: Column(
-																																	crossAxisAlignment: CrossAxisAlignment.start,
-																																	children: [
-																																		Container(
-																																			margin: const EdgeInsets.only( bottom: 5),
-																																			child: Text(
-																																				"Đạt chứng chỉ tiếng Anh B1",
-																																				style: TextStyle(
-																																					color: Color(0xFF17233C),
-																																					fontSize: 15,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		),
-																																		IntrinsicHeight(
-																																			child: Container(
-																																				margin: const EdgeInsets.only( bottom: 6),
-																																				width: double.infinity,
-																																				child: Row(
-																																					children: [
-																																						Expanded(
-																																							child: IntrinsicHeight(
-																																								child: Container(
-																																									decoration: BoxDecoration(
-																																										borderRadius: BorderRadius.circular(2),
-																																										color: Color(0xFFF0F1F5),
-																																									),
-																																									margin: const EdgeInsets.only( right: 15),
-																																									width: double.infinity,
-																																									child: Column(
-																																										crossAxisAlignment: CrossAxisAlignment.start,
-																																										children: [
-																																											Container(
-																																												decoration: BoxDecoration(
-																																													borderRadius: BorderRadius.circular(2),
-																																													color: Color(0xFFFF3B7D),
-																																												),
-																																												width: 40,
-																																												height: 4,
-																																												child: SizedBox(),
-																																											),
-																																										]
-																																									),
-																																								),
-																																							),
-																																						),
-																																						Text(
-																																							"20%",
-																																							style: TextStyle(
-																																								color: Color(0xFFFF3B7D),
-																																								fontSize: 13,
-																																								fontWeight: FontWeight.bold,
-																																							),
-																																						),
-																																					]
-																																				),
-																																			),
-																																		),
-																																		Text(
-																																			"01/10-31/12/2026",
-																																			style: TextStyle(
-																																				color: Color(0xFF667085),
-																																				fontSize: 13,
-																																			),
-																																		),
-																																	]
-																																),
-																															),
-																														),
-																													),
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														width: 18,
-																														height: 18,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/zo72h6gm_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																												]
-																											),
-																										),
-																									),
-																								]
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																]
-															),
-														),
-													),
-												],
-											)
-										),
-									),
-								),
-							),
-						],
-					),
-				),
-			),
-		);
-	}
+import 'package:flutter/material.dart';
+
+class MucTieuHocTap extends StatefulWidget {
+  const MucTieuHocTap({super.key});
+
+  @override
+  State<MucTieuHocTap> createState() => MucTieuHocTapState();
+}
+
+class MucTieuHocTapState extends State<MucTieuHocTap> {
+  static const Color pink = Color(0xFFEF5DA8);
+  static const Color ink = Color(0xFF17233C);
+
+  final List<Map<String, dynamic>> _goals = [
+    {
+      'title': 'Đạt 8.0 điểm môn Toán',
+      'description': 'Ôn tập và luyện đề mỗi ngày',
+      'completed': false,
+    },
+    {
+      'title': 'Học 20 từ vựng tiếng Anh mỗi ngày',
+      'description': 'Duy trì thói quen học tập',
+      'completed': false,
+    },
+  ];
+
+  Future<void> _addGoal() async {
+    final titleController = TextEditingController();
+    final descriptionController = TextEditingController();
+    final formKey = GlobalKey<FormState>();
+
+    final result = await showDialog<Map<String, String>>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: const Text(
+          'Thêm mục tiêu mới',
+          style: TextStyle(
+            color: ink,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        content: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                controller: titleController,
+                autofocus: true,
+                decoration: InputDecoration(
+                  labelText: 'Tên mục tiêu',
+                  hintText: 'Ví dụ: Đạt 9 điểm môn Toán',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Vui lòng nhập tên mục tiêu';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 15),
+              TextFormField(
+                controller: descriptionController,
+                maxLines: 3,
+                decoration: InputDecoration(
+                  labelText: 'Mô tả',
+                  hintText: 'Nhập kế hoạch thực hiện',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Hủy'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              if (formKey.currentState!.validate()) {
+                Navigator.pop(dialogContext, {
+                  'title': titleController.text.trim(),
+                  'description':
+                      descriptionController.text.trim(),
+                });
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: pink,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Lưu mục tiêu'),
+          ),
+        ],
+      ),
+    );
+
+    titleController.dispose();
+    descriptionController.dispose();
+
+    if (!mounted || result == null) return;
+
+    setState(() {
+      _goals.insert(0, {
+        'title': result['title']!,
+        'description': result['description']!,
+        'completed': false,
+      });
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Thêm mục tiêu thành công!'),
+        backgroundColor: Color(0xFF438E82),
+      ),
+    );
+  }
+
+  void _deleteGoal(int index) {
+    setState(() {
+      _goals.removeAt(index);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final completed =
+        _goals.where((goal) => goal['completed'] == true).length;
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFFFF9FC),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        title: const Text(
+          'Mục tiêu học tập',
+          style: TextStyle(
+            color: ink,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        centerTitle: true,
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _addGoal,
+        backgroundColor: pink,
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.add),
+        label: const Text('Thêm mục tiêu'),
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(18, 22, 18, 100),
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [
+                    Color(0xFFFFDCEB),
+                    Color(0xFFF3E9FF),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Mục tiêu của tôi 🎯',
+                    style: TextStyle(
+                      color: ink,
+                      fontSize: 21,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'Đã hoàn thành $completed/${_goals.length} mục tiêu',
+                    style: const TextStyle(
+                      color: ink,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  LinearProgressIndicator(
+                    value: _goals.isEmpty
+                        ? 0
+                        : completed / _goals.length,
+                    minHeight: 9,
+                    borderRadius: BorderRadius.circular(8),
+                    backgroundColor: Colors.white,
+                    valueColor:
+                        const AlwaysStoppedAnimation<Color>(pink),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 25),
+            const Text(
+              'Danh sách mục tiêu',
+              style: TextStyle(
+                color: ink,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 15),
+            if (_goals.isEmpty)
+              const Padding(
+                padding: EdgeInsets.all(30),
+                child: Center(
+                  child: Text(
+                    'Chưa có mục tiêu nào.\n'
+                    'Nhấn "Thêm mục tiêu" để bắt đầu!',
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+            ...List.generate(_goals.length, (index) {
+              final goal = _goals[index];
+              final done = goal['completed'] == true;
+
+              return Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(
+                    color: const Color(0xFFF5E2EC),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Checkbox(
+                      value: done,
+                      activeColor: pink,
+                      onChanged: (value) {
+                        setState(() {
+                          goal['completed'] = value ?? false;
+                        });
+                      },
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment:
+                            CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            goal['title'] as String,
+                            style: TextStyle(
+                              color: ink,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              decoration: done
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                            ),
+                          ),
+                          if ((goal['description'] as String)
+                              .isNotEmpty) ...[
+                            const SizedBox(height: 5),
+                            Text(
+                              goal['description'] as String,
+                              style: const TextStyle(
+                                color: Color(0xFF7B8494),
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => _deleteGoal(index),
+                      icon: const Icon(
+                        Icons.delete_outline,
+                        color: Colors.redAccent,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
 }

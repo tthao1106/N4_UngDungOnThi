@@ -1,216 +1,189 @@
+
 import 'package:flutter/material.dart';
+
 class DangXuat extends StatefulWidget {
-	const DangXuat({super.key});
-	@override
-	DangXuatState createState() => DangXuatState();
+  final Future<void> Function()? onLogout;
+
+  const DangXuat({super.key, this.onLogout});
+
+  @override
+  DangXuatState createState() => DangXuatState();
 }
+
 class DangXuatState extends State<DangXuat> {
-	@override
-	Widget build(BuildContext context) {
-		return Scaffold(
-			body: SafeArea(
-				child: Container(
-					constraints: const BoxConstraints.expand(),
-					color: Color(0xFFFFFFFF),
-					child: Column(
-						crossAxisAlignment: CrossAxisAlignment.start,
-						children: [
-							Expanded(
-								child: IntrinsicHeight(
-									child: Container(
-										color: Color(0xFFFFFFFF),
-										width: double.infinity,
-										height: double.infinity,
-										child: SingleChildScrollView(
-											child: Column(
-												crossAxisAlignment: CrossAxisAlignment.start,
-												children: [
-													IntrinsicHeight(
-														child: Container(
-															decoration: BoxDecoration(
-																gradient: LinearGradient(
-																	begin: Alignment(-1, -1),
-																	end: Alignment(-1, 1),
-																	colors: [
-																		Color(0xFFFFFFFF),
-																		Color(0xB0F3EBEB),
-																	],
-																),
-															),
-															padding: const EdgeInsets.only( top: 53, right: 16),
-															width: double.infinity,
-															child: Column(
-																crossAxisAlignment: CrossAxisAlignment.start,
-																children: [
-																	IntrinsicWidth(
-																		child: IntrinsicHeight(
-																			child: Container(
-																				margin: const EdgeInsets.only( bottom: 71, left: 14),
-																				child: Row(
-																					children: [
-																						Container(
-																							margin: const EdgeInsets.only( right: 68),
-																							width: 24,
-																							height: 24,
-																							child: Image.network(
-																								"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/tdza5e7x_expires_30_days.png",
-																								fit: BoxFit.fill,
-																							)
-																						),
-																						Text(
-																							"Đăng xuất",
-																							style: TextStyle(
-																								color: Color(0xFF16202E),
-																								fontSize: 22,
-																								fontWeight: FontWeight.bold,
-																							),
-																						),
-																					]
-																				),
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			margin: const EdgeInsets.only( bottom: 326, left: 16),
-																			width: double.infinity,
-																			child: Column(
-																				children: [
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								padding: const EdgeInsets.only( bottom: 69, left: 16, right: 16),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Container(
-																											width: 144,
-																											height: 125,
-																											child: Image.network(
-																												"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/nafah8ku_expires_30_days.png",
-																												fit: BoxFit.fill,
-																											)
-																										),
-																										Container(
-																											margin: const EdgeInsets.only( left: 140),
-																											width: 12,
-																											height: 12,
-																											child: Image.network(
-																												"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/ad9l8kbc_expires_30_days.png",
-																												fit: BoxFit.fill,
-																											)
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					IntrinsicHeight(
-																						child: Container(
-																							padding: const EdgeInsets.only( top: 24),
-																							width: double.infinity,
-																							child: Column(
-																								crossAxisAlignment: CrossAxisAlignment.start,
-																								children: [
-																									Container(
-																										width: double.infinity,
-																										child: Text(
-																											"Bạn có chắc chắn muốn\nđăng xuất tài khoản?",
-																											style: TextStyle(
-																												color: Color(0xFF17233C),
-																												fontSize: 22,
-																												fontWeight: FontWeight.bold,
-																											),
-																											textAlign: TextAlign.center,
-																										),
-																									),
-																								]
-																							),
-																						),
-																					),
-																					IntrinsicHeight(
-																						child: Container(
-																							padding: const EdgeInsets.only( top: 32),
-																							margin: const EdgeInsets.symmetric(horizontal: 4),
-																							width: double.infinity,
-																							child: Column(
-																								crossAxisAlignment: CrossAxisAlignment.start,
-																								children: [
-																									InkWell(
-																										onTap: () {
-																											Navigator.of(context).popUntil((route) => route.isFirst);
-																										},
-																										child: IntrinsicHeight(
-																											child: Container(
-																												decoration: BoxDecoration(
-																													borderRadius: BorderRadius.circular(10),
-																													color: Color(0xFFFF3B7D),
-																												),
-																												padding: const EdgeInsets.symmetric(vertical: 20),
-																												margin: const EdgeInsets.only( bottom: 12),
-																												width: double.infinity,
-																												child: Column(
-																													children: [
-																														Text(
-																															"Đăng xuất",
-																															style: TextStyle(
-																																color: Color(0xFFFFFFFF),
-																																fontSize: 20,
-																																fontWeight: FontWeight.bold,
-																															),
-																														),
-																													]
-																												),
-																											),
-																										),
-																									),
-																									InkWell(
-																										onTap: () => Navigator.pop(context),
-																										child: IntrinsicHeight(
-																											child: Container(
-																												decoration: BoxDecoration(
-																													borderRadius: BorderRadius.circular(10),
-																													color: Color(0xFFF1F2F6),
-																												),
-																												padding: const EdgeInsets.symmetric(vertical: 20),
-																												width: double.infinity,
-																												child: Column(
-																													children: [
-																														Text(
-																															"Hủy",
-																															style: TextStyle(
-																																color: Color(0xFF17233C),
-																																fontSize: 20,
-																																fontWeight: FontWeight.bold,
-																															),
-																														),
-																													]
-																												),
-																											),
-																										),
-																									),
-																								]
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																]
-															),
-														),
-													),
-												],
-											)
-										),
-									),
-								),
-							),
-						],
-					),
-				),
-			),
-		);
-	}
+  bool _loading = false;
+
+  Future<void> _logout() async {
+    if (_loading) return;
+
+    if (widget.onLogout == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Chưa kết nối chức năng đăng xuất tài khoản. '
+            'Hãy truyền onLogout từ hệ thống đăng nhập.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    setState(() => _loading = true);
+
+    try {
+      await widget.onLogout!();
+
+      if (!mounted) return;
+
+      Navigator.of(context).popUntil(
+        (route) => route.isFirst,
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Đăng xuất thất bại: $e')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _loading = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFD),
+      appBar: AppBar(
+        title: const Text(
+          'Đăng xuất',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: const Color(0xFFF8FAFD),
+        surfaceTintColor: Colors.transparent,
+      ),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 440),
+              child: Container(
+                padding: const EdgeInsets.all(26),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(28),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x0D405070),
+                      blurRadius: 22,
+                      offset: Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 110,
+                      height: 110,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFFFE8E4),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.logout_rounded,
+                        size: 55,
+                        color: Color(0xFFCB7776),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    const Text(
+                      'Bạn muốn đăng xuất?',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 23,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFF30394B),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Bạn sẽ cần đăng nhập lại để tiếp tục '
+                      'sử dụng tài khoản của mình.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.5,
+                        color: Color(0xFF788395),
+                      ),
+                    ),
+                    const SizedBox(height: 30),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 54,
+                      child: FilledButton.icon(
+                        onPressed: _loading ? null : _logout,
+                        style: FilledButton.styleFrom(
+                          backgroundColor:
+                              const Color(0xFFCB7776),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        icon: _loading
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Icon(Icons.logout_rounded),
+                        label: const Text(
+                          'Đăng xuất',
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 54,
+                      child: OutlinedButton(
+                        onPressed: _loading
+                            ? null
+                            : () => Navigator.pop(context),
+                        style: OutlinedButton.styleFrom(
+                          side: const BorderSide(
+                            color: Color(0xFFDCE3EB),
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        child: const Text(
+                          'Hủy',
+                          style: TextStyle(
+                            color: Color(0xFF30394B),
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

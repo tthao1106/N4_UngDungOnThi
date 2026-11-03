@@ -1,384 +1,281 @@
+
 import 'package:flutter/material.dart';
-import 'package:ungdungonthi/giaodienhocsinh/taptrung/TaoPhienHoc.dart';
-import 'package:ungdungonthi/giaodienhocsinh/taptrung/TapTrungMon.dart';
-import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
+import 'PhienHoc.dart';
+import 'TaoPhienHoc.dart';
+import 'TapTrungMon.dart';
 
 class ChonMonHoc extends StatefulWidget {
   const ChonMonHoc({super.key});
+
   @override
   ChonMonHocState createState() => ChonMonHocState();
 }
 
 class ChonMonHocState extends State<ChonMonHoc> {
-  void _openFocusSubject() {
+  void _openSubject(String subject) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const TapTrungMon()),
+      MaterialPageRoute(
+        builder: (_) => TapTrungMon(subject: subject),
+      ),
+    );
+  }
+
+  void _createSession() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const TaoPhienHoc(),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: FocusTheme.background,
+      appBar: AppBar(
+        backgroundColor: FocusTheme.background,
+        surfaceTintColor: Colors.transparent,
+        title: const Text(
+          'Chế độ tập trung',
+          style: TextStyle(
+            color: FocusTheme.text,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded),
+          onPressed: () => Navigator.maybePop(context),
+        ),
+      ),
       body: SafeArea(
-        child: Container(
-          constraints: const BoxConstraints.expand(),
-          color: Color(0xFFFFFFFF),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: IntrinsicHeight(
-                  child: Container(
-                    color: Color(0xFFEEF1F7),
-                    width: double.infinity,
-                    height: double.infinity,
-                    child: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+        child: ValueListenableBuilder<Map<String, int>>(
+          valueListenable: FocusStore.studySeconds,
+          builder: (context, totals, _) {
+            final totalSeconds = totals.values.fold<int>(
+              0,
+              (sum, value) => sum + value,
+            );
+
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 35),
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [
+                        Color(0xFFBCE8DA),
+                        Color(0xFFDDEBF9),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(26),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Row(
                         children: [
-                          IntrinsicHeight(
-                            child: Container(
-                              color: Color(0xFFFCFCFC),
-                              padding: const EdgeInsets.symmetric(vertical: 19),
-                              width: double.infinity,
-                              child: Row(
-                                children: [
-                                  Container(
-                                    margin: const EdgeInsets.only(
-                                      left: 20,
-                                      right: 10,
-                                    ),
-                                    child: StudentBackButton(
-                                      icon: Image.network(
-                                        "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/5ps6a3YicO/md93sqqp_expires_30_days.png",
-                                        fit: BoxFit.fill,
-                                      ),
-                                    ),
-                                  ),
-                                  Text(
-                                    "Chế độ tập trung",
-                                    style: TextStyle(
-                                      color: Color(0xFF202124),
-                                      fontSize: 22,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                          Icon(
+                            Icons.self_improvement_rounded,
+                            size: 34,
+                            color: FocusTheme.green,
                           ),
-                          IntrinsicHeight(
-                            child: Container(
-                              width: double.infinity,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  IntrinsicHeight(
-                                    child: Container(
-                                      color: Color(0xFF007979),
-                                      padding: const EdgeInsets.only(top: 14),
-                                      width: double.infinity,
-                                      child: Column(
-                                        children: [
-                                          IntrinsicHeight(
-                                            child: Container(
-                                              margin: const EdgeInsets.only(
-                                                bottom: 37,
-                                                left: 16,
-                                                right: 16,
-                                              ),
-                                              width: double.infinity,
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    "D-256",
-                                                    style: TextStyle(
-                                                      color: Color(0xFFFFFFFF),
-                                                      fontSize: 15,
-                                                    ),
-                                                  ),
-                                                  Text(
-                                                    "06/10/2026",
-                                                    style: TextStyle(
-                                                      color: Color(0xFFFFFFFF),
-                                                      fontSize: 15,
-                                                    ),
-                                                  ),
-                                                  Container(
-                                                    width: 41,
-                                                    height: 18,
-                                                    child: SizedBox(),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                          Container(
-                                            margin: const EdgeInsets.only(
-                                              bottom: 69,
-                                            ),
-                                            child: Text(
-                                              "0:00:00",
-                                              style: TextStyle(
-                                                color: Color(0xFFFFFFFF),
-                                                fontSize: 45,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  IntrinsicHeight(
-                                    child: Container(
-                                      color: Color(0xFFFFF5F8),
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 32,
-                                      ),
-                                      width: double.infinity,
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          InkWell(
-                                            onTap: _openFocusSubject,
-                                            child: IntrinsicHeight(
-                                              child: Container(
-                                                padding: const EdgeInsets.only(
-                                                  top: 12,
-                                                  bottom: 12,
-                                                  left: 26,
-                                                  right: 26,
-                                                ),
-                                                width: double.infinity,
-                                                child: Row(
-                                                  children: [
-                                                    Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                            right: 27,
-                                                          ),
-                                                      width: 46,
-                                                      height: 48,
-                                                      child: Image.network(
-                                                        "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/5ps6a3YicO/crwojjbk_expires_30_days.png",
-                                                        fit: BoxFit.fill,
-                                                      ),
-                                                    ),
-                                                    Text(
-                                                      "Ngữ Văn",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFFE36A6A,
-                                                        ),
-                                                        fontSize: 22,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                    Expanded(
-                                                      child: Container(
-                                                        width: double.infinity,
-                                                        child: SizedBox(),
-                                                      ),
-                                                    ),
-                                                    Text(
-                                                      "0:00:00",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFFEE9D9D,
-                                                        ),
-                                                        fontSize: 20,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          InkWell(
-                                            onTap: _openFocusSubject,
-                                            child: IntrinsicHeight(
-                                              child: Container(
-                                                padding: const EdgeInsets.only(
-                                                  top: 12,
-                                                  bottom: 12,
-                                                  left: 26,
-                                                  right: 26,
-                                                ),
-                                                width: double.infinity,
-                                                child: Row(
-                                                  children: [
-                                                    Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                            right: 27,
-                                                          ),
-                                                      width: 46,
-                                                      height: 48,
-                                                      child: Image.network(
-                                                        "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/5ps6a3YicO/k7i7mkib_expires_30_days.png",
-                                                        fit: BoxFit.fill,
-                                                      ),
-                                                    ),
-                                                    Text(
-                                                      "Toán",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFFE36A6A,
-                                                        ),
-                                                        fontSize: 22,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                    Expanded(
-                                                      child: Container(
-                                                        width: double.infinity,
-                                                        child: SizedBox(),
-                                                      ),
-                                                    ),
-                                                    Text(
-                                                      "0:00:00",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFFEE9D9D,
-                                                        ),
-                                                        fontSize: 20,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          InkWell(
-                                            onTap: _openFocusSubject,
-                                            child: IntrinsicHeight(
-                                              child: Container(
-                                                padding: const EdgeInsets.only(
-                                                  top: 12,
-                                                  bottom: 12,
-                                                  left: 26,
-                                                  right: 26,
-                                                ),
-                                                margin: const EdgeInsets.only(
-                                                  bottom: 244,
-                                                ),
-                                                width: double.infinity,
-                                                child: Row(
-                                                  children: [
-                                                    Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                            right: 27,
-                                                          ),
-                                                      width: 46,
-                                                      height: 48,
-                                                      child: Image.network(
-                                                        "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/5ps6a3YicO/8iaad4q7_expires_30_days.png",
-                                                        fit: BoxFit.fill,
-                                                      ),
-                                                    ),
-                                                    Text(
-                                                      "Tiếng Anh",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFFE36A6A,
-                                                        ),
-                                                        fontSize: 22,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                    Expanded(
-                                                      child: Container(
-                                                        width: double.infinity,
-                                                        child: SizedBox(),
-                                                      ),
-                                                    ),
-                                                    Text(
-                                                      "0:00:00",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFFEE9D9D,
-                                                        ),
-                                                        fontSize: 20,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          InkWell(
-                                            onTap: () {
-                                              Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      const TaoPhienHoc(),
-                                                ),
-                                              );
-                                            },
-                                            child: IntrinsicHeight(
-                                              child: Container(
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(20),
-                                                  color: Color(0xFFEF5DA8),
-                                                ),
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      vertical: 18,
-                                                    ),
-                                                margin: const EdgeInsets.only(
-                                                  left: 30,
-                                                  right: 19,
-                                                ),
-                                                width: double.infinity,
-                                                child: Column(
-                                                  children: [
-                                                    Text(
-                                                      "Tạo phiên học",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFFFFFFFF,
-                                                        ),
-                                                        fontSize: 22,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                          Spacer(),
+                          Icon(
+                            Icons.auto_awesome_rounded,
+                            color: FocusTheme.green,
                           ),
                         ],
+                      ),
+                      const SizedBox(height: 22),
+                      const Text(
+                        'Tập trung hôm nay,\n'
+                        'tiến bộ mỗi ngày!',
+                        style: TextStyle(
+                          fontSize: 25,
+                          height: 1.25,
+                          fontWeight: FontWeight.w900,
+                          color: FocusTheme.text,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Bắt đầu một phiên học và dành '
+                        'thời gian cho mục tiêu của bạn.',
+                        style: TextStyle(
+                          color: FocusTheme.text,
+                          height: 1.5,
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Container(
+                        padding: const EdgeInsets.all(15),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.75),
+                          borderRadius: BorderRadius.circular(17),
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.schedule_rounded,
+                              color: FocusTheme.green,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                'Tổng thời gian đã học: '
+                                '${FocusStore.format(totalSeconds)}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  color: FocusTheme.text,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 28),
+                const Text(
+                  'Chọn môn học',
+                  style: TextStyle(
+                    fontSize: 21,
+                    fontWeight: FontWeight.w900,
+                    color: FocusTheme.text,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Chạm vào môn học để bắt đầu tập trung.',
+                  style: TextStyle(color: FocusTheme.muted),
+                ),
+                const SizedBox(height: 18),
+                _subjectCard(
+                  subject: 'Toán',
+                  description: 'Công thức, bài tập và tư duy logic',
+                  icon: Icons.calculate_rounded,
+                  background: FocusTheme.blue,
+                  iconColor: const Color(0xFF477EA8),
+                  seconds: totals['Toán'] ?? 0,
+                ),
+                _subjectCard(
+                  subject: 'Ngữ văn',
+                  description: 'Đọc hiểu, tác phẩm và nghị luận',
+                  icon: Icons.menu_book_rounded,
+                  background: FocusTheme.lavender,
+                  iconColor: FocusTheme.purple,
+                  seconds: totals['Ngữ văn'] ?? 0,
+                ),
+                _subjectCard(
+                  subject: 'Tiếng Anh',
+                  description: 'Từ vựng, ngữ pháp và luyện tập',
+                  icon: Icons.translate_rounded,
+                  background: FocusTheme.peach,
+                  iconColor: const Color(0xFFB9774D),
+                  seconds: totals['Tiếng Anh'] ?? 0,
+                ),
+                const SizedBox(height: 22),
+                SizedBox(
+                  height: 58,
+                  child: FilledButton.icon(
+                    onPressed: _createSession,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: FocusTheme.green,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                    ),
+                    icon: const Icon(Icons.add_circle_outline_rounded),
+                    label: const Text(
+                      'Tạo phiên học',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
                 ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _subjectCard({
+    required String subject,
+    required String description,
+    required IconData icon,
+    required Color background,
+    required Color iconColor,
+    required int seconds,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 13),
+      decoration: FocusTheme.card(),
+      child: InkWell(
+        onTap: () => _openSubject(subject),
+        borderRadius: BorderRadius.circular(22),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Container(
+                width: 60,
+                height: 60,
+                decoration: BoxDecoration(
+                  color: background,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Icon(
+                  icon,
+                  size: 30,
+                  color: iconColor,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      subject,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        color: FocusTheme.text,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      description,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: FocusTheme.muted,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Đã học: ${FocusStore.format(seconds)}',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                        color: iconColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: FocusTheme.muted,
               ),
             ],
           ),

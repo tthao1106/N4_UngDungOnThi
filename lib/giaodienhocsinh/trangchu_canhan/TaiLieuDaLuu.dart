@@ -1,723 +1,271 @@
-import 'package:flutter/material.dart';
-import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
-class TaiLieuDaLuu extends StatefulWidget {
-	const TaiLieuDaLuu({super.key});
-	@override
-	TaiLieuDaLuuState createState() => TaiLieuDaLuuState();
-}
-class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
-	String _selectedType = 'Tất cả';
 
-	@override
-	Widget build(BuildContext context) {
-		return Scaffold(
-			body: SafeArea(
-				child: Container(
-					constraints: const BoxConstraints.expand(),
-					color: Color(0xFFFFFFFF),
-					child: Column(
-						crossAxisAlignment: CrossAxisAlignment.start,
-						children: [
-							Expanded(
-								child: IntrinsicHeight(
-									child: Container(
-										color: Color(0xFFFFFFFF),
-										width: double.infinity,
-										height: double.infinity,
-										child: SingleChildScrollView(
-											child: Column(
-												crossAxisAlignment: CrossAxisAlignment.start,
-												children: [
-													IntrinsicHeight(
-														child: Container(
-															decoration: BoxDecoration(
-																gradient: LinearGradient(
-																	begin: Alignment(-1, -1),
-																	end: Alignment(-1, 1),
-																	colors: [
-																		Color(0xFFFFFFFF),
-																		Color(0xB0F3EBEB),
-																	],
-																),
-															),
-															padding: const EdgeInsets.only( top: 48),
-															width: double.infinity,
-															child: Column(
-																crossAxisAlignment: CrossAxisAlignment.start,
-																children: [
-																	IntrinsicHeight(
-																		child: Container(
-																			margin: const EdgeInsets.only( bottom: 26, left: 14, right: 14),
-																			width: double.infinity,
-																			child: Row(
-																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																				children: [
-																					StudentBackButton(
-																						icon: Image.network(
-																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/6yrgz13h_expires_30_days.png",
-																							fit: BoxFit.fill,
-																						),
-																					),
-																					Text(
-																						"Tài liệu đã lưu",
-																						style: TextStyle(
-																							color: Color(0xFF16202E),
-																							fontSize: 22,
-																							fontWeight: FontWeight.bold,
-																						),
-																					),
-																					Container(
-																						decoration: BoxDecoration(
-																							borderRadius: BorderRadius.circular(100),
-																						),
-																						width: 34,
-																						height: 34,
-																						child: ClipRRect(
-																							borderRadius: BorderRadius.circular(100),
-																							child: Image.network(
-																								"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/0mjmzism_expires_30_days.png",
-																								fit: BoxFit.fill,
-																							)
-																						)
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			margin: const EdgeInsets.only( bottom: 227, left: 20, right: 20),
-																			width: double.infinity,
-																			child: Column(
-																				crossAxisAlignment: CrossAxisAlignment.start,
-																				children: [
-																					IntrinsicHeight(
-																						child: Container(
-																							margin: const EdgeInsets.only( bottom: 25),
-																							width: double.infinity,
-																							child: Column(
-																								crossAxisAlignment: CrossAxisAlignment.start,
-																								children: [
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												borderRadius: BorderRadius.circular(8),
-																												color: Color(0xFFF1F3F6),
-																											),
-																											padding: const EdgeInsets.only( top: 8, bottom: 8, left: 12, right: 12),
-																											margin: const EdgeInsets.only( bottom: 12),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(8),
-																														),
-																														margin: const EdgeInsets.only( right: 8),
-																														width: 26,
-																														height: 26,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(8),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/7jlscqlo_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																													Text(
-																														"Tìm tài liệu...",
-																														style: TextStyle(
-																															color: Color(0xFF667085),
-																															fontSize: 16,
-																														),
-																													),
-																													Expanded(
-																														child: Container(
-																															width: double.infinity,
-																															child: SizedBox(),
-																														),
-																													),
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(8),
-																														),
-																														width: 34,
-																														height: 24,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(8),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/efdspicb_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Expanded(
-																														child: InkWell(
-																															onTap: () => setState(() => _selectedType = 'Tất cả'),
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	decoration: BoxDecoration(
-																																		borderRadius: BorderRadius.circular(8),
-																																		color: _selectedType == 'Tất cả'
-																																			? Color(0xFFFF3B7D)
-																																			: Color(0xFFF1F2F6),
-																																	),
-																																	padding: const EdgeInsets.symmetric(vertical: 10),
-																																	margin: const EdgeInsets.only( right: 9),
-																																	width: double.infinity,
-																																	child: Column(
-																																		children: [
-																																			Text(
-																																				"Tất cả",
-																																				style: TextStyle(
-																																					color: _selectedType == 'Tất cả'
-																																						? Color(0xFFFFFFFF)
-																																						: Color(0xFF667085),
-																																					fontSize: 16,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																													),
-																													Expanded(
-																														child: InkWell(
-																															onTap: () => setState(() => _selectedType = 'PDF'),
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	decoration: BoxDecoration(
-																																		borderRadius: BorderRadius.circular(8),
-																																		color: _selectedType == 'PDF'
-																																			? Color(0xFFFF3B7D)
-																																			: Color(0xFFF1F2F6),
-																																	),
-																																	padding: const EdgeInsets.symmetric(vertical: 10),
-																																	margin: const EdgeInsets.only( right: 8),
-																																	width: double.infinity,
-																																	child: Column(
-																																		children: [
-																																			Text(
-																																				"PDF",
-																																				style: TextStyle(
-																																					color: _selectedType == 'PDF'
-																																						? Color(0xFFFFFFFF)
-																																						: Color(0xFF667085),
-																																					fontSize: 16,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																													),
-																													Expanded(
-																														child: InkWell(
-																															onTap: () => setState(() => _selectedType = 'DOC'),
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	decoration: BoxDecoration(
-																																		borderRadius: BorderRadius.circular(8),
-																																		color: _selectedType == 'DOC'
-																																			? Color(0xFFFF3B7D)
-																																			: Color(0xFFF1F2F6),
-																																	),
-																																	padding: const EdgeInsets.symmetric(vertical: 10),
-																																	margin: const EdgeInsets.only( right: 9),
-																																	width: double.infinity,
-																																	child: Column(
-																																		children: [
-																																			Text(
-																																				"DOC",
-																																				style: TextStyle(
-																																					color: _selectedType == 'DOC'
-																																						? Color(0xFFFFFFFF)
-																																						: Color(0xFF667085),
-																																					fontSize: 16,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																													),
-																													Expanded(
-																														child: InkWell(
-																															onTap: () => setState(() => _selectedType = 'Hình ảnh'),
-																															child: IntrinsicHeight(
-																																child: Container(
-																																	decoration: BoxDecoration(
-																																		borderRadius: BorderRadius.circular(8),
-																																		color: _selectedType == 'Hình ảnh'
-																																			? Color(0xFFFF3B7D)
-																																			: Color(0xFFF1F2F6),
-																																	),
-																																	padding: const EdgeInsets.symmetric(vertical: 10),
-																																	width: double.infinity,
-																																	child: Column(
-																																		children: [
-																																			Text(
-																																				"Hình ảnh",
-																																				style: TextStyle(
-																																					color: _selectedType == 'Hình ảnh'
-																																						? Color(0xFFFFFFFF)
-																																						: Color(0xFF667085),
-																																					fontSize: 16,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		]
-																																	),
-																																),
-																															),
-																														),
-																													),
-																												]
-																											),
-																										),
-																									),
-																								]
-																							),
-																						),
-																					),
-																					IntrinsicHeight(
-																						child: Container(
-																							width: double.infinity,
-																							child: Column(
-																								crossAxisAlignment: CrossAxisAlignment.start,
-																								children: [
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFEEF0F4),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 8, bottom: 8, left: 12, right: 12),
-																											margin: const EdgeInsets.only( bottom: 20),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(8),
-																														),
-																														margin: const EdgeInsets.only( right: 10),
-																														width: 44,
-																														height: 46,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(8),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/fe7cjbi2_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																													Expanded(
-																														child: IntrinsicHeight(
-																															child: Container(
-																																margin: const EdgeInsets.only( right: 10),
-																																width: double.infinity,
-																																child: Column(
-																																	crossAxisAlignment: CrossAxisAlignment.start,
-																																	children: [
-																																		Container(
-																																			margin: const EdgeInsets.only( bottom: 5),
-																																			width: double.infinity,
-																																			child: Text(
-																																				"Tóm tắt công thức Toán 12.pdf",
-																																				style: TextStyle(
-																																					color: Color(0xFF17233C),
-																																					fontSize: 15,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		),
-																																		Text(
-																																			"PDF · 2.4 MB · 22/10/2026",
-																																			style: TextStyle(
-																																				color: Color(0xFF667085),
-																																				fontSize: 13,
-																																			),
-																																		),
-																																	]
-																																),
-																															),
-																														),
-																													),
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														width: 18,
-																														height: 18,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/ja94csxn_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFEEF0F4),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 8, bottom: 8, left: 12, right: 12),
-																											margin: const EdgeInsets.only( bottom: 20),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(8),
-																														),
-																														margin: const EdgeInsets.only( right: 10),
-																														width: 42,
-																														height: 46,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(8),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/4w334e98_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																													Expanded(
-																														child: IntrinsicHeight(
-																															child: Container(
-																																margin: const EdgeInsets.only( right: 10),
-																																width: double.infinity,
-																																child: Column(
-																																	crossAxisAlignment: CrossAxisAlignment.start,
-																																	children: [
-																																		Container(
-																																			margin: const EdgeInsets.only( bottom: 5),
-																																			child: Text(
-																																				"Đề thi thử Vật lý.docx",
-																																				style: TextStyle(
-																																					color: Color(0xFF17233C),
-																																					fontSize: 15,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		),
-																																		Text(
-																																			"DOCX · 1.8 MB · 20/10/2026",
-																																			style: TextStyle(
-																																				color: Color(0xFF667085),
-																																				fontSize: 13,
-																																			),
-																																		),
-																																	]
-																																),
-																															),
-																														),
-																													),
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														width: 18,
-																														height: 18,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/d5iuvrrf_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFEEF0F4),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 9, bottom: 9, left: 12, right: 12),
-																											margin: const EdgeInsets.only( bottom: 20),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(8),
-																														),
-																														margin: const EdgeInsets.only( right: 10),
-																														width: 42,
-																														height: 44,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(8),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/0v4gff67_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																													Expanded(
-																														child: IntrinsicHeight(
-																															child: Container(
-																																margin: const EdgeInsets.only( right: 10),
-																																width: double.infinity,
-																																child: Column(
-																																	crossAxisAlignment: CrossAxisAlignment.start,
-																																	children: [
-																																		Container(
-																																			margin: const EdgeInsets.only( bottom: 5),
-																																			child: Text(
-																																				"Sơ đồ tư duy Hóa học.png",
-																																				style: TextStyle(
-																																					color: Color(0xFF17233C),
-																																					fontSize: 15,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		),
-																																		Text(
-																																			"PNG · 1.2 MB · 18/10/2026",
-																																			style: TextStyle(
-																																				color: Color(0xFF667085),
-																																				fontSize: 13,
-																																			),
-																																		),
-																																	]
-																																),
-																															),
-																														),
-																													),
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														width: 18,
-																														height: 18,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/z3y62s94_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFEEF0F4),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 8, bottom: 8, left: 12, right: 12),
-																											margin: const EdgeInsets.only( bottom: 20),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(8),
-																														),
-																														margin: const EdgeInsets.only( right: 10),
-																														width: 42,
-																														height: 46,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(8),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/razls032_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																													Expanded(
-																														child: IntrinsicHeight(
-																															child: Container(
-																																margin: const EdgeInsets.only( right: 10),
-																																width: double.infinity,
-																																child: Column(
-																																	crossAxisAlignment: CrossAxisAlignment.start,
-																																	children: [
-																																		Container(
-																																			margin: const EdgeInsets.only( bottom: 5),
-																																			child: Text(
-																																				"Lý thuyết Dao động.pdf",
-																																				style: TextStyle(
-																																					color: Color(0xFF17233C),
-																																					fontSize: 15,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		),
-																																		Text(
-																																			"PDF · 3.1 MB · 15/10/2026",
-																																			style: TextStyle(
-																																				color: Color(0xFF667085),
-																																				fontSize: 13,
-																																			),
-																																		),
-																																	]
-																																),
-																															),
-																														),
-																													),
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														width: 18,
-																														height: 18,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/3epabtba_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																												]
-																											),
-																										),
-																									),
-																									IntrinsicHeight(
-																										child: Container(
-																											decoration: BoxDecoration(
-																												border: Border.all(
-																													color: Color(0xFFEEF0F4),
-																													width: 1,
-																												),
-																												borderRadius: BorderRadius.circular(10),
-																												color: Color(0xFFFFFFFF),
-																											),
-																											padding: const EdgeInsets.only( top: 8, bottom: 8, left: 12, right: 12),
-																											width: double.infinity,
-																											child: Row(
-																												children: [
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(8),
-																														),
-																														margin: const EdgeInsets.only( right: 10),
-																														width: 42,
-																														height: 46,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(8),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/mr6cprw1_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																													Expanded(
-																														child: IntrinsicHeight(
-																															child: Container(
-																																margin: const EdgeInsets.only( right: 10),
-																																width: double.infinity,
-																																child: Column(
-																																	crossAxisAlignment: CrossAxisAlignment.start,
-																																	children: [
-																																		Container(
-																																			margin: const EdgeInsets.only( bottom: 5),
-																																			child: Text(
-																																				"Từ vựng tiếng Anh.docx",
-																																				style: TextStyle(
-																																					color: Color(0xFF17233C),
-																																					fontSize: 15,
-																																					fontWeight: FontWeight.bold,
-																																				),
-																																			),
-																																		),
-																																		Text(
-																																			"DOCX · 1.5 MB · 08/10/2026",
-																																			style: TextStyle(
-																																				color: Color(0xFF667085),
-																																				fontSize: 13,
-																																			),
-																																		),
-																																	]
-																																),
-																															),
-																														),
-																													),
-																													Container(
-																														decoration: BoxDecoration(
-																															borderRadius: BorderRadius.circular(10),
-																														),
-																														width: 18,
-																														height: 18,
-																														child: ClipRRect(
-																															borderRadius: BorderRadius.circular(10),
-																															child: Image.network(
-																																"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/6hqmq8cd_expires_30_days.png",
-																																fit: BoxFit.fill,
-																															)
-																														)
-																													),
-																												]
-																											),
-																										),
-																									),
-																								]
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																]
-															),
-														),
-													),
-												],
-											)
-										),
-									),
-								),
-							),
-						],
-					),
-				),
-			),
-		);
-	}
+import 'package:flutter/material.dart';
+
+class SavedDocument {
+  final String title;
+  final String subject;
+  final String type;
+  final String description;
+
+  SavedDocument({
+    required this.title,
+    required this.subject,
+    required this.type,
+    required this.description,
+  });
+}
+
+class TaiLieuDaLuu extends StatefulWidget {
+  const TaiLieuDaLuu({super.key});
+
+  @override
+  TaiLieuDaLuuState createState() =>
+      TaiLieuDaLuuState();
+}
+
+class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
+  String _selectedType = 'Tất cả';
+  String _search = '';
+
+  final List<SavedDocument> _documents = [
+    SavedDocument(
+      title: 'Công thức đạo hàm',
+      subject: 'Toán',
+      type: 'PDF',
+      description:
+          'Tổng hợp các công thức đạo hàm thường gặp.',
+    ),
+    SavedDocument(
+      title: 'Tổng hợp từ vựng Unit 1',
+      subject: 'Tiếng Anh',
+      type: 'Ghi chú',
+      description:
+          'Các từ vựng và ví dụ luyện tập.',
+    ),
+    SavedDocument(
+      title: 'Dàn ý nghị luận xã hội',
+      subject: 'Ngữ văn',
+      type: 'PDF',
+      description:
+          'Hướng dẫn lập dàn ý bài nghị luận xã hội.',
+    ),
+    SavedDocument(
+      title: 'Bài tập khảo sát hàm số',
+      subject: 'Toán',
+      type: 'Bài tập',
+      description:
+          'Bộ bài tập luyện kỹ năng khảo sát hàm số.',
+    ),
+  ];
+
+  void _view(SavedDocument document) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(25),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment:
+                CrossAxisAlignment.start,
+            children: [
+              Text(
+                document.title,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '${document.subject} • ${document.type}',
+                style: const TextStyle(
+                  color: Color(0xFF438E82),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 18),
+              Text(
+                document.description,
+                style: const TextStyle(
+                  height: 1.6,
+                  fontSize: 15,
+                ),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'Đây là nội dung mô tả mẫu. '
+                'File PDF hoặc ghi chú gốc chưa được liên kết.',
+                style: TextStyle(
+                  color: Color(0xFF7E8999),
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final visible = _documents.where((doc) {
+      final matchesType = _selectedType == 'Tất cả' ||
+          doc.type == _selectedType;
+
+      final keyword = _search.toLowerCase();
+
+      final matchesSearch =
+          doc.title.toLowerCase().contains(keyword) ||
+          doc.subject.toLowerCase().contains(keyword);
+
+      return matchesType && matchesSearch;
+    }).toList();
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFD),
+      appBar: AppBar(
+        title: const Text(
+          'Tài liệu đã lưu',
+          style: TextStyle(fontWeight: FontWeight.w900),
+        ),
+        backgroundColor: const Color(0xFFF8FAFD),
+        surfaceTintColor: Colors.transparent,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          TextField(
+            onChanged: (value) {
+              setState(() => _search = value.trim());
+            },
+            decoration: InputDecoration(
+              hintText: 'Tìm tài liệu...',
+              prefixIcon: const Icon(
+                Icons.search_rounded,
+                color: Color(0xFF438E82),
+              ),
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(17),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                'Tất cả',
+                'PDF',
+                'Ghi chú',
+                'Bài tập',
+              ].map((type) {
+                final selected = _selectedType == type;
+
+                return Padding(
+                  padding: const EdgeInsets.only(right: 9),
+                  child: ChoiceChip(
+                    label: Text(type),
+                    selected: selected,
+                    selectedColor: const Color(0xFFD9F1E8),
+                    onSelected: (_) {
+                      setState(() => _selectedType = type);
+                    },
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+          const SizedBox(height: 23),
+          Text(
+            '${visible.length} tài liệu',
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 13),
+          if (visible.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(45),
+              child: Center(
+                child: Text(
+                  'Không tìm thấy tài liệu phù hợp',
+                ),
+              ),
+            ),
+          ...visible.map((doc) {
+            final tint = doc.type == 'PDF'
+                ? const Color(0xFFFFE7E7)
+                : doc.type == 'Ghi chú'
+                    ? const Color(0xFFE7DEFA)
+                    : const Color(0xFFDCECFB);
+
+            return Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(19),
+                border: Border.all(
+                  color: const Color(0xFFEDF0F5),
+                ),
+              ),
+              child: ListTile(
+                onTap: () => _view(doc),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 13,
+                  vertical: 10,
+                ),
+                leading: Container(
+                  width: 49,
+                  height: 49,
+                  decoration: BoxDecoration(
+                    color: tint,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(
+                    doc.type == 'PDF'
+                        ? Icons.picture_as_pdf_rounded
+                        : doc.type == 'Ghi chú'
+                            ? Icons.note_alt_rounded
+                            : Icons.assignment_rounded,
+                    color: const Color(0xFF30394B),
+                  ),
+                ),
+                title: Text(
+                  doc.title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                subtitle: Text(
+                  '${doc.subject} • ${doc.type}',
+                  style: const TextStyle(
+                    color: Color(0xFF7E8999),
+                    fontSize: 12,
+                  ),
+                ),
+                trailing: IconButton(
+                  tooltip: 'Bỏ lưu',
+                  onPressed: () {
+                    setState(() => _documents.remove(doc));
+                  },
+                  icon: const Icon(
+                    Icons.bookmark_remove_outlined,
+                    color: Color(0xFFC47777),
+                  ),
+                ),
+              ),
+            );
+          }),
+        ],
+      ),
+    );
+  }
 }

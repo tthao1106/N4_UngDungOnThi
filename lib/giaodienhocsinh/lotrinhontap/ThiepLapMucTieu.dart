@@ -1,609 +1,409 @@
+
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/lotrinhontap/LoTrinhHocTap.dart';
+
 class ThiepLapMucTieu extends StatefulWidget {
-	const ThiepLapMucTieu({super.key});
-	@override
-	ThiepLapMucTieuState createState() => ThiepLapMucTieuState();
+  const ThiepLapMucTieu({super.key});
+
+  @override
+  State<ThiepLapMucTieu> createState() => ThiepLapMucTieuState();
 }
+
 class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
-	final Set<String> _selectedSubjects = {};
-	DateTime _examDate = DateTime(2027, 6, 11);
-	int? _dailyStudyHours;
+  static const Color blue = Color(0xFF0045D1);
+  static const Color background = Color(0xFFEEF1F7);
 
-	void _toggleSubject(String subject) {
-		setState(() {
-			if (!_selectedSubjects.add(subject)) {
-				_selectedSubjects.remove(subject);
-			}
-		});
-	}
+  final TextEditingController _diemController =
+      TextEditingController(text: '27');
 
-	Future<void> _selectExamDate() async {
-		final now = DateTime.now();
-		final selectedDate = await showDatePicker(
-			context: context,
-			initialDate: _examDate.isBefore(now) ? now : _examDate,
-			firstDate: DateTime(now.year, now.month, now.day),
-			lastDate: DateTime(now.year + 10),
-		);
+  final Set<String> _selectedSubjects = {};
+  DateTime _examDate = DateTime(2027, 6, 11);
+  int? _dailyStudyHours;
 
-		if (selectedDate != null && mounted) {
-			setState(() => _examDate = selectedDate);
-		}
-	}
+  final List<String> _subjects = const [
+    'Toán',
+    'Vật lý',
+    'Hóa học',
+    'Tiếng Anh',
+    'Ngữ văn',
+    'Sinh học',
+  ];
 
-	Future<void> _selectDailyStudyHours() async {
-		final selectedHours = await showDialog<int>(
-			context: context,
-			builder: (context) => SimpleDialog(
-				title: const Text('Giờ học mỗi ngày'),
-				children: [
-					for (var hours = 1; hours <= 12; hours++)
-						SimpleDialogOption(
-							onPressed: () => Navigator.pop(context, hours),
-							child: Text('$hours giờ'),
-						),
-				],
-			),
-		);
+  @override
+  void initState() {
+    super.initState();
 
-		if (selectedHours != null && mounted) {
-			setState(() => _dailyStudyHours = selectedHours);
-		}
-	}
+    final old = DuLieuLoTrinh.mucTieu.value;
+    if (old != null) {
+      _diemController.text = old.diem.toString();
+      _selectedSubjects.addAll(old.monHoc);
+      _examDate = old.ngayThi;
+      _dailyStudyHours = old.gioMoiNgay;
+    }
+  }
 
-	String _formattedExamDate() {
-		final day = _examDate.day.toString().padLeft(2, '0');
-		final month = _examDate.month.toString().padLeft(2, '0');
-		return '$day/$month/${_examDate.year}';
-	}
+  @override
+  void dispose() {
+    _diemController.dispose();
+    super.dispose();
+  }
 
-	@override
-	Widget build(BuildContext context) {
-		return Scaffold(
-			body: SafeArea(
-				child: Container(
-					constraints: const BoxConstraints.expand(),
-					color: Color(0xFFFFFFFF),
-					child: Column(
-						crossAxisAlignment: CrossAxisAlignment.start,
-						children: [
-							Expanded(
-								child: IntrinsicHeight(
-									child: Container(
-										color: Color(0xFFEEF1F7),
-										width: double.infinity,
-										height: double.infinity,
-										child: SingleChildScrollView(
-											padding: const EdgeInsets.only( bottom: 17),
-											child: Column(
-												crossAxisAlignment: CrossAxisAlignment.start,
-												children: [
-													IntrinsicHeight(
-														child: Container(
-															color: Color(0xFFFCFCFC),
-															padding: const EdgeInsets.symmetric(vertical: 19),
-															margin: const EdgeInsets.only( bottom: 52),
-															width: double.infinity,
-															child: Row(
-																children: [
-																	InkWell(
-																		onTap: () {
-																			Navigator.pop(context);
-																		},
-																		child: Container(
-																			margin: const EdgeInsets.only(left: 20, right: 10),
-																			width: 24,
-																			height: 24,
-																			child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/5ps6a3YicO/9z072rpe_expires_30_days.png",
-																			fit: BoxFit.fill,
-																			),
-																		),
-																		),
-																	Text(
-																		"Lộ trình học tập",
-																		style: TextStyle(
-																			color: Color(0xFF202124),
-																			fontSize: 22,
-																			fontWeight: FontWeight.bold,
-																		),
-																	),
-																]
-															),
-														),
-													),
-													IntrinsicHeight(
-														child: Container(
-															padding: const EdgeInsets.only( right: 2),
-															margin: const EdgeInsets.symmetric(horizontal: 21),
-															width: double.infinity,
-															child: Column(
-																crossAxisAlignment: CrossAxisAlignment.start,
-																children: [
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 30),
-																		child: Text(
-																			"Đặt mục tiêu ôn thi",
-																			style: TextStyle(
-																				color: Color(0xFF000000),
-																				fontSize: 30,
-																				fontWeight: FontWeight.bold,
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFFFFFFF),
-																			),
-																			padding: const EdgeInsets.only( top: 15),
-																			margin: const EdgeInsets.only( bottom: 22, left: 2),
-																			width: double.infinity,
-																			child: Column(
-																				crossAxisAlignment: CrossAxisAlignment.start,
-																				children: [
-																					Container(
-																						margin: const EdgeInsets.only( bottom: 28, left: 18),
-																						child: Text(
-																							"Mục tiêu điểm số",
-																							style: TextStyle(
-																								color: Color(0xFF5D76A7),
-																								fontSize: 15,
-																								fontWeight: FontWeight.bold,
-																							),
-																						),
-																					),
-																					IntrinsicHeight(
-																						child: Container(
-																							margin: const EdgeInsets.only( bottom: 40, left: 46, right: 46),
-																							width: double.infinity,
-																							child: Row(
-																								mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																								children: [
-																									Text(
-																										"--",
-																										style: TextStyle(
-																											color: Color(0xFF000000),
-																											fontSize: 35,
-																											fontWeight: FontWeight.bold,
-																										),
-																									),
-																									Text(
-																										"/30 điểm (tổ hợp 3 môn)",
-																										style: TextStyle(
-																											color: Color(0xFF787878),
-																											fontSize: 15,
-																										),
-																									),
-																								]
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0xFFFFFFFF),
-																			),
-																			padding: const EdgeInsets.only( top: 15, right: 18),
-																			margin: const EdgeInsets.only( bottom: 17, left: 3),
-																			width: double.infinity,
-																			child: Column(
-																				crossAxisAlignment: CrossAxisAlignment.start,
-																				children: [
-																					Container(
-																						margin: const EdgeInsets.only( bottom: 21, left: 18),
-																						child: Text(
-																							"Tổ hợp",
-																							style: TextStyle(
-																								color: Color(0xFF5D76A7),
-																								fontSize: 15,
-																								fontWeight: FontWeight.bold,
-																							),
-																						),
-																					),
-																					IntrinsicHeight(
-																						child: Container(
-																							margin: const EdgeInsets.only( bottom: 19, left: 18),
-																							width: double.infinity,
-																							child: Row(
-																								children: [
-																									Expanded(
-																										child: InkWell(
-																											onTap: () => _toggleSubject('Toán'),
-																											child: IntrinsicHeight(
-																												child: Container(
-																													decoration: BoxDecoration(
-																														color: _selectedSubjects.contains('Toán')
-																															? const Color(0xFFEAF0FF)
-																															: null,
-																														border: Border.all(
-																															color: _selectedSubjects.contains('Toán')
-																																? const Color(0xFF0045D1)
-																																: const Color(0xFF000000),
-																															width: 1,
-																														),
-																														borderRadius: BorderRadius.circular(20),
-																													),
-																													padding: const EdgeInsets.symmetric(vertical: 18),
-																													margin: const EdgeInsets.only( right: 8),
-																													width: double.infinity,
-																													child: Column(
-																														children: [
-																															Text(
-																																"Toán",
-																																style: TextStyle(
-																																	color: _selectedSubjects.contains('Toán')
-																																		? const Color(0xFF0045D1)
-																																		: const Color(0xFF000000),
-																																	fontSize: 15,
-																																	fontWeight: FontWeight.bold,
-																																),
-																															),
-																														]
-																													),
-																												),
-																											),
-																										),
-																									),
-																									Expanded(
-																										child: InkWell(
-																											onTap: () => _toggleSubject('Vật lý'),
-																											child: IntrinsicHeight(
-																												child: Container(
-																													decoration: BoxDecoration(
-																														color: _selectedSubjects.contains('Vật lý')
-																															? const Color(0xFFEAF0FF)
-																															: null,
-																														border: Border.all(
-																															color: _selectedSubjects.contains('Vật lý')
-																																? const Color(0xFF0045D1)
-																																: const Color(0xFF000000),
-																															width: 1,
-																														),
-																														borderRadius: BorderRadius.circular(20),
-																													),
-																													padding: const EdgeInsets.symmetric(vertical: 17),
-																													margin: const EdgeInsets.only( right: 8),
-																													width: double.infinity,
-																													child: Column(
-																														children: [
-																															Text(
-																																"Vật lý",
-																																style: TextStyle(
-																																	color: _selectedSubjects.contains('Vật lý')
-																																		? const Color(0xFF0045D1)
-																																		: const Color(0xFF000000),
-																																	fontSize: 15,
-																																	fontWeight: FontWeight.bold,
-																																),
-																															),
-																														]
-																													),
-																												),
-																											),
-																										),
-																									),
-																									Expanded(
-																										child: InkWell(
-																											onTap: () => _toggleSubject('Hoá học'),
-																											child: IntrinsicHeight(
-																												child: Container(
-																													decoration: BoxDecoration(
-																														color: _selectedSubjects.contains('Hoá học')
-																															? const Color(0xFFEAF0FF)
-																															: null,
-																														border: Border.all(
-																															color: _selectedSubjects.contains('Hoá học')
-																																? const Color(0xFF0045D1)
-																																: const Color(0xFF000000),
-																															width: 1,
-																														),
-																														borderRadius: BorderRadius.circular(20),
-																													),
-																													padding: const EdgeInsets.symmetric(vertical: 17),
-																													width: double.infinity,
-																													child: Column(
-																														children: [
-																															Text(
-																																"Hoá học",
-																																style: TextStyle(
-																																	color: _selectedSubjects.contains('Hoá học')
-																																		? const Color(0xFF0045D1)
-																																		: const Color(0xFF000000),
-																																	fontSize: 15,
-																																	fontWeight: FontWeight.bold,
-																																),
-																															),
-																														]
-																													),
-																												),
-																											),
-																										),
-																									),
-																								]
-																							),
-																						),
-																					),
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								margin: const EdgeInsets.only( bottom: 20, left: 18),
-																								child: Row(
-																									children: [
-																										InkWell(
-																											onTap: () => _toggleSubject('Tiếng anh'),
-																											child: IntrinsicWidth(
-																												child: IntrinsicHeight(
-																													child: Container(
-																														decoration: BoxDecoration(
-																															color: _selectedSubjects.contains('Tiếng anh')
-																																? const Color(0xFFEAF0FF)
-																																: null,
-																															border: Border.all(
-																																color: _selectedSubjects.contains('Tiếng anh')
-																																	? const Color(0xFF0045D1)
-																																	: const Color(0xFF000000),
-																																width: 1,
-																															),
-																															borderRadius: BorderRadius.circular(20),
-																														),
-																														padding: const EdgeInsets.only( top: 16, bottom: 16, left: 18, right: 18),
-																														margin: const EdgeInsets.only( right: 11),
-																														child: Column(
-																															crossAxisAlignment: CrossAxisAlignment.start,
-																															children: [
-																																Text(
-																																	"Tiếng anh",
-																																	style: TextStyle(
-																																		color: _selectedSubjects.contains('Tiếng anh')
-																																			? const Color(0xFF0045D1)
-																																			: const Color(0xFF000000),
-																																		fontSize: 15,
-																																		fontWeight: FontWeight.bold,
-																																	),
-																																),
-																																]
-																														),
-																													),
-																												),
-																											),
-																										),
-																										InkWell(
-																											onTap: () => _toggleSubject('Ngữ văn'),
-																											child: IntrinsicWidth(
-																												child: IntrinsicHeight(
-																													child: Container(
-																														decoration: BoxDecoration(
-																															color: _selectedSubjects.contains('Ngữ văn')
-																																? const Color(0xFFEAF0FF)
-																																: null,
-																															border: Border.all(
-																																color: _selectedSubjects.contains('Ngữ văn')
-																																	? const Color(0xFF0045D1)
-																																	: const Color(0xFF000000),
-																																width: 1,
-																															),
-																															borderRadius: BorderRadius.circular(20),
-																														),
-																														padding: const EdgeInsets.only( top: 17, bottom: 17, left: 23, right: 23),
-																														child: Column(
-																															crossAxisAlignment: CrossAxisAlignment.start,
-																															children: [
-																																Text(
-																																	"Ngữ văn",
-																																	style: TextStyle(
-																																		color: _selectedSubjects.contains('Ngữ văn')
-																																			? const Color(0xFF0045D1)
-																																			: const Color(0xFF000000),
-																																		fontSize: 15,
-																																		fontWeight: FontWeight.bold,
-																																	),
-																																),
-																															]
-																														),
-																													),
-																												),
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					InkWell(
-																						onTap: () => _toggleSubject('Sinh học'),
-																						child: IntrinsicWidth(
-																							child: IntrinsicHeight(
-																								child: Container(
-																									decoration: BoxDecoration(
-																										color: _selectedSubjects.contains('Sinh học')
-																											? const Color(0xFFEAF0FF)
-																											: null,
-																										border: Border.all(
-																											color: _selectedSubjects.contains('Sinh học')
-																												? const Color(0xFF0045D1)
-																												: const Color(0xFF000000),
-																											width: 1,
-																										),
-																										borderRadius: BorderRadius.circular(20),
-																									),
-																									padding: const EdgeInsets.only( top: 17, bottom: 17, left: 22, right: 22),
-																									margin: const EdgeInsets.only( bottom: 52, left: 17),
-																									child: Column(
-																										crossAxisAlignment: CrossAxisAlignment.start,
-																										children: [
-																											Text(
-																												"Sinh học",
-																												style: TextStyle(
-																													color: _selectedSubjects.contains('Sinh học')
-																														? const Color(0xFF0045D1)
-																														: const Color(0xFF000000),
-																													fontSize: 15,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										]
-																									),
-																								),
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			margin: const EdgeInsets.only( bottom: 63, left: 3),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					Expanded(
-																						child: InkWell(
-																							onTap: _selectExamDate,
-																							borderRadius: BorderRadius.circular(10),
-																							child: IntrinsicHeight(
-																								child: Container(
-																								decoration: BoxDecoration(
-																									borderRadius: BorderRadius.circular(10),
-																									color: Color(0xFFFFFFFF),
-																								),
-																								padding: const EdgeInsets.only( top: 16),
-																								margin: const EdgeInsets.only( right: 7),
-																								width: double.infinity,
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Container(
-																											margin: const EdgeInsets.only( bottom: 13, left: 18),
-																											child: Text(
-																												"Ngày thi",
-																												style: TextStyle(
-																													color: Color(0xFF5D76A7),
-																													fontSize: 15,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																										Container(
-																											margin: const EdgeInsets.only( bottom: 40, left: 27),
-																											child: Text(
-																												_formattedExamDate(),
-																												style: TextStyle(
-																													color: Color(0xFF000000),
-																													fontSize: 20,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																									]
-																								),
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: InkWell(
-																							onTap: _selectDailyStudyHours,
-																							borderRadius: BorderRadius.circular(10),
-																							child: IntrinsicHeight(
-																								child: Container(
-																								decoration: BoxDecoration(
-																									borderRadius: BorderRadius.circular(10),
-																									color: Color(0xFFFFFFFF),
-																								),
-																								padding: const EdgeInsets.only( top: 11),
-																								width: double.infinity,
-																								child: Column(
-																									children: [
-																										Container(
-																											margin: const EdgeInsets.only( bottom: 27),
-																											child: Text(
-																												"Giờ học mỗi ngày",
-																												style: TextStyle(
-																													color: Color(0xFF5D76A7),
-																													fontSize: 15,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										),
-																										Container(
-																											margin: const EdgeInsets.only( bottom: 43),
-																											child: Text(
-																												_dailyStudyHours == null
-																													? "--"
-																													: "$_dailyStudyHours giờ",
-																												style: TextStyle(
-																													color: Color(0xFF000000),
-																													fontSize: 25,
-																													fontWeight: FontWeight.bold,
-																													),
-																												),
-																											),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	InkWell(
-																		onTap: () {
-																			Navigator.push(
-																				context,
-																				MaterialPageRoute(
-																					builder: (context) => const LoTrinhHocTap(),
-																				),
-																			);
-																		},
-																		child: IntrinsicHeight(
-																			child: Container(
-																				decoration: BoxDecoration(
-																					borderRadius: BorderRadius.circular(20),
-																					color: Color(0xFF0045D1),
-																				),
-																				padding: const EdgeInsets.symmetric(vertical: 16),
-																				margin: const EdgeInsets.only( left: 3),
-																				width: double.infinity,
-																				child: Column(
-																					children: [
-																						Text(
-																							"Tiếp theo",
-																							style: TextStyle(
-																								color: Color(0xFFFFFFFF),
-																								fontSize: 18,
-																								fontWeight: FontWeight.bold,
-																							),
-																						),
-																					]
-																				),
-																			),
-																		),
-																	),
-																]
-															),
-														),
-													),
-												],
-											)
-										),
-									),
-								),
-							),
-						],
-					),
-				),
-			),
-		);
-	}
+  void _toggleSubject(String subject) {
+    setState(() {
+      if (_selectedSubjects.contains(subject)) {
+        _selectedSubjects.remove(subject);
+      } else if (_selectedSubjects.length < 3) {
+        _selectedSubjects.add(subject);
+      } else {
+        _showMessage('Bạn chỉ được chọn 3 môn học.');
+      }
+    });
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  Future<void> _selectExamDate() async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+
+    final initial = _examDate.isBefore(today) ? today : _examDate;
+
+    final selected = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: today,
+      lastDate: DateTime(now.year + 10),
+      helpText: 'Chọn ngày thi',
+    );
+
+    if (selected != null && mounted) {
+      setState(() {
+        _examDate = selected;
+      });
+    }
+  }
+
+  Future<void> _selectDailyStudyHours() async {
+    final selected = await showDialog<int>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('Giờ học mỗi ngày'),
+        children: [
+          for (int hour = 1; hour <= 12; hour++)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(context, hour),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Text('$hour giờ'),
+              ),
+            ),
+        ],
+      ),
+    );
+
+    if (selected != null && mounted) {
+      setState(() {
+        _dailyStudyHours = selected;
+      });
+    }
+  }
+
+  String _formattedDate() {
+    final d = _examDate.day.toString().padLeft(2, '0');
+    final m = _examDate.month.toString().padLeft(2, '0');
+    return '$d/$m/${_examDate.year}';
+  }
+
+  void _next() {
+    final diem = double.tryParse(
+      _diemController.text.trim().replaceAll(',', '.'),
+    );
+
+    if (diem == null || diem <= 0 || diem > 30) {
+      _showMessage('Vui lòng nhập điểm mục tiêu từ trên 0 đến 30.');
+      return;
+    }
+
+    if (_selectedSubjects.length != 3) {
+      _showMessage('Vui lòng chọn đúng 3 môn học.');
+      return;
+    }
+
+    if (_dailyStudyHours == null) {
+      _showMessage('Vui lòng chọn số giờ học mỗi ngày.');
+      return;
+    }
+
+    final old = DuLieuLoTrinh.mucTieu.value;
+
+    // Chỉ giữ tiến độ của những môn vẫn được chọn.
+    final savedProgress = <String>{};
+
+    if (old != null) {
+      for (final key in old.daHoanThanh) {
+        if (_selectedSubjects.any((mon) => key.startsWith('$mon::'))) {
+          savedProgress.add(key);
+        }
+      }
+    }
+
+    DuLieuLoTrinh.luuMucTieu(
+      MucTieuOnTap(
+        diem: diem,
+        monHoc: _subjects
+            .where((mon) => _selectedSubjects.contains(mon))
+            .toList(),
+        ngayThi: _examDate,
+        gioMoiNgay: _dailyStudyHours!,
+        daHoanThanh: savedProgress,
+      ),
+    );
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const LoTrinhHocTap(),
+      ),
+    );
+  }
+
+  Widget _card({
+    required String title,
+    required Widget child,
+  }) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              color: Color(0xFF5D76A7),
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 18),
+          child,
+        ],
+      ),
+    );
+  }
+
+  Widget _subjectButton(String subject) {
+    final selected = _selectedSubjects.contains(subject);
+
+    return InkWell(
+      onTap: () => _toggleSubject(subject),
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 17,
+          vertical: 14,
+        ),
+        decoration: BoxDecoration(
+          color: selected
+              ? const Color(0xFFEAF0FF)
+              : Colors.white,
+          border: Border.all(
+            color: selected ? blue : const Color(0xFFCED4E0),
+          ),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Text(
+          subject,
+          style: TextStyle(
+            color: selected ? blue : Colors.black,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _infoCard({
+    required String title,
+    required String value,
+    required VoidCallback onTap,
+    required IconData icon,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 18, color: blue),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      color: Color(0xFF5D76A7),
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            Text(
+              value,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: background,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        title: const Text(
+          'Lộ trình học tập',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            const Text(
+              'Đặt mục tiêu ôn thi',
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 25),
+
+            // MỤC TIÊU ĐIỂM SỐ
+            _card(
+              title: 'Mục tiêu điểm số',
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _diemController,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      style: const TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      decoration: const InputDecoration(
+                        hintText: '27.0',
+                        border: InputBorder.none,
+                        isDense: true,
+                      ),
+                    ),
+                  ),
+                  const Text(
+                    '/30 điểm',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // CHỌN TỔ HỢP MÔN
+            _card(
+              title: 'Tổ hợp môn (${_selectedSubjects.length}/3)',
+              child: Wrap(
+                spacing: 10,
+                runSpacing: 12,
+                children: [
+                  for (final subject in _subjects)
+                    _subjectButton(subject),
+                ],
+              ),
+            ),
+
+            // NGÀY THI VÀ GIỜ HỌC
+            Row(
+              children: [
+                Expanded(
+                  child: _infoCard(
+                    title: 'Ngày thi',
+                    value: _formattedDate(),
+                    icon: Icons.calendar_month_outlined,
+                    onTap: _selectExamDate,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _infoCard(
+                    title: 'Giờ học mỗi ngày',
+                    value: _dailyStudyHours == null
+                        ? '--'
+                        : '$_dailyStudyHours giờ',
+                    icon: Icons.access_time,
+                    onTap: _selectDailyStudyHours,
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 45),
+
+            // NÚT TIẾP THEO
+            SizedBox(
+              width: double.infinity,
+              height: 55,
+              child: ElevatedButton(
+                onPressed: _next,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: blue,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                ),
+                child: const Text(
+                  'Tiếp theo',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+          ],
+        ),
+      ),
+    );
+  }
 }
