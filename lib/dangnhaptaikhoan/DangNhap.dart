@@ -8,154 +8,63 @@ class DangNhap extends StatefulWidget {
 	DangNhapState createState() => DangNhapState();
 }
 class DangNhapState extends State<DangNhap> {
+
+  Widget ButtonForAll(String text, VoidCallback onPressed,{
+    Color backgroundColor = Colors.white,
+    Color textColor = Colors.black,
+    Color borderColor = Colors.black,
+  }) 
+  {
+    return SizedBox(
+      width: double.infinity,
+      child: InkWell(
+        onTap: onPressed,
+        child: Container(
+          padding: EdgeInsets.symmetric(vertical: 15),
+          margin: EdgeInsets.symmetric(horizontal: 20),
+          decoration: BoxDecoration(
+            color: backgroundColor,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: borderColor, width: 1)
+          ),
+          child: Center(
+            child: Text(
+              text,
+              style: TextStyle(
+                color: textColor,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ),
+        
+      )
+    );
+  }
 	@override
 	Widget build(BuildContext context) {
 		return Scaffold(
-			body: SafeArea(
-				child: Container(
-					constraints: const BoxConstraints.expand(),
-					color: Color(0xFFFFFFFF),
-					child: Column(
-						crossAxisAlignment: CrossAxisAlignment.start,
-						children: [
-							Expanded(
-								child: IntrinsicHeight(
-									child: Container(
-										color: Color(0xFFF6F3F0),
-										width: double.infinity,
-										height: double.infinity,
-										child: SingleChildScrollView(
-											child: Column(
-												crossAxisAlignment: CrossAxisAlignment.start,
-												children: [
-													IntrinsicHeight(
-														child: Container(
-															padding: const EdgeInsets.symmetric(vertical: 61),
-															width: double.infinity,
-															child: Column(
-																children: [
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 10),
-																		width: 280,
-																		height: 280,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/5ps6a3YicO/7l6hgksg_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 58),
-																		child: Text(
-																			"Chào mừng!",
-																			style: TextStyle(
-																				color: Color(0xFF000000),
-																				fontSize: 36,
-																				fontWeight: FontWeight.bold,
-																			),
-																		),
-																	),
-																	InkWell(
-																		onTap: () { Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => DangNhapIPhone131424(),
-                                        ),
-                                    );
-                                     },
-																		child: IntrinsicHeight(
-																			child: Container(
-																				decoration: BoxDecoration(
-																					border: Border.all(
-																						color: Color(0xFF000000),
-																						width: 1,
-																					),
-																					borderRadius: BorderRadius.circular(25),
-																					color: Color(0xFFFFFFFF),
-																				),
-																				padding: const EdgeInsets.symmetric(vertical: 12),
-																				margin: const EdgeInsets.only( bottom: 23, left: 45, right: 45),
-																				width: double.infinity,
-																				child: Column(
-																					children: [
-																						Text(
-																							"Tạo tài khoản",
-																							style: TextStyle(
-																								color: Color(0xFF000000),
-																								fontSize: 24,
-																							),
-																						),
-																					]
-																				),
-																			),
-																		),
-																	),
-																	InkWell(
-																		onTap: () { Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => DangNhapIPhone13142(),
-                                        ),
-                                    );
-                                     },
-																		child: IntrinsicHeight(
-																			child: Container(
-																				decoration: BoxDecoration(
-																					border: Border.all(
-																						color: Color(0xFF000000),
-																						width: 1,
-																					),
-																					borderRadius: BorderRadius.circular(25),
-																					color: Color(0xFFCFF6F8),
-																				),
-																				padding: const EdgeInsets.symmetric(vertical: 12),
-																				margin: const EdgeInsets.only( bottom: 180, left: 45, right: 45),
-																				width: double.infinity,
-																				child: Column(
-																					children: [
-																						Text(
-																							"Đăng nhập",
-																							style: TextStyle(
-																								color: Color(0xFF000000),
-																								fontSize: 24,
-																							),
-																						),
-																					]
-																				),
-																			),
-																		),
-																	),
-                                  InkWell(
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) => ChonRole(),
-                                        ),
-                                      );
-                                    },
-                                    child: Text(
-                                      "Đăng nhập với tư cách khác",
-                                      style: TextStyle(
-                                        color: Color(0xFF000000),
-                                        fontSize: 12,
-																		),
-																	),
-																
-                                  )
-                                ]
-															),
-														),
-													),
-												],
-											)
-										),
-									),
-								),
-							),
-						],
-					),
-				),
-			),
+			body: Container(
+        color: Color(0xFFF6F3F0),
+        margin: EdgeInsets.only(top: 20),
+        width: double.infinity,
+        child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+          Image.asset('assets/images/login_logo.png', width: 320, height: 320),
+          SizedBox(height: 20),
+          ButtonForAll('Đăng ký tài khoản', () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => DangNhapIPhone131424()));
+          }),
+          SizedBox(height: 20),
+          ButtonForAll('Đăng nhập', () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => DangNhapIPhone13142()));
+          }, backgroundColor: Color(0xFFCCFBFA), textColor: Color(0xFF007979), borderColor: Color(0xFF007979)),
+        ],)
+        )
+      )
 		);
 	}
 }
