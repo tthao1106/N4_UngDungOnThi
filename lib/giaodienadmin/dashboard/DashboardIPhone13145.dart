@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 
@@ -9,6 +8,10 @@ class DashboardIPhone13145 extends StatefulWidget {
 }
 
 class DashboardIPhone13145State extends State<DashboardIPhone13145> {
+  Future<void> _openRoute(String route) async {
+    await Navigator.pushNamed<void>(context, route);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -139,8 +142,7 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                       'admin-home-notifications',
                                     ),
                                     borderRadius: BorderRadius.circular(20),
-                                    onTap: () => Navigator.pushNamed(
-                                      context,
+                                    onTap: () => _openRoute(
                                       AdminRouteNames.notifications,
                                     ),
                                     child: Container(
@@ -175,10 +177,7 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                   Expanded(
                                     child: InkWell(
                                       onTap: () {
-                                        Navigator.pushNamed(
-                                          context,
-                                          AdminRouteNames.schools,
-                                        );
+                                        _openRoute(AdminRouteNames.schools);
                                       },
                                       child: IntrinsicHeight(
                                         child: Container(
@@ -289,10 +288,7 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                   Expanded(
                                     child: InkWell(
                                       onTap: () {
-                                        Navigator.pushNamed(
-                                          context,
-                                          AdminRouteNames.accounts,
-                                        );
+                                        _openRoute(AdminRouteNames.accounts);
                                       },
                                       child: IntrinsicHeight(
                                         child: Container(
@@ -359,19 +355,8 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                                                     const EdgeInsets.only(
                                                                       bottom: 2,
                                                                     ),
-                                                                child: Text(
-                                                                  "1.284",
-                                                                  style: TextStyle(
-                                                                    color: Color(
-                                                                      0xFF072C56,
-                                                                    ),
-                                                                    fontSize:
-                                                                        26,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .bold,
-                                                                  ),
-                                                                ),
+                                                                child:
+                                                                    const SizedBox.shrink(),
                                                               ),
                                                               Container(
                                                                 margin:
@@ -586,8 +571,9 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                               key: const ValueKey(
                                 'admin-dashboard-pending-exams',
                               ),
-                              onTap: () => Navigator.of(context)
-                                  .pushNamed(AdminRouteNames.pending),
+                              onTap: () => Navigator.of(
+                                context,
+                              ).pushNamed(AdminRouteNames.pending),
                               child: Container(
                                 decoration: BoxDecoration(
                                   border: Border.all(
@@ -670,13 +656,7 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                 children: [
                                   Container(
                                     margin: const EdgeInsets.only(left: 44),
-                                    child: Text(
-                                      "12 Tài khoản cần xem xét",
-                                      style: TextStyle(
-                                        color: Color(0xFFB41F1F),
-                                        fontSize: 15,
-                                      ),
-                                    ),
+                                    child: const SizedBox.shrink(),
                                   ),
                                   Container(
                                     margin: const EdgeInsets.only(right: 6),
@@ -759,13 +739,7 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                                 ),
                                               ),
                                             ),
-                                            Text(
-                                              "8.540 đã duyệt",
-                                              style: TextStyle(
-                                                color: Color(0xFFB89A00),
-                                                fontSize: 10,
-                                              ),
-                                            ),
+                                            const SizedBox.shrink(),
                                           ],
                                         ),
                                       ),
@@ -818,13 +792,7 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                                 ),
                                               ),
                                             ),
-                                            Text(
-                                              "42 đề",
-                                              style: TextStyle(
-                                                color: Color(0xFF8B2E8B),
-                                                fontSize: 10,
-                                              ),
-                                            ),
+                                            const SizedBox.shrink(),
                                           ],
                                         ),
                                       ),
@@ -877,13 +845,7 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                                 ),
                                               ),
                                             ),
-                                            Text(
-                                              "203 tài liệu",
-                                              style: TextStyle(
-                                                color: Color(0xFF0E7A8F),
-                                                fontSize: 10,
-                                              ),
-                                            ),
+                                            const SizedBox.shrink(),
                                           ],
                                         ),
                                       ),
@@ -1013,7 +975,6 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                             ),
                                           ),
                                           Container(
-                                            
                                             child: Text(
                                               "Cần kiểm tra và xử lý",
                                               style: TextStyle(
@@ -1033,7 +994,6 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                                       child: SizedBox(),
                                     ),
                                   ),
-                                  
                                 ],
                               ),
                             ),

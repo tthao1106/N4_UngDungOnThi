@@ -3,519 +3,348 @@ import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc10ChinhSua.d
 import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc13XacNhanXoa.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc15TaiKhoanThuocTruong.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc18XacNhanTamKhoa.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/school_data.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/school_widgets.dart';
 
 class TruongHoc09ChiTietTruong extends StatefulWidget {
   const TruongHoc09ChiTietTruong({super.key});
+
   @override
-  TruongHoc09ChiTietTruongState createState() =>
-      TruongHoc09ChiTietTruongState();
+  State<TruongHoc09ChiTietTruong> createState() =>
+      _TruongHoc09ChiTietTruongState();
 }
 
-class TruongHoc09ChiTietTruongState extends State<TruongHoc09ChiTietTruong> {
+class _TruongHoc09ChiTietTruongState extends State<TruongHoc09ChiTietTruong> {
+  SchoolRecord? _school = SchoolDraft.selectedSchool;
+  String? _error;
+
+  Future<void> _reload() async {
+    final selected = _school;
+    if (selected == null) {
+      setState(() => _error = 'Không tìm thấy trường học được chọn.');
+      return;
+    }
+    try {
+      final schools = await SchoolRepository.loadSchools();
+      if (!mounted) return;
+      final matches = schools.where((school) => school.id == selected.id);
+      setState(() {
+        _school = matches.isEmpty ? selected : matches.first;
+        SchoolDraft.selectedSchool = _school;
+        _error = null;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _error = error.toString());
+    }
+  }
+
+  Future<void> _open(Widget page) async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+    if (mounted) _reload();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Container(
-          constraints: const BoxConstraints.expand(),
-          color: Color(0xFFFFFFFF),
+    final school = _school;
+    if (school == null) {
+      return Scaffold(
+        backgroundColor: schoolPageBackground,
+        body: SafeArea(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: IntrinsicHeight(
-                  child: Container(
-                    color: Color(0xFFF6F4F0),
-                    width: double.infinity,
-                    height: double.infinity,
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.only(top: 36),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          IntrinsicWidth(
-                            child: IntrinsicHeight(
-                              child: Container(
-                                margin: const EdgeInsets.only(
-                                  bottom: 15,
-                                  left: 27,
-                                ),
-                                child: Row(
-                                  children: [
-                                    InkWell(
-                                      onTap: () {
-                                        Navigator.maybePop(context);
-                                      },
-                                      child: Container(
-                                        margin: const EdgeInsets.only(
-                                          right: 18,
-                                        ),
-                                        width: 35,
-                                        height: 35,
-                                        child: Image.network(
-                                          "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/gmwvtqpp_expires_30_days.png",
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                    ),
-                                    Text(
-                                      "Chi tiết trường học ",
-                                      style: TextStyle(
-                                        color: Color(0xFF072C56),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          IntrinsicHeight(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: Color(0xFF174D94),
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(15),
-                                color: Color(0xFFFFFFFF),
-                              ),
-                              padding: const EdgeInsets.only(
-                                top: 22,
-                                bottom: 33,
-                              ),
-                              margin: const EdgeInsets.only(
-                                bottom: 16,
-                                left: 20,
-                                right: 20,
-                              ),
-                              width: double.infinity,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    margin: const EdgeInsets.symmetric(
-                                      horizontal: 16,
-                                    ),
-                                    width: 64,
-                                    height: 64,
-                                    child: Image.network(
-                                      "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/cz7gm0ya_expires_30_days.png",
-                                      fit: BoxFit.fill,
-                                    ),
-                                  ),
-                                  IntrinsicWidth(
-                                    child: IntrinsicHeight(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Container(
-                                            margin: const EdgeInsets.only(
-                                              bottom: 4,
-                                            ),
-                                            child: Text(
-                                              "THPT Nguyễn Du",
-                                              style: TextStyle(
-                                                color: Color(0xFF072C56),
-                                                fontSize: 18,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                          ),
-                                          Container(
-                                            margin: const EdgeInsets.only(
-                                              bottom: 13,
-                                            ),
-                                            child: Text(
-                                              "Hà Nội • Mã trường: NDU-001",
-                                              style: TextStyle(
-                                                color: Color(0xFF000000),
-                                                fontSize: 12,
-                                              ),
-                                            ),
-                                          ),
-                                          IntrinsicWidth(
-                                            child: IntrinsicHeight(
-                                              child: Container(
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(12),
-                                                  color: Color(0xFFD4E8D1),
-                                                ),
-                                                padding: const EdgeInsets.only(
-                                                  top: 4,
-                                                  bottom: 4,
-                                                  left: 10,
-                                                  right: 10,
-                                                ),
-                                                margin: const EdgeInsets.only(
-                                                  left: 52,
-                                                ),
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      "Hoạt động",
-                                                      style: TextStyle(
-                                                        color: Color(
-                                                          0xFF168763,
-                                                        ),
-                                                        fontSize: 11,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          IntrinsicHeight(
-                            child: Container(
-                              margin: const EdgeInsets.only(
-                                bottom: 16,
-                                left: 20,
-                                right: 20,
-                              ),
-                              width: double.infinity,
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: IntrinsicHeight(
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          border: Border.all(
-                                            color: Color(0xFF174D94),
-                                            width: 1,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            15,
-                                          ),
-                                          color: Color(0xFFFFFFFF),
-                                        ),
-                                        padding: const EdgeInsets.symmetric(
-                                          vertical: 15,
-                                        ),
-                                        margin: const EdgeInsets.only(
-                                          right: 10,
-                                        ),
-                                        width: double.infinity,
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Container(
-                                              margin: const EdgeInsets.only(
-                                                bottom: 3,
-                                                left: 16,
-                                              ),
-                                              child: Text(
-                                                "86",
-                                                style: TextStyle(
-                                                  color: Color(0xFF072C56),
-                                                  fontSize: 24,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ),
-                                            InkWell(
-                                              onTap: () {
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        const TruongHoc15TaiKhoanThuocTruong(),
-                                                  ),
-                                                );
-                                              },
-                                              child: Container(
-                                                margin: const EdgeInsets.only(
-                                                  left: 16,
-                                                ),
-                                                child: Text(
-                                                  "Giáo viên",
-                                                  style: TextStyle(
-                                                    color: Color(0xFF144497),
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: IntrinsicHeight(
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          border: Border.all(
-                                            color: Color(0xFF174D94),
-                                            width: 1,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            15,
-                                          ),
-                                          color: Color(0xFFFFFFFF),
-                                        ),
-                                        padding: const EdgeInsets.only(
-                                          top: 15,
-                                          bottom: 15,
-                                          left: 16,
-                                        ),
-                                        width: double.infinity,
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Container(
-                                              margin: const EdgeInsets.only(
-                                                bottom: 3,
-                                              ),
-                                              child: Text(
-                                                "1.250",
-                                                style: TextStyle(
-                                                  color: Color(0xFF072C56),
-                                                  fontSize: 24,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ),
-                                            Text(
-                                              "Học sinh",
-                                              style: TextStyle(
-                                                color: Color(0xFF144497),
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          IntrinsicHeight(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: Color(0xFF174D94),
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(15),
-                                color: Color(0xFFFFFFFF),
-                              ),
-                              padding: const EdgeInsets.symmetric(vertical: 18),
-                              margin: const EdgeInsets.only(
-                                bottom: 132,
-                                left: 20,
-                                right: 20,
-                              ),
-                              width: double.infinity,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    margin: const EdgeInsets.only(
-                                      bottom: 17,
-                                      left: 15,
-                                    ),
-                                    child: Text(
-                                      "Thông tin trường",
-                                      style: TextStyle(
-                                        color: Color(0xFF072C56),
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                                  ..._buildInfoFields(),
-                                ],
-                              ),
-                            ),
-                          ),
-                          IntrinsicHeight(
-                            child: Container(
-                              margin: const EdgeInsets.only(
-                                bottom: 8,
-                                left: 31,
-                                right: 31,
-                              ),
-                              width: double.infinity,
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: InkWell(
-                                      onTap: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                const TruongHoc10ChinhSua(),
-                                          ),
-                                        );
-                                      },
-                                      child: IntrinsicHeight(
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              5,
-                                            ),
-                                            color: Color(0xFF17449E),
-                                          ),
-                                          padding: const EdgeInsets.symmetric(
-                                            vertical: 10,
-                                          ),
-                                          margin: const EdgeInsets.only(
-                                            right: 28,
-                                          ),
-                                          width: double.infinity,
-                                          child: Column(
-                                            children: [
-                                              Text(
-                                                "Chỉnh sửa",
-                                                style: TextStyle(
-                                                  color: Color(0xFFFFFFFF),
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: InkWell(
-                                      onTap: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                const TruongHoc18XacNhanTamKhoa(),
-                                          ),
-                                        );
-                                      },
-                                      child: IntrinsicHeight(
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              5,
-                                            ),
-                                            color: Color(0xDED71212),
-                                          ),
-                                          padding: const EdgeInsets.symmetric(
-                                            vertical: 10,
-                                          ),
-                                          width: double.infinity,
-                                          child: Column(
-                                            children: [
-                                              Text(
-                                                "Khóa trường",
-                                                style: TextStyle(
-                                                  color: Color(0xFFFFFFFF),
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          IntrinsicHeight(
-                            child: Container(
-                              margin: const EdgeInsets.only(bottom: 19),
-                              width: double.infinity,
-                              child: Column(
-                                children: [
-                                  InkWell(
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                              const TruongHoc13XacNhanXoa(),
-                                        ),
-                                      );
-                                    },
-                                    child: Text(
-                                      "Xóa trường",
-                                      style: TextStyle(
-                                        color: Color(0xFFC0392B),
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+              const SchoolPageHeader(title: 'Chi tiết trường học'),
+              SchoolLoadMessage(
+                loading: false,
+                error: _error ?? 'Không tìm thấy trường học được chọn.',
+                empty: '',
               ),
             ],
           ),
         ),
+      );
+    }
+
+    return Scaffold(
+      backgroundColor: schoolPageBackground,
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.only(bottom: 32),
+          children: [
+            const SchoolPageHeader(title: 'Chi tiết trường học'),
+            Container(
+              padding: const EdgeInsets.all(18),
+              margin: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border.all(color: const Color(0xFF174D94)),
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Row(
+                children: [
+                  const CircleAvatar(
+                    radius: 32,
+                    backgroundColor: Color(0xFFE8EEFB),
+                    child: Icon(Icons.school, color: schoolPrimaryColor),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          school.name,
+                          style: const TextStyle(
+                            color: schoolPrimaryColor,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text('Mã trường: ${school.id}'),
+                        const SizedBox(height: 8),
+                        _StatusBadge(school: school),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (_error != null)
+              SchoolLoadMessage(
+                loading: false,
+                error: _error,
+                empty: '',
+                onRetry: _reload,
+              ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _CountCard(
+                      count: school.teacherCount,
+                      label: 'Giáo viên',
+                      onTap: () {
+                        SchoolDraft.selectedSchool = school;
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                const TruongHoc15TaiKhoanThuocTruong(
+                                  initialRole: 'teacher',
+                                ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _CountCard(
+                      count: school.studentCount,
+                      label: 'Học sinh',
+                      onTap: () {
+                        SchoolDraft.selectedSchool = school;
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                const TruongHoc15TaiKhoanThuocTruong(
+                                  initialRole: 'student',
+                                ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.all(16),
+              margin: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border.all(color: const Color(0xFF174D94)),
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Thông tin trường',
+                    style: TextStyle(
+                      color: schoolPrimaryColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  _InfoField(label: 'Mã trường', value: school.id),
+                  _InfoField(
+                    label: 'Địa chỉ',
+                    value: school.address.isEmpty
+                        ? 'Chưa có dữ liệu'
+                        : school.address,
+                  ),
+                  _InfoField(
+                    label: 'Email liên hệ',
+                    value: school.email.isEmpty
+                        ? 'Chưa có dữ liệu'
+                        : school.email,
+                  ),
+                  _InfoField(
+                    label: 'Số điện thoại',
+                    value: school.phoneNumber.isEmpty
+                        ? 'Chưa có dữ liệu'
+                        : school.phoneNumber,
+                    last: true,
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 22),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        SchoolDraft.beginEdit(school);
+                        _open(const TruongHoc10ChinhSua());
+                      },
+                      child: const Text('Chỉnh sửa'),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFB10E0E),
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () => _open(const TruongHoc18XacNhanTamKhoa()),
+                      child: Text(school.isActive ? 'Khóa trường' : 'Mở khóa'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 22),
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFFB10E0E),
+                  side: const BorderSide(color: Color(0xFFB10E0E)),
+                ),
+                onPressed: () => _open(const TruongHoc13XacNhanXoa()),
+                icon: const Icon(Icons.delete_outline),
+                label: const Text('Xóa trường'),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
+}
 
-  List<Widget> _buildInfoFields() {
-    const fields = [
-      ['Mã trường', 'NDU-001'],
-      ['Tỉnh / TP', 'Hà Nội'],
-      ['Địa chỉ', 'Số 1 Đường Láng, Quận Đống Đa'],
-      ['Email liên hệ', 'thptnguyendu@edu.vn'],
-      ['Số điện thoại', '0123456789'],
-    ];
+class _StatusBadge extends StatelessWidget {
+  const _StatusBadge({required this.school});
+  final SchoolRecord school;
 
-    return [
-      for (var index = 0; index < fields.length; index++) ...[
-        Container(
-          margin: const EdgeInsets.only(bottom: 3, left: 15),
-          child: Text(
-            fields[index][0],
-            style: TextStyle(color: Color(0xFF6B7280), fontSize: 12),
-          ),
+  @override
+  Widget build(BuildContext context) {
+    final active = school.isActive;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: active ? const Color(0xFFD4E8D1) : const Color(0xFFF8D7D3),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        school.statusLabel,
+        style: TextStyle(
+          color: active ? const Color(0xFF168763) : const Color(0xFFC0392B),
+          fontWeight: FontWeight.bold,
+          fontSize: 11,
         ),
-        Container(
-          margin: EdgeInsets.only(
-            bottom: index == fields.length - 1 ? 0 : 13,
-            left: 15,
-          ),
-          child: Text(
-            fields[index][1],
-            style: TextStyle(color: Color(0xFF000000), fontSize: 14),
-          ),
+      ),
+    );
+  }
+}
+
+class _CountCard extends StatelessWidget {
+  const _CountCard({
+    required this.count,
+    required this.label,
+    required this.onTap,
+  });
+
+  final int count;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: const Color(0xFF174D94)),
+          borderRadius: BorderRadius.circular(15),
         ),
-      ],
-    ];
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '$count',
+              style: const TextStyle(
+                color: schoolPrimaryColor,
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              label,
+              style: const TextStyle(
+                color: Color(0xFF144497),
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _InfoField extends StatelessWidget {
+  const _InfoField({
+    required this.label,
+    required this.value,
+    this.last = false,
+  });
+
+  final String label;
+  final String value;
+  final bool last;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: last ? 0 : 13),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: const TextStyle(color: Color(0xFF6B7280))),
+          const SizedBox(height: 3),
+          Text(value),
+        ],
+      ),
+    );
   }
 }

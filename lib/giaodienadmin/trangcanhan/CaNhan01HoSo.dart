@@ -1,190 +1,140 @@
 import 'package:flutter/material.dart';
-import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart';
-import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardMenuMoRong.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlydanhmuc/DanhMuc01TongQuan.dart';
-import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe01TongQuan.dart';
+import 'package:ungdungonthi/giaodienadmin/admin_content_data.dart';
+import 'package:ungdungonthi/giaodienadmin/admin_content_widgets.dart';
 import 'package:ungdungonthi/giaodienadmin/trangcanhan/CaNhan02ChinhSuaThongTin.dart';
 import 'package:ungdungonthi/giaodienadmin/trangcanhan/CaNhan03DoiMatKhau.dart';
 import 'package:ungdungonthi/giaodienadmin/trangcanhan/CaNhan04XacNhanDangXuat.dart';
 import 'package:ungdungonthi/giaodienadmin/trangcanhan/CaNhan05NhatKyHoatDong.dart';
 
-const _navy = Color(0xFF072C56);
-const _base = 'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/';
-const _blue = Color(0xFF144497);
-const _title = Color(0xFF0E4974);
-const _sub = Color(0xFF6796C6);
-const _muted = Color(0xFF7A9BB0);
-const _bg = Color(0xFFF0F4F8);
-const _white = Colors.white;
-
-Widget _img(String file, double size) => SizedBox(
-      width: size,
-      height: size,
-      child: Image.network('$_base$file', fit: BoxFit.fill),
-    );
-
-const _menuItems = [
-  'Thông tin cá nhân',
-  'Đổi mật khẩu',
-  'Nhật ký hoạt động',
-  'Cài đặt thông báo',
-];
-
-
-
 class CaNhan01HoSo extends StatefulWidget {
   const CaNhan01HoSo({super.key});
 
   @override
-  CaNhan01HoSoState createState() => CaNhan01HoSoState();
+  State<CaNhan01HoSo> createState() => _CaNhan01HoSoState();
 }
 
-class CaNhan01HoSoState extends State<CaNhan01HoSo> {
+class _CaNhan01HoSoState extends State<CaNhan01HoSo> {
+  late Future<AdminProfile> _profile;
+
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF6F4F0),
-      body: SafeArea(
-        child: Column(
+  void initState() {
+    super.initState();
+    _reload();
+  }
+
+  void _reload() => _profile = AdminContentRepository.profile();
+
+  Future<void> _open(Widget page) async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+    if (mounted) setState(_reload);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: adminBackground,
+    appBar: AppBar(
+      backgroundColor: adminBackground,
+      title: const Text('Cá nhân'),
+    ),
+    body: FutureBuilder<AdminProfile>(
+      future: _profile,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return adminLoading();
+        }
+        if (snapshot.hasError) {
+          return adminLoadError(
+            'Không tải được hồ sơ: ${snapshot.error}',
+            () => setState(_reload),
+          );
+        }
+        final profile = snapshot.data!;
+        return ListView(
+          padding: const EdgeInsets.all(15),
           children: [
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.only(top: 36, bottom: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _header(),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 15),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _profile(),
-                          ..._menuItems.map((label) => _menuButton(label)),
-                          _logoutButton(),
-                        ],
-                      ),
-                    ),
-                  ],
+            const SizedBox(height: 10),
+            CircleAvatar(
+              radius: 42,
+              backgroundColor: const Color(0xFFD9F0F4),
+              child: Text(
+                profile.fullName.trim().isEmpty
+                    ? '?'
+                    : profile.fullName.trim().substring(0, 1).toUpperCase(),
+                style: const TextStyle(
+                  color: adminNavy,
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _header() => Padding(
-        padding: const EdgeInsets.fromLTRB(27, 0, 20, 13),
-        child: Row(children: [
-          IconButton(onPressed: (){Navigator.push(context, MaterialPageRoute(builder: (context) => const DashboardIPhone13145()));}, icon: Icon(Icons.arrow_back)),
-          const SizedBox(width: 18),
-          const Expanded(
-            child: Text(
-              'Cá nhân',
-              style: TextStyle(color: _navy, fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-          ),
-        ]),
-      );
-
-  Widget _profile() => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Column(
-          children: [
-            ElevatedButton(
-              onPressed: () {
-                print('Pressed');
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFD9F0F4),
-                foregroundColor: const Color(0xFF0E4974),
-                elevation: 0,
-                shape: const CircleBorder(),
-                fixedSize: const Size(80, 80),
-                padding: EdgeInsets.zero,
-                textStyle: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-              ),
-              child: const Text('QT'),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Quản Trị',
-              style: TextStyle(color: _navy, fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Quản trị viên hệ thống • quantri@oncuoi.vn',
+            const SizedBox(height: 10),
+            Text(
+              profile.fullName.isEmpty ? 'Chưa cập nhật tên' : profile.fullName,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Color(0xFF4A5B6B), fontSize: 12),
+              style: const TextStyle(
+                color: adminNavy,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              [profile.roleLabel, profile.email]
+                  .where((value) => value.isNotEmpty)
+                  .join(' • '),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Color(0xFF4A5B6B), fontSize: 12),
+            ),
+            if (profile.schoolName.isNotEmpty)
+              Text(
+                profile.schoolName,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Color(0xFF4A5B6B), fontSize: 12),
+              ),
+            const SizedBox(height: 22),
+            _menu(
+              context,
+              'Thông tin cá nhân',
+              Icons.person_outline,
+              () => _open(const CaNhan02ChinhSuaThongTin()),
+            ),
+            _menu(
+              context,
+              'Đổi mật khẩu',
+              Icons.lock_outline,
+              () => _open(const CaNhan03DoiMatKhau()),
+            ),
+            _menu(
+              context,
+              'Nhật ký hoạt động',
+              Icons.history,
+              () => _open(const CaNhan05NhatKyHoatDong()),
+            ),
+            _menu(
+              context,
+              'Đăng xuất',
+              Icons.logout,
+              () => _open(const CaNhan04XacNhanDangXuat()),
+              color: const Color(0xFFC0392B),
             ),
           ],
-        ),
-      );
-
-  ButtonStyle get _rowStyle => ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
-        foregroundColor: _navy,
-        elevation: 0,
-        padding: const EdgeInsets.all(15),
-        textStyle: const TextStyle(fontSize: 15),
-        side: const BorderSide(color: Colors.black),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      );
-
-  Widget _menuButton(String label) => Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: ElevatedButton(
-          onPressed: () {
-            if(label == 'Thông tin cá nhân')
-            {
-              _openPage(const CaNhan02ChinhSuaThongTin());
-            }
-            else if(label == 'Đổi mật khẩu')
-            {
-              _openPage(const CaNhan03DoiMatKhau());
-            }
-            else if(label == 'Nhật ký hoạt động')
-            {
-              _openPage(const CaNhan05NhatKyHoatDong());
-            }
-            else if(label == 'Cài đặt thông báo')
-            {
-              
-            }
-            
-          },
-          style: _rowStyle,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Flexible(child: Text(label)),
-              const Text('›', style: TextStyle(color: Color(0xFF0A3694), fontSize: 22)),
-            ],
-          ),
-        ),
-      );
-
-  Widget _logoutButton() => Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: ElevatedButton(
-          onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const CaNhan04XacNhanDangXuat()))
-            ;
-          },
-          style: _rowStyle.copyWith(
-            foregroundColor: const WidgetStatePropertyAll(Color(0xFFC0392B)),
-          ),
-          child: const Align(alignment: Alignment.centerLeft, child: Text('Đăng xuất')),
-        ),
-      );
-
-  void _openPage(Widget page) 
-  {
-  Navigator.push(
-    context,
-    MaterialPageRoute(builder: (_) => page),
+        );
+      },
+    ),
   );
-  } 
+
+  Widget _menu(
+    BuildContext context,
+    String title,
+    IconData icon,
+    VoidCallback onTap, {
+    Color color = adminNavy,
+  }) => Card(
+    color: Colors.white,
+    child: ListTile(
+      leading: Icon(icon, color: color),
+      title: Text(title, style: TextStyle(color: color)),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
+    ),
+  );
 }

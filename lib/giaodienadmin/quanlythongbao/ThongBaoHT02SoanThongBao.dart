@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT03ChonTruongNhan.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlythongbao/thongbao_draft.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlythongbao/thongbao_widgets.dart';
 
 class ThongBaoHT02SoanThongBao extends StatefulWidget {
   const ThongBaoHT02SoanThongBao({super.key});
@@ -9,338 +11,280 @@ class ThongBaoHT02SoanThongBao extends StatefulWidget {
 }
 
 class ThongBaoHT02SoanThongBaoState extends State<ThongBaoHT02SoanThongBao> {
-  String textField1 = '';
+  static const _roles = <String, String>{
+    'STUDENT': 'Học sinh',
+    'TEACHER': 'Giáo viên',
+    'HEAD_OF_SUBJECT': 'Trưởng bộ môn',
+    'ADMIN': 'Quản trị viên',
+  };
 
-  Widget _buildRecipientChip(
-    String label, {
-    bool selected = false,
-    required bool hasRightMargin,
-  }) {
-    return InkWell(
-      onTap: () {
-        print('Pressed');
-      },
-      child: IntrinsicWidth(
-        child: IntrinsicHeight(
-          child: Container(
-            decoration: BoxDecoration(
-              border: selected
-                  ? null
-                  : Border.all(color: Color(0xFF000000), width: 1),
-              borderRadius: BorderRadius.circular(16),
-              color: selected ? Color(0xFF0D99FF) : Color(0xFFFFFFFF),
-            ),
-            padding: EdgeInsets.only(
-              top: selected ? 7 : 8,
-              bottom: selected ? 7 : 8,
-              left: selected ? 14 : 15,
-              right: selected ? 14 : 15,
-            ),
-            margin: hasRightMargin ? const EdgeInsets.only(right: 8) : null,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: TextStyle(
-                    color: selected ? Color(0xFFFFFFFF) : Color(0xFF072C56),
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
+  final _titleCtl = TextEditingController(text: ThongBaoDraft.title);
+  final _contentCtl = TextEditingController(text: ThongBaoDraft.content);
+
+  @override
+  void dispose() {
+    _titleCtl.dispose();
+    _contentCtl.dispose();
+    super.dispose();
+  }
+
+  // Nhãn + nội dung của một ô trong form
+  Widget _field(String label, Widget child) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(
+              label,
+              style: const TextStyle(color: kNavy, fontSize: 13),
             ),
           ),
-        ),
+          child,
+        ],
       ),
     );
   }
 
-  Widget _buildLabeledField(String label, List<Widget> fieldContents) {
-    return IntrinsicHeight(
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        width: double.infinity,
+  // Khung viền đen bo tròn
+  Widget _box({required Widget child, EdgeInsetsGeometry? padding}) {
+    return Container(
+      width: double.infinity,
+      padding: padding,
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.black, width: 1),
+        borderRadius: BorderRadius.circular(12),
+        color: Colors.white,
+      ),
+      child: child,
+    );
+  }
+
+  Widget _select(String value) {
+    return _box(
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            value,
+            style: const TextStyle(color: Colors.black, fontSize: 14),
+          ),
+          const Text(
+            '▾',
+            style: TextStyle(color: Color(0xFF757575), fontSize: 14),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _formatDateTime(DateTime value) {
+    String twoDigits(int number) => number.toString().padLeft(2, '0');
+    return '${twoDigits(value.day)}/${twoDigits(value.month)}/${value.year} '
+        '${twoDigits(value.hour)}:${twoDigits(value.minute)}';
+  }
+
+  Future<void> _selectSendTime() async {
+    final now = DateTime.now();
+    final current = ThongBaoDraft.scheduledAt;
+    final selectedMode = await showModalBottomSheet<bool>(
+      context: context,
+      builder: (context) => SafeArea(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              margin: const EdgeInsets.only(bottom: 6),
-              child: Text(
-                label,
-                style: TextStyle(color: Color(0xFF072C56), fontSize: 13),
-              ),
+            ListTile(
+              leading: const Icon(Icons.send),
+              title: const Text('Gửi ngay'),
+              onTap: () => Navigator.pop(context, false),
             ),
-            ...fieldContents,
+            ListTile(
+              leading: const Icon(Icons.schedule),
+              title: const Text('Chọn ngày và giờ gửi'),
+              onTap: () => Navigator.pop(context, true),
+            ),
           ],
         ),
       ),
     );
-  }
+    if (!mounted || selectedMode == null) return;
+    if (!selectedMode) {
+      setState(() => ThongBaoDraft.scheduledAt = null);
+      return;
+    }
 
-  Widget _buildSelectionControl(String value) {
-    return IntrinsicHeight(
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: Color(0xFF000000), width: 1),
-          borderRadius: BorderRadius.circular(12),
-          color: Color(0xFFFFFFFF),
-        ),
-        padding: const EdgeInsets.only(
-          top: 13,
-          bottom: 13,
-          left: 15,
-          right: 15,
-        ),
-        width: double.infinity,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              value,
-              style: TextStyle(color: Color(0xFF000000), fontSize: 14),
-            ),
-            Text("▾", style: TextStyle(color: Color(0xFF757575), fontSize: 14)),
-          ],
-        ),
-      ),
+    final initial = current != null && current.isAfter(now)
+        ? current
+        : now.add(const Duration(hours: 1));
+    final date = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: DateTime(now.year, now.month, now.day),
+      lastDate: DateTime(now.year + 5),
     );
+    if (!mounted || date == null) return;
+
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(initial),
+    );
+    if (!mounted || time == null) return;
+
+    final scheduledAt = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
+    if (!scheduledAt.isAfter(DateTime.now())) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Thời gian gửi phải ở trong tương lai.')),
+      );
+      return;
+    }
+    setState(() => ThongBaoDraft.scheduledAt = scheduledAt);
   }
 
-  Widget _buildTitleField() {
-    return _buildLabeledField("Tiêu đề", [
-      IntrinsicHeight(
-        child: Container(
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            border: Border.all(color: Color(0xFF000000), width: 1),
-            borderRadius: BorderRadius.circular(12),
-            color: Color(0xFFFFFFFF),
-          ),
-          width: double.infinity,
-          child: TextField(
-            style: TextStyle(color: Color(0xFF000000), fontSize: 14),
-            onChanged: (value) {
-              setState(() {
-                textField1 = value;
-              });
-            },
-            decoration: InputDecoration(
-              hintText: "Nhập tiêu đề thông báo",
-              isDense: true,
-              contentPadding: const EdgeInsets.only(
-                top: 13,
-                bottom: 13,
-                left: 15,
-                right: 15,
-              ),
-              border: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              filled: false,
-            ),
-          ),
-        ),
-      ),
-    ]);
+  void _toggleRole(String? roleName) {
+    setState(() {
+      if (roleName == null) {
+        ThongBaoDraft.recipientRoleNames = null;
+        return;
+      }
+
+      final selected = ThongBaoDraft.recipientRoleNames;
+      if (selected == null || selected.isEmpty) {
+        ThongBaoDraft.recipientRoleNames = [roleName];
+      } else {
+        final next = List<String>.from(selected);
+        if (next.contains(roleName)) {
+          next.remove(roleName);
+        } else {
+          next.add(roleName);
+        }
+        ThongBaoDraft.recipientRoleNames =
+            next.isEmpty || next.length == _roles.length ? null : next;
+      }
+    });
   }
 
-  Widget _buildContentField() {
-    return _buildLabeledField("Nội dung", [
-      IntrinsicHeight(
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: Color(0xFF000000), width: 1),
-            borderRadius: BorderRadius.circular(12),
-            color: Color(0xFFFFFFFF),
-          ),
-          padding: const EdgeInsets.only(top: 12, left: 15),
-          width: double.infinity,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                margin: const EdgeInsets.only(bottom: 81),
-                child: Text(
-                  "Nhập nội dung gửi tới người dùng...",
-                  style: TextStyle(color: Color(0xFF000000), fontSize: 14),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ]);
-  }
-
-  Widget _buildRecipientField() {
-    return _buildLabeledField("Đối tượng nhận", [
-      IntrinsicHeight(
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 6),
-          width: double.infinity,
-          child: Row(
-            children: [
-              _buildRecipientChip(
-                'Tất cả',
-                selected: true,
-                hasRightMargin: true,
-              ),
-              _buildRecipientChip('Học sinh', hasRightMargin: true),
-              _buildRecipientChip('Giáo viên', hasRightMargin: false),
-            ],
-          ),
-        ),
-      ),
-      IntrinsicHeight(
-        child: Container(
-          width: double.infinity,
-          child: Row(
-            children: [
-              _buildRecipientChip('Trưởng bộ môn', hasRightMargin: true),
-              _buildRecipientChip('Quản trị viên', hasRightMargin: false),
-            ],
-          ),
-        ),
-      ),
-    ]);
-  }
-
-  void _openRecipientSelection() {
+  void _openSchoolSelection() {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => const ThongBaoHT03ChonTruongNhan(),
       ),
-    );
+    ).then((_) => setState(() {})); // cập nhật lại tên trường đã chọn
   }
 
-  Widget _buildSchoolScopeField() {
-    return _buildLabeledField("Phạm vi trường", [
-      InkWell(
-        onTap: _openRecipientSelection,
-        child: _buildSelectionControl("Tất cả 24 trường"),
-      ),
-    ]);
-  }
-
-  Widget _buildScheduleField() {
-    return _buildLabeledField("Thời gian gửi", [
-      _buildSelectionControl("Gửi ngay"),
-    ]);
-  }
-
-  Widget _buildReviewButton() {
-    return InkWell(
-      onTap: _openRecipientSelection,
-      child: IntrinsicHeight(
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(15),
-            color: Color(0xFF0D99FF),
-          ),
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          width: double.infinity,
-          child: Column(
-            children: [
-              Text(
-                "Xem lại và gửi",
-                style: TextStyle(
-                  color: Color(0xFFFFFFFF),
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildForm() {
-    return IntrinsicHeight(
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 48, left: 15, right: 15),
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildTitleField(),
-            _buildContentField(),
-            _buildRecipientField(),
-            _buildSchoolScopeField(),
-            _buildScheduleField(),
-            _buildReviewButton(),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPageHeader() {
-    return IntrinsicWidth(
-      child: IntrinsicHeight(
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 13, left: 27),
-          child: Row(
-            children: [
-              InkWell(
-                onTap: () {
-                  Navigator.maybePop(context);
-                },
-                child: Container(
-                  margin: const EdgeInsets.only(right: 18),
-                  width: 35,
-                  height: 35,
-                  child: Image.network(
-                    "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/qpezhw8e_expires_30_days.png",
-                    fit: BoxFit.fill,
-                  ),
-                ),
-              ),
-              Text(
-                "Soạn thông báo",
-                style: TextStyle(
-                  color: Color(0xFF072C56),
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+  void _review() {
+    if (ThongBaoDraft.title.trim().isEmpty ||
+        ThongBaoDraft.content.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Vui lòng nhập tiêu đề và nội dung')),
+      );
+      return;
+    }
+    _openSchoolSelection();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Container(
-          constraints: const BoxConstraints.expand(),
-          color: Color(0xFFFFFFFF),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: IntrinsicHeight(
-                  child: Container(
-                    color: Color(0xFFF6F4F0),
-                    width: double.infinity,
-                    height: double.infinity,
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.only(top: 36),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [_buildPageHeader(), _buildForm()],
-                      ),
+    return ThongBaoPage(
+      title: 'Soạn thông báo',
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(15, 0, 15, 48),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _field(
+              'Tiêu đề',
+              _box(
+                child: TextField(
+                  controller: _titleCtl,
+                  style: const TextStyle(color: Colors.black, fontSize: 14),
+                  onChanged: (v) => ThongBaoDraft.title = v,
+                  decoration: const InputDecoration(
+                    hintText: 'Nhập tiêu đề thông báo',
+                    isDense: true,
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 15,
+                      vertical: 13,
                     ),
+                    border: InputBorder.none,
+                    focusedBorder: InputBorder.none,
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+            _field(
+              'Nội dung',
+              _box(
+                padding: const EdgeInsets.only(top: 12, left: 15),
+                child: TextField(
+                  controller: _contentCtl,
+                  minLines: 4,
+                  maxLines: 8,
+                  style: const TextStyle(color: Colors.black, fontSize: 14),
+                  onChanged: (v) => ThongBaoDraft.content = v,
+                  decoration: const InputDecoration(
+                    hintText: 'Nhập nội dung gửi tới người dùng...',
+                    isDense: true,
+                    contentPadding: EdgeInsets.only(right: 15, bottom: 12),
+                    border: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                  ),
+                ),
+              ),
+            ),
+            _field(
+              'Đối tượng nhận',
+              Wrap(
+                runSpacing: 6,
+                children: [
+                  ThongBaoChip(
+                    label: 'Tất cả',
+                    selected: ThongBaoDraft.recipientRoleNames == null,
+                    onTap: () => _toggleRole(null),
+                  ),
+                  ..._roles.entries.map(
+                    (role) => ThongBaoChip(
+                      label: role.value,
+                      selected:
+                          ThongBaoDraft.recipientRoleNames?.contains(
+                            role.key,
+                          ) ??
+                          false,
+                      onTap: () => _toggleRole(role.key),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            _field(
+              'Phạm vi trường',
+              InkWell(
+                onTap: _openSchoolSelection,
+                child: _select(ThongBaoDraft.schoolName),
+              ),
+            ),
+            _field(
+              'Thời gian gửi',
+              InkWell(
+                onTap: _selectSendTime,
+                child: _select(
+                  ThongBaoDraft.scheduledAt == null
+                      ? 'Gửi ngay'
+                      : _formatDateTime(ThongBaoDraft.scheduledAt!),
+                ),
+              ),
+            ),
+            ThongBaoButton(text: 'Xem lại và gửi', onTap: _review),
+          ],
         ),
       ),
     );
