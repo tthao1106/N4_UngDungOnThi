@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/api/api_service.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT02SoanThongBao.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT06ChiTietThongBao.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlythongbao/thongbao_draft.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlythongbao/thongbao_widgets.dart';
 
 class ThongBaoHT01DanhSachDaGui extends StatefulWidget {
   const ThongBaoHT01DanhSachDaGui({super.key});
@@ -10,314 +13,189 @@ class ThongBaoHT01DanhSachDaGui extends StatefulWidget {
 }
 
 class ThongBaoHT01DanhSachDaGuiState extends State<ThongBaoHT01DanhSachDaGui> {
-  String _selectedFilter = 'Tất cả';
+  static const _filters = ['Tất cả', 'Đã gửi', 'Lên lịch', 'Nháp'];
+  String _filter = 'Tất cả';
+  late Future<List<Map<String, dynamic>>> _future;
 
-  Widget _buildFilterChip(
-    String label, {
-    required bool showBorder,
-    required bool hasRightMargin,
-  }) {
-    final selected = _selectedFilter == label;
-    return InkWell(
-      onTap: () => setState(() => _selectedFilter = label),
-      child: IntrinsicWidth(
-        child: IntrinsicHeight(
-          child: Container(
-            decoration: BoxDecoration(
-              border: showBorder
-                  ? Border.all(color: Color(0xFF000000), width: 1)
-                  : null,
-              borderRadius: BorderRadius.circular(16),
-              color: selected ? Color(0xFF0D99FF) : Color(0xFFFFFFFF),
+  @override
+  void initState() {
+    super.initState();
+    _future = _load();
+  }
+
+  // GET /api/Admin/notifications
+  Future<List<Map<String, dynamic>>> _load() async {
+    final data = await ApiService.get('/api/Admin/notifications') as List;
+    return data.cast<Map<String, dynamic>>();
+  }
+
+  void _reload() => setState(() => _future = _load());
+
+  // API không có cột "trạng thái" nên suy ra từ ngày gửi.
+  String _statusOf(Map<String, dynamic> n) {
+    if (n['isScheduled'] == true) return 'Lên lịch';
+    final sent = n['sentDate'];
+    if (sent == null) return 'Nháp';
+    return DateTime.parse(sent).isAfter(DateTime.now().toUtc())
+        ? 'Lên lịch'
+        : 'Đã gửi';
+  }
+
+  String _fmt(String? iso) {
+    if (iso == null) return 'chưa gửi';
+    final d = DateTime.parse(iso).toLocal();
+    String t(int v) => v.toString().padLeft(2, '0');
+    return '${t(d.day)}/${t(d.month)}/${d.year} ${t(d.hour)}:${t(d.minute)}';
+  }
+
+  Widget _card(Map<String, dynamic> n) {
+    final status = _statusOf(n);
+    final (bg, fg) = switch (status) {
+      'Đã gửi' => (const Color(0xFFD4E8D1), const Color(0xFF168763)),
+      'Lên lịch' => (const Color(0xFFFDF7D6), const Color(0xFF9A6B00)),
+      _ => (const Color(0xFFEEF1F7), const Color(0xFF4A5B6B)),
+    };
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.black, width: 1),
+        borderRadius: BorderRadius.circular(10),
+        color: Colors.white,
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: () {
+          ThongBaoDraft.selectedId = n['notificationId'];
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const ThongBaoHT06ChiTietThongBao(),
             ),
-            padding: EdgeInsets.only(
-              top: showBorder ? 8 : 7,
-              bottom: showBorder ? 8 : 7,
-              left: showBorder ? 15 : 14,
-              right: showBorder ? 15 : 14,
-            ),
-            margin: hasRightMargin ? const EdgeInsets.only(right: 8) : null,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: TextStyle(
-                    color: selected ? Color(0xFFFFFFFF) : Color(0xFF072C56),
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
+          );
+        },
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(15, 13, 15, 13),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      n['title'] ?? '',
+                      style: const TextStyle(
+                        color: Colors.black,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
-                ),
-              ],
-            ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      color: bg,
+                    ),
+                    child: Text(
+                      status,
+                      style: TextStyle(
+                        color: fg,
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '${n['createdBy'] ?? ''} • ${n['recipientCount'] ?? 0} người nhận • ${_fmt(n['sentDate'])}',
+                style: const TextStyle(color: kGrey, fontSize: 12),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 
-  Widget _buildNotificationCard({
-    required String title,
-    required String status,
-    required String metadata,
-    required bool hasBottomMargin,
-  }) {
-    final statusBackground = switch (status) {
-      'Đã gửi' => Color(0xFFD4E8D1),
-      'Lên lịch' => Color(0xFFFDF7D6),
-      _ => Color(0xFFEEF1F7),
-    };
-    final statusColor = switch (status) {
-      'Đã gửi' => Color(0xFF168763),
-      'Lên lịch' => Color(0xFF9A6B00),
-      _ => Color(0xFF4A5B6B),
-    };
-
-    return IntrinsicHeight(
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: Color(0xFF000000), width: 1),
-          borderRadius: BorderRadius.circular(10),
-          color: Color(0xFFFFFFFF),
-        ),
-        padding: const EdgeInsets.only(top: 13, bottom: 13, right: 15),
-        margin: hasBottomMargin ? const EdgeInsets.only(bottom: 12) : null,
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            IntrinsicHeight(
-              child: Container(
-                margin: const EdgeInsets.only(bottom: 6, left: 15),
-                width: double.infinity,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const ThongBaoHT06ChiTietThongBao(),
-                          ),
-                        );
-                      },
-                      child: Text(
-                        title,
-                        style: TextStyle(
-                          color: Color(0xFF000000),
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    IntrinsicWidth(
-                      child: IntrinsicHeight(
-                        child: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            color: statusBackground,
-                          ),
-                          padding: const EdgeInsets.only(
-                            top: 4,
-                            bottom: 4,
-                            left: 10,
-                            right: 10,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                status,
-                                style: TextStyle(
-                                  color: statusColor,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+  Widget _list() {
+    return FutureBuilder<List<Map<String, dynamic>>>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.connectionState == ConnectionState.waiting) {
+          return const Padding(
+            padding: EdgeInsets.all(32),
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (snap.hasError) {
+          return Column(
+            children: [
+              Text('Không tải được thông báo: ${snap.error}'),
+              const SizedBox(height: 8),
+              ElevatedButton(onPressed: _reload, child: const Text('Thử lại')),
+            ],
+          );
+        }
+        final items = snap.data!
+            .where((n) => _filter == 'Tất cả' || _statusOf(n) == _filter)
+            .toList();
+        if (items.isEmpty) {
+          return const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(
+              child: Text('Không có thông báo nào trong danh sách này.'),
             ),
-            Container(
-              margin: const EdgeInsets.only(left: 15),
-              child: Text(
-                metadata,
-                style: TextStyle(color: Color(0xFF4A5B6B), fontSize: 12),
-              ),
-            ),
-          ],
-        ),
-      ),
+          );
+        }
+        return Column(children: items.map(_card).toList());
+      },
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ThongBaoPage(
+      title: 'Thông báo hệ thống',
       floatingActionButton: FloatingActionButton(
         key: const ValueKey('system-notifications-compose'),
-        backgroundColor: const Color(0xFF0D99FF),
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const ThongBaoHT02SoanThongBao(),
-            ),
-          );
-        },
+        backgroundColor: kBlue,
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const ThongBaoHT02SoanThongBao(),
+          ),
+        ).then((_) => _reload()),
         child: const Icon(Icons.add, color: Colors.white, size: 32),
       ),
-      body: SafeArea(
-        child: Container(
-          constraints: const BoxConstraints.expand(),
-          color: Color(0xFFFFFFFF),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: IntrinsicHeight(
-                  child: Container(
-                    color: Color(0xFFF6F4F0),
-                    width: double.infinity,
-                    height: double.infinity,
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.only(top: 36),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          IntrinsicWidth(
-                            child: IntrinsicHeight(
-                              child: Container(
-                                margin: const EdgeInsets.only(
-                                  bottom: 13,
-                                  left: 27,
-                                ),
-                                child: Row(
-                                  children: [
-                                    InkWell(
-                                      key: const ValueKey(
-                                        'system-notifications-back',
-                                      ),
-                                      onTap: () => Navigator.maybePop(context),
-                                      child: Container(
-                                        margin: const EdgeInsets.only(
-                                          right: 18,
-                                        ),
-                                        width: 35,
-                                        height: 35,
-                                        child: Image.network(
-                                          "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/dde9mljh_expires_30_days.png",
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                    ),
-                                    Text(
-                                      "Thông báo hệ thống",
-                                      style: TextStyle(
-                                        color: Color(0xFF072C56),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          IntrinsicHeight(
-                            child: Container(
-                              margin: const EdgeInsets.only(
-                                bottom: 16,
-                                left: 15,
-                                right: 15,
-                              ),
-                              width: double.infinity,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  IntrinsicHeight(
-                                    child: Container(
-                                      margin: const EdgeInsets.only(bottom: 12),
-                                      width: double.infinity,
-                                      child: Row(
-                                        children: [
-                                          _buildFilterChip(
-                                            'Tất cả',
-                                            showBorder: false,
-                                            hasRightMargin: true,
-                                          ),
-                                          _buildFilterChip(
-                                            'Đã gửi',
-                                            showBorder: true,
-                                            hasRightMargin: true,
-                                          ),
-                                          _buildFilterChip(
-                                            'Lên lịch',
-                                            showBorder: true,
-                                            hasRightMargin: true,
-                                          ),
-                                          _buildFilterChip(
-                                            'Nháp',
-                                            showBorder: true,
-                                            hasRightMargin: false,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  if (_selectedFilter == 'Tất cả' ||
-                                      _selectedFilter == 'Đã gửi')
-                                    _buildNotificationCard(
-                                      title: 'Bảo trì hệ thống đêm 15/09',
-                                      status: 'Đã gửi',
-                                      metadata:
-                                          'Tất cả người dùng • 10/09/2026 08:00',
-                                      hasBottomMargin: true,
-                                    ),
-                                  if (_selectedFilter == 'Tất cả' ||
-                                      _selectedFilter == 'Đã gửi')
-                                    _buildNotificationCard(
-                                      title: 'Mở bộ đề thi thử THPT 2026',
-                                      status: 'Đã gửi',
-                                      metadata: 'Học sinh • 08/09/2026 19:30',
-                                      hasBottomMargin: true,
-                                    ),
-                                  if (_selectedFilter == 'Tất cả' ||
-                                      _selectedFilter == 'Lên lịch')
-                                    _buildNotificationCard(
-                                      title: 'Cập nhật quy trình duyệt câu hỏi',
-                                      status: 'Lên lịch',
-                                      metadata:
-                                          'Giáo viên, Trưởng bộ môn • 20/09/2026 07:00',
-                                      hasBottomMargin: true,
-                                    ),
-                                  if (_selectedFilter == 'Tất cả' ||
-                                      _selectedFilter == 'Nháp')
-                                    _buildNotificationCard(
-                                      title: 'Nhắc hoàn thiện hồ sơ trường',
-                                      status: 'Nháp',
-                                      metadata: 'Quản trị viên • chưa gửi',
-                                      hasBottomMargin: false,
-                                    ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(15, 0, 15, 80),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: _filters
+                    .map(
+                      (f) => ThongBaoChip(
+                        label: f,
+                        selected: _filter == f,
+                        onTap: () => setState(() => _filter = f),
                       ),
-                    ),
-                  ),
-                ),
+                    )
+                    .toList(),
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 12),
+            _list(),
+          ],
         ),
       ),
     );

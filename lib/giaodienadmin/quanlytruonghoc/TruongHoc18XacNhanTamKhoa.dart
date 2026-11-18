@@ -1,147 +1,104 @@
 import 'package:flutter/material.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc09ChiTietTruong.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc19TamKhoaThanhCong.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/school_data.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/school_widgets.dart';
+
 class TruongHoc18XacNhanTamKhoa extends StatefulWidget {
-	const TruongHoc18XacNhanTamKhoa({super.key});
-	@override
-	TruongHoc18XacNhanTamKhoaState createState() => TruongHoc18XacNhanTamKhoaState();
+  const TruongHoc18XacNhanTamKhoa({super.key});
+
+  @override
+  State<TruongHoc18XacNhanTamKhoa> createState() =>
+      _TruongHoc18XacNhanTamKhoaState();
 }
-class TruongHoc18XacNhanTamKhoaState extends State<TruongHoc18XacNhanTamKhoa> {
-	@override
-	Widget build(BuildContext context) {
-		return Scaffold(
-			body: SafeArea(
-				child: Container(
-					constraints: const BoxConstraints.expand(),
-					color: Color(0xFFFFFFFF),
-					child: Column(
-						crossAxisAlignment: CrossAxisAlignment.start,
-						children: [
-							Expanded(
-								child: IntrinsicHeight(
-									child: Container(
-										color: Color(0xFFF6F4F0),
-										width: double.infinity,
-										height: double.infinity,
-										child: SingleChildScrollView(
-											child: Column(
-												crossAxisAlignment: CrossAxisAlignment.start,
-												children: [
-													IntrinsicHeight(
-														child: Container(
-															color: Color(0x70000000),
-															padding: const EdgeInsets.only( top: 310, bottom: 310, left: 30, right: 30),
-															width: double.infinity,
-															child: Column(
-																crossAxisAlignment: CrossAxisAlignment.start,
-																children: [
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				borderRadius: BorderRadius.circular(15),
-																				color: Color(0xFFFFFFFF),
-																			),
-																			padding: const EdgeInsets.symmetric(vertical: 21),
-																			width: double.infinity,
-																			child: Column(
-																				children: [
-																					Container(
-																						margin: const EdgeInsets.only( bottom: 12),
-																						child: Text(
-																							"Tạm khóa trường?",
-																							style: TextStyle(
-																								color: Color(0xFF072C56),
-																								fontSize: 17,
-																								fontWeight: FontWeight.bold,
-																							),
-																						),
-																					),
-																					Container(
-																						margin: const EdgeInsets.only( bottom: 12, left: 23, right: 23),
-																						width: double.infinity,
-																						child: Text(
-																							"Giáo viên và học sinh của trường sẽ không thể đăng nhập cho đến khi trường được mở khóa.",
-																							style: TextStyle(
-																								color: Color(0xFF4A5B6B),
-																								fontSize: 13,
-																							),
-																							textAlign: TextAlign.center,
-																						),
-																					),
-																					InkWell(
-																						onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc19TamKhoaThanhCong()),); },
-																						child: IntrinsicHeight(
-																							child: Container(
-																								decoration: BoxDecoration(
-																									borderRadius: BorderRadius.circular(15),
-																									color: Color(0xFFC0392B),
-																								),
-																								padding: const EdgeInsets.symmetric(vertical: 14),
-																								margin: const EdgeInsets.only( bottom: 12, left: 20, right: 20),
-																								width: double.infinity,
-																								child: Column(
-																									children: [
-																										Text(
-																											"Tạm khóa trường",
-																											style: TextStyle(
-																												color: Color(0xFFFFFFFF),
-																												fontSize: 15,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					InkWell(
-																						onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc09ChiTietTruong()),); },
-																						child: IntrinsicHeight(
-																							child: Container(
-																								decoration: BoxDecoration(
-																									border: Border.all(
-																										color: Color(0xFF000000),
-																										width: 1,
-																									),
-																									borderRadius: BorderRadius.circular(15),
-																									color: Color(0xFFFFFFFF),
-																								),
-																								padding: const EdgeInsets.symmetric(vertical: 14),
-																								margin: const EdgeInsets.symmetric(horizontal: 20),
-																								width: double.infinity,
-																								child: Column(
-																									children: [
-																										Text(
-																											"Hủy",
-																											style: TextStyle(
-																												color: Color(0xFF072C56),
-																												fontSize: 15,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																]
-															),
-														),
-													),
-												],
-											)
-										),
-									),
-								),
-							),
-						],
-					),
-				),
-			),
-		);
-	}
+
+class _TruongHoc18XacNhanTamKhoaState extends State<TruongHoc18XacNhanTamKhoa> {
+  bool _saving = false;
+
+  Future<void> _changeStatus() async {
+    final school = SchoolDraft.selectedSchool;
+    if (school == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Không tìm thấy trường cần cập nhật.')),
+      );
+      return;
+    }
+
+    final activate = !school.isActive;
+    setState(() => _saving = true);
+    try {
+      if (activate) {
+        await SchoolRepository.updateSchool(school.id, {
+          'schoolName': school.name,
+          'address': school.address,
+          'email': school.email,
+          'phoneNumber': school.phoneNumber,
+          'status': 1,
+        });
+      } else {
+        await SchoolRepository.deactivateSchool(school);
+      }
+      if (!mounted) return;
+      SchoolDraft.lastStatusMessage = activate
+          ? 'Đã mở khóa trường ${school.name}.'
+          : 'Đã khóa trường ${school.name}.';
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const TruongHoc19TamKhoaThanhCong()),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Không thể cập nhật trạng thái: $error')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final school = SchoolDraft.selectedSchool;
+    final activate = school != null && !school.isActive;
+    final action = activate ? 'mở khóa' : 'khóa';
+    return Scaffold(
+      backgroundColor: schoolPageBackground,
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(28),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  activate ? Icons.lock_open : Icons.lock_outline,
+                  size: 96,
+                  color: const Color(0xFF0A2E7B),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Bạn có chắc chắn muốn $action trường ${school?.name ?? ''}?',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xFF0A2E7B),
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: _saving ? null : _changeStatus,
+                  child: _saving
+                      ? const CircularProgressIndicator()
+                      : Text(activate ? 'Mở khóa trường' : 'Khóa trường'),
+                ),
+                TextButton(
+                  onPressed: _saving ? null : () => Navigator.pop(context),
+                  child: const Text('Hủy'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -1,431 +1,339 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/admin_content_data.dart';
+import 'package:ungdungonthi/giaodienadmin/admin_content_widgets.dart';
 import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi07LocTheoLoaiDungSai.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi08TimKiemCauHoi.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/AdminQuestionDetailPage.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi10ChonLoaiCauHoi.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi14ChiTietCauHoiNhieuLuaChon.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi23ChiTietCauHoiDungSai.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi24ChiTietCauHoiTraLoiNgan.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi27ImportCauHoiTuExcel.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi17NguVanChonLoaiCauHoi.dart';
 
 class CauHoi06DanhSachCauHoi extends StatefulWidget {
   const CauHoi06DanhSachCauHoi({super.key});
 
   @override
-  CauHoi06DanhSachCauHoiState createState() => CauHoi06DanhSachCauHoiState();
+  State<CauHoi06DanhSachCauHoi> createState() => _CauHoi06DanhSachCauHoiState();
 }
 
-class CauHoi06DanhSachCauHoiState extends State<CauHoi06DanhSachCauHoi> {
-  String _selectedType = 'Tất cả';
+class _CauHoi06DanhSachCauHoiState extends State<CauHoi06DanhSachCauHoi> {
+  late Future<List<AdminQuestion>> _questions;
+  final _searchController = TextEditingController();
+  String _query = '';
+  String _difficulty = 'Tất cả';
+  String _questionType = 'Tất cả';
+  AdminTopic? get _topic => AdminContentDraft.topic;
+  String get _subjectName =>
+      AdminContentDraft.subject?.name ?? _topic?.subjectName ?? '';
+  bool get _isLiterature =>
+      _subjectName.toLowerCase().contains('ngữ văn') ||
+      _subjectName.toLowerCase() == 'văn';
 
-  final List<_QuestionItem> _questions = const [
-    _QuestionItem(
-      type: 'Nhiều lựa chọn',
-      id: '#Q-0152',
-      title:
-          'Cho hàm số y = x³ - 3x² + 2. Hàm số đồng biến trên khoảng nào dưới đây?',
-      updatedAt: 'Cập nhật 01/10/2026',
-      color: Color(0xFFF8EDED),
-      badgeColor: Color(0xFFDBE6FB),
-      badgeTextColor: Color(0xFF144497),
-    ),
-    _QuestionItem(
-      type: 'Đúng sai',
-      id: '#Q-0148',
-      title:
-          'Cho hàm số f(x) = x³ - 3x. Xét tính đúng sai của các mệnh đề sau.',
-      updatedAt: 'Cập nhật 28/09/2026',
-      color: Color(0xFFDFF0DC),
-      badgeColor: Color(0xFFD4E8D1),
-      badgeTextColor: Color(0xFF168763),
-    ),
-    _QuestionItem(
-      type: 'Trả lời ngắn',
-      id: '#Q-0143',
-      title:
-          'Có bao nhiêu giá trị nguyên của m để hàm số y = x⁴ - 2mx² + 1 có ba điểm cực trị?',
-      updatedAt: 'Cập nhật 25/09/2026',
-      color: Color(0xFFFDF7D6),
-      badgeColor: Color(0xFFFDE8CF),
-      badgeTextColor: Color(0xFFB45309),
-    ),
-    _QuestionItem(
-      type: 'Nhiều lựa chọn',
-      id: '#Q-0139',
-      title:
-          'Đường tiệm cận ngang của đồ thị hàm số y = (2x + 1)/(x - 1) là đường thẳng nào?',
-      updatedAt: 'Cập nhật 22/09/2026',
-      color: Color(0xFFF6E4F6),
-      badgeColor: Color(0xFFDBE6FB),
-      badgeTextColor: Color(0xFF144497),
-    ),
-    _QuestionItem(
-      type: 'Đúng sai',
-      id: '#Q-0126',
-      title:
-          'Cho hàm số y = (x - 1)/(x + 2). Xét tính đúng sai của các mệnh đề sau.',
-      updatedAt: 'Cập nhật 18/09/2026',
-      color: Color(0xFFEEF1F7),
-      badgeColor: Color(0xFFD4E8D1),
-      badgeTextColor: Color(0xFF168763),
-    ),
+  List<String> get _questionTypes => _isLiterature
+      ? const ['Đọc hiểu', 'Viết', 'Chưa phân loại']
+      : const ['Nhiều lựa chọn', 'Đúng sai', 'Trả lời ngắn', 'Chưa phân loại'];
+
+  static const _difficulties = [
+    'Nhận biết',
+    'Thông hiểu',
+    'Vận dụng',
+    'Vận dụng cao',
   ];
 
-  void _back() {
-    Navigator.maybePop(context);
+  @override
+  void initState() {
+    super.initState();
+    _reload();
+  }
+
+  void _reload({String? preferredQuestionId}) {
+    _questions = AdminContentRepository.questions(
+      topicId: _topic?.id,
+      subjectId: _topic == null ? AdminContentDraft.subject?.id : null,
+    );
+    if (preferredQuestionId != null) {
+      _questions = _questions.then((questions) {
+        final index = questions.indexWhere(
+          (question) => question.id == preferredQuestionId,
+        );
+        if (index > 0) {
+          questions.insert(0, questions.removeAt(index));
+        }
+        return questions;
+      });
+    }
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xFF0D99FF),
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const CauHoi10ChonLoaiCauHoi(),
-            ),
-          );
-        },
-        child: const Icon(Icons.add, color: Colors.white, size: 32),
-      ),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: const AdminClassicBottomNavigation(
-          currentIndex: 1,
-          allowActiveTap: true,
-        ),
-      ),
-      body: SafeArea(
-        bottom: false,
-        child: Container(
-          constraints: const BoxConstraints.expand(),
-          color: const Color(0xFFF6F4F0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.only(top: 36, left: 15, right: 15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _Header(title: 'Danh sách câu hỏi', onBack: _back),
-                      const Padding(
-                        padding: EdgeInsets.only(left: 12, bottom: 12),
-                        child: Text(
-                          'Toán > Hàm số và đồ thị > Vận dụng',
-                          style: TextStyle(
-                            color: Color(0xFF144497),
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      _SearchBox(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const CauHoi08TimKiemCauHoi(),
-                            ),
-                          );
-                        },
-                      ),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: TextButton.icon(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      const CauHoi27ImportCauHoiTuExcel(),
-                                ),
-                              );
-                            },
-                          icon: const Icon(Icons.upload_file),
-                          label: const Text('Import từ Excel'),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 15),
-                        child: Row(
-                          children: [
-                            _FilterChipButton(
-                              'Tất cả',
-                              selected: _selectedType == 'Tất cả',
-                              onTap: () =>
-                                  setState(() => _selectedType = 'Tất cả'),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: _FilterChipButton(
-                                'Nhiều lựa chọn',
-                                selected: _selectedType == 'Nhiều lựa chọn',
-                                onTap: () => setState(
-                                  () => _selectedType = 'Nhiều lựa chọn',
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            _FilterChipButton(
-                              'Đúng sai',
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const CauHoi07LocTheoLoaiDungSai(),
-                                  ),
-                                );
-                              },
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: _FilterChipButton(
-                                'Trả lời ngắn',
-                                selected: _selectedType == 'Trả lời ngắn',
-                                onTap: () => setState(
-                                  () => _selectedType = 'Trả lời ngắn',
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      ..._questions
-                          .where(
-                            (question) =>
-                                _selectedType == 'Tất cả' ||
-                                question.type == _selectedType,
-                          )
-                          .map(_questionButton),
-                      const SizedBox(height: 82),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
-  Widget _questionButton(_QuestionItem question) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(10),
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => switch (question.type) {
-              'Nhiều lựa chọn' =>
-                const CauHoi14ChiTietCauHoiNhieuLuaChon(),
-              'Đúng sai' => const CauHoi23ChiTietCauHoiDungSai(),
-              'Trả lời ngắn' => const CauHoi24ChiTietCauHoiTraLoiNgan(),
-              _ => throw StateError(
-                  'Unsupported question type: ${question.type}',
-                ),
-            },
-          ),
-        );
-      },
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.black),
-          borderRadius: BorderRadius.circular(10),
-          color: question.color,
-        ),
-        padding: const EdgeInsets.only(top: 8, bottom: 8, left: 12, right: 12),
-        margin: const EdgeInsets.only(bottom: 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+  Future<void> _addQuestion() async {
+    AdminContentDraft.question = null;
+    final questionId = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => _isLiterature
+            ? const CauHoi17NguVanChonLoaiCauHoi()
+            : const CauHoi10ChonLoaiCauHoi(),
+      ),
+    );
+    if (questionId != null && mounted) {
+      _searchController.clear();
+      setState(() {
+        _query = '';
+        _difficulty = 'Tất cả';
+        _questionType = 'Tất cả';
+        _reload(preferredQuestionId: questionId);
+      });
+    }
+  }
+
+  Future<void> _showFilters() async {
+    var difficulty = _difficulty;
+    var type = _questionType;
+    final result = await showModalBottomSheet<Map<String, String>>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setSheetState) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    color: question.badgeColor,
+                const Text(
+                  'Lọc câu hỏi',
+                  style: TextStyle(
+                    color: adminNavy,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
                   ),
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4,
-                    horizontal: 10,
-                  ),
-                  child: Text(
-                    question.type,
-                    style: TextStyle(
-                      color: question.badgeTextColor,
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
+                ),
+                const SizedBox(height: 18),
+                const Text(
+                  'Dạng câu hỏi',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final option in ['Tất cả', ..._questionTypes])
+                      ChoiceChip(
+                        label: Text(option),
+                        selected: type == option,
+                        onSelected: (_) => setSheetState(() => type = option),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                const Text(
+                  'Độ khó',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final option in ['Tất cả', ..._difficulties])
+                      ChoiceChip(
+                        label: Text(option),
+                        selected: difficulty == option,
+                        onSelected: (_) =>
+                            setSheetState(() => difficulty = option),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('Hủy'),
+                      ),
                     ),
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  question.id,
-                  style: const TextStyle(
-                    color: Color(0xFF6B7280),
-                    fontSize: 11,
-                  ),
-                ),
-                const SizedBox(width: 4),
-                const Icon(
-                  Icons.chevron_right,
-                  color: Color(0xFF0A3694),
-                  size: 20,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: () => Navigator.pop(context, {
+                          'difficulty': difficulty,
+                          'type': type,
+                        }),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: adminBlue,
+                        ),
+                        child: const Text('Áp dụng'),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-            const SizedBox(height: 8),
-            Text(question.title, style: const TextStyle(fontSize: 13)),
-            const SizedBox(height: 8),
-            Text(
-              question.updatedAt,
-              style: const TextStyle(color: Color(0xFF6B7280), fontSize: 11),
-            ),
-          ],
+          ),
         ),
       ),
     );
+    if (result != null && mounted) {
+      setState(() {
+        _difficulty = result['difficulty']!;
+        _questionType = result['type']!;
+      });
+    }
   }
-}
 
-class _Header extends StatelessWidget {
-  const _Header({required this.title, required this.onBack});
-
-  final String title;
-  final VoidCallback onBack;
+  Future<void> _openQuestion(AdminQuestion question) async {
+    AdminContentDraft.question = question;
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(builder: (_) => const AdminQuestionDetailPage()),
+    );
+    if (mounted) setState(_reload);
+  }
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 3, bottom: 17),
-      child: Row(
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: adminBackground,
+    floatingActionButton: FloatingActionButton(
+      backgroundColor: adminBlue,
+      onPressed: _addQuestion,
+      child: const Icon(Icons.add, color: Colors.white, size: 32),
+    ),
+    bottomNavigationBar: const SafeArea(
+      top: false,
+      child: AdminClassicBottomNavigation(
+        currentIndex: 1,
+        allowActiveTap: true,
+      ),
+    ),
+    body: SafeArea(
+      bottom: false,
+      child: Column(
         children: [
-          InkWell(
-            borderRadius: BorderRadius.circular(18),
-            onTap: onBack,
-            child: const SizedBox(
-              width: 35,
-              height: 35,
-              child: Icon(
-                Icons.arrow_back_ios_new,
-                color: Color(0xFF072C56),
-                size: 24,
-              ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(15, 36, 15, 12),
+            child: Column(
+              children: [
+                adminPageHeader(context, 'Danh sách câu hỏi'),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 10, left: 12),
+                    child: Text(
+                      [AdminContentDraft.subject?.name, _topic?.name]
+                          .whereType<String>()
+                          .where((s) => s.isNotEmpty)
+                          .join(' > '),
+                      style: const TextStyle(
+                        color: Color(0xFF144497),
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+                TextField(
+                  controller: _searchController,
+                  onChanged: (value) => setState(() => _query = value),
+                  decoration: InputDecoration(
+                    hintText: 'Tìm kiếm câu hỏi...',
+                    prefixIcon: const Icon(Icons.search),
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    onPressed: _showFilters,
+                    icon: const Icon(Icons.filter_list),
+                    label: Text('Lọc câu hỏi • $_questionType • $_difficulty'),
+                    style: OutlinedButton.styleFrom(foregroundColor: adminBlue),
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(width: 18),
-          Text(
-            title,
-            style: const TextStyle(
-              color: Color(0xFF072C56),
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+          Expanded(
+            child: FutureBuilder<List<AdminQuestion>>(
+              future: _questions,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState != ConnectionState.done) {
+                  return adminLoading();
+                }
+                if (snapshot.hasError) {
+                  return adminLoadError(
+                    'Không tải được câu hỏi: ${snapshot.error}',
+                    () => setState(_reload),
+                  );
+                }
+                final all = snapshot.data ?? const <AdminQuestion>[];
+                final query = _query.trim().toLowerCase();
+                final visible = all.where((question) {
+                  final matchesQuery = question.content.toLowerCase().contains(
+                    query,
+                  );
+                  final matchesDifficulty =
+                      _difficulty == 'Tất cả' ||
+                      question.difficulty == _difficulty;
+                  final matchesType =
+                      _questionType == 'Tất cả' ||
+                      question.questionType == _questionType;
+                  return matchesQuery && matchesDifficulty && matchesType;
+                }).toList();
+                if (all.isEmpty) {
+                  return adminEmpty('Chưa có câu hỏi nào trong phạm vi này.');
+                }
+                if (visible.isEmpty) {
+                  return adminEmpty('Không tìm thấy câu hỏi phù hợp.');
+                }
+                return RefreshIndicator(
+                  onRefresh: () async => setState(_reload),
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(15, 0, 15, 88),
+                    children: [
+                      for (final question in visible)
+                        Card(
+                          color: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            side: const BorderSide(color: Colors.black),
+                          ),
+                          child: ListTile(
+                            title: AdminMathText(
+                              question.content,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: adminNavy,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            subtitle: Text(
+                              '${question.questionType} • '
+                              '${question.difficulty.isEmpty ? 'Chưa phân loại' : question.difficulty}'
+                              ' • ${question.answers.length} đáp án',
+                            ),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () => _openQuestion(question),
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
             ),
           ),
         ],
       ),
-    );
-  }
-}
-
-class _SearchBox extends StatelessWidget {
-  const _SearchBox({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(15),
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: const Color(0x80000000)),
-          borderRadius: BorderRadius.circular(15),
-          color: Colors.white,
-        ),
-        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 15),
-        margin: const EdgeInsets.only(bottom: 10),
-        child: const Row(
-          children: [
-            Icon(Icons.search, color: Color(0xFF6B7280), size: 25),
-            SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                'Tìm kiếm câu hỏi...',
-                style: TextStyle(
-                  color: Color(0xFF6B7280),
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _FilterChipButton extends StatelessWidget {
-  const _FilterChipButton(this.label, {this.selected = false, this.onTap});
-
-  final String label;
-  final bool selected;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(14),
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          border: selected ? null : Border.all(color: const Color(0xFF174D94)),
-          borderRadius: BorderRadius.circular(14),
-          color: selected ? const Color(0xFF144497) : Colors.white,
-        ),
-        padding: EdgeInsets.symmetric(
-          vertical: selected ? 6 : 7,
-          horizontal: selected ? 12 : 13,
-        ),
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: selected ? Colors.white : const Color(0xFF072C56),
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _QuestionItem {
-  const _QuestionItem({
-    required this.type,
-    required this.id,
-    required this.title,
-    required this.updatedAt,
-    required this.color,
-    required this.badgeColor,
-    required this.badgeTextColor,
-  });
-
-  final String type;
-  final String id;
-  final String title;
-  final String updatedAt;
-  final Color color;
-  final Color badgeColor;
-  final Color badgeTextColor;
+    ),
+  );
 }

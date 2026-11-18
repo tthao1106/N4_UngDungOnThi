@@ -1,141 +1,58 @@
 import 'package:flutter/material.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc01DanhSach.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc05ThemTruongThongTinCoBan.dart';
-class TruongHoc14XoaThanhCong extends StatefulWidget {
-	const TruongHoc14XoaThanhCong({super.key});
-	@override
-	TruongHoc14XoaThanhCongState createState() => TruongHoc14XoaThanhCongState();
-}
-class TruongHoc14XoaThanhCongState extends State<TruongHoc14XoaThanhCong> {
-	@override
-	Widget build(BuildContext context) {
-		return Scaffold(
-			body: SafeArea(
-				child: Container(
-					constraints: const BoxConstraints.expand(),
-					color: Color(0xFFFFFFFF),
-					child: Column(
-						crossAxisAlignment: CrossAxisAlignment.start,
-						children: [
-							Expanded(
-								child: IntrinsicHeight(
-									child: Container(
-										color: Color(0xFFF6F4F0),
-										width: double.infinity,
-										height: double.infinity,
-										child: SingleChildScrollView(
-											child: Column(
-												crossAxisAlignment: CrossAxisAlignment.start,
-												children: [
-													IntrinsicHeight(
-														child: Container(
-															padding: const EdgeInsets.only( top: 141),
-															width: double.infinity,
-															child: Column(
-																children: [
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 4),
-																		width: 130,
-																		height: 130,
-																		child: Image.network(
-																			"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/5dvw2gdr_expires_30_days.png",
-																			fit: BoxFit.fill,
-																		)
-																	),
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 13),
-																		child: Text(
-																			"Xóa trường học thành công",
-																			style: TextStyle(
-																				color: Color(0xFF076823),
-																				fontSize: 22,
-																				fontWeight: FontWeight.bold,
-																			),
-																		),
-																	),
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 76),
-																		child: Text(
-																			"Trường học đã được xóa khỏi danh sách",
-																			style: TextStyle(
-																				color: Color(0xFF1F9436),
-																				fontSize: 16,
-																				fontWeight: FontWeight.bold,
-																			),
-																		),
-																	),
-																	InkWell(
-																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc01DanhSach()),); },
-																		child: IntrinsicWidth(
-																			child: IntrinsicHeight(
-																				child: Container(
-																					decoration: BoxDecoration(
-																						borderRadius: BorderRadius.circular(15),
-																						color: Color(0x82139036),
-																					),
-																					padding: const EdgeInsets.only( top: 13, bottom: 13, left: 52, right: 52),
-																					margin: const EdgeInsets.only( bottom: 29),
-																					child: Column(
-																						crossAxisAlignment: CrossAxisAlignment.start,
-																						children: [
-																							Text(
-																								"Quay lại danh sách",
-																								style: TextStyle(
-																									color: Color(0xFF000000),
-																									fontSize: 16,
-																								),
-																							),
-																						]
-																					),
-																				),
-																			),
-																		),
-																	),
-																	InkWell(
-																		onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const TruongHoc05ThemTruongThongTinCoBan()),); },
-																		child: IntrinsicWidth(
-																			child: IntrinsicHeight(
-																				child: Container(
-																					decoration: BoxDecoration(
-																						border: Border.all(
-																							color: Color(0xD9159C30),
-																							width: 1,
-																						),
-																						borderRadius: BorderRadius.circular(15),
-																						color: Color(0xFFFFFFFF),
-																					),
-																					padding: const EdgeInsets.only( top: 13, bottom: 13, left: 59, right: 59),
-																					margin: const EdgeInsets.only( bottom: 48),
-																					child: Column(
-																						crossAxisAlignment: CrossAxisAlignment.start,
-																						children: [
-																							Text(
-																								"Thêm trường mới",
-																								style: TextStyle(
-																									color: Color(0xFF000000),
-																									fontSize: 16,
-																								),
-																							),
-																						]
-																					),
-																				),
-																			),
-																		),
-																	),
-																]
-															),
-														),
-													),
-												],
-											)
-										),
-									),
-								),
-							),
-						],
-					),
-				),
-			),
-		);
-	}
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/school_data.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/school_widgets.dart';
+
+class TruongHoc14XoaThanhCong extends StatelessWidget {
+  const TruongHoc14XoaThanhCong({this.schoolDeleted = false, super.key});
+
+  final bool schoolDeleted;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: schoolPageBackground,
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(28),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.check_circle,
+                  size: 96,
+                  color: Color(0xFF168763),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  SchoolDraft.lastStatusMessage,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: schoolPrimaryColor,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: () {
+                    final navigator = Navigator.of(context);
+                    navigator.popUntil(
+                      (route) => route.settings.name == '/admin/school-detail',
+                    );
+                    if (schoolDeleted) navigator.pop(true);
+                  },
+                  child: Text(
+                    schoolDeleted
+                        ? 'Về danh sách trường'
+                        : 'Về chi tiết trường',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

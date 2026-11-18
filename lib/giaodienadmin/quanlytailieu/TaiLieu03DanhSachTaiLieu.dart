@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/admin_content_data.dart';
+import 'package:ungdungonthi/giaodienadmin/admin_content_widgets.dart';
 import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlytailieu/TaiLieu04ThemTaiLieu.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlytailieu/TaiLieu05ChiTietTaiLieu.dart';
@@ -7,175 +9,186 @@ class TaiLieu03DanhSachTaiLieu extends StatefulWidget {
   const TaiLieu03DanhSachTaiLieu({super.key});
 
   @override
-  TaiLieu03DanhSachTaiLieuState createState() => TaiLieu03DanhSachTaiLieuState();
+  State<TaiLieu03DanhSachTaiLieu> createState() =>
+      _TaiLieu03DanhSachTaiLieuState();
 }
 
-class TaiLieu03DanhSachTaiLieuState extends State<TaiLieu03DanhSachTaiLieu> {
-  String _selectedType = 'Tất cả';
+class _TaiLieu03DanhSachTaiLieuState extends State<TaiLieu03DanhSachTaiLieu> {
+  late Future<List<AdminMaterial>> _materials;
+  String _query = '';
+  String _type = 'Tất cả';
 
-  final List<_DocumentItem> _documents = const [
-    _DocumentItem('Tóm tắt lý thuyết hàm số', 'Lý thuyết • 12 trang • 05/09/2026', 'Hoạt động', Color(0xFFD4E8D1), Color(0xFF168763)),
-    _DocumentItem('Bảng công thức đạo hàm', 'Công thức • 2 trang • 05/09/2026', 'Hoạt động', Color(0xFFD4E8D1), Color(0xFF168763)),
-    _DocumentItem('Các dạng bài khảo sát hàm số', 'PDF • 24 trang • 02/09/2026', 'Hoạt động', Color(0xFFD4E8D1), Color(0xFF168763)),
-    _DocumentItem('Bài giảng tương giao đồ thị', 'Video • 18 phút • 28/08/2026', 'Đang ẩn', Color(0xFFEEF1F7), Color(0xFF4A5B6B)),
-    _DocumentItem('Mẹo xét tính đơn điệu nhanh', 'Lý thuyết • 4 trang • 20/08/2026', 'Hoạt động', Color(0xFFD4E8D1), Color(0xFF168763)),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _reload();
+  }
+
+  void _reload() => _materials = AdminContentRepository.materials();
+
+  Future<void> _openForm() async {
+    AdminContentDraft.material = null;
+    await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => const TaiLieu04ThemTaiLieu()),
+    );
+    if (mounted) setState(_reload);
+  }
+
+  Future<void> _openDetail(AdminMaterial material) async {
+    AdminContentDraft.material = material;
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(builder: (_) => const TaiLieu05ChiTietTaiLieu()),
+    );
+    if (mounted) setState(_reload);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: adminBackground,
       floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xFF0D99FF),
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const TaiLieu04ThemTaiLieu(),
-            ),
-          );
-        },
+        backgroundColor: adminBlue,
+        onPressed: _openForm,
         child: const Icon(Icons.add, color: Colors.white, size: 32),
       ),
-      bottomNavigationBar: SafeArea(
+      bottomNavigationBar: const SafeArea(
         top: false,
-        child: const AdminClassicBottomNavigation(
+        child: AdminClassicBottomNavigation(
           currentIndex: 1,
           allowActiveTap: true,
         ),
       ),
       body: SafeArea(
         bottom: false,
-        child: Container(
-          constraints: const BoxConstraints.expand(),
-          color: const Color(0xFFF6F4F0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.only(top: 36, left: 15, right: 15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(left: 12, bottom: 13),
-                        child: Row(
-                          children: [
-                            InkWell(
-                              borderRadius: BorderRadius.circular(18),
-                              onTap: () => Navigator.maybePop(context),
-                              child: const SizedBox(
-                                width: 35,
-                                height: 35,
-                                child: Icon(Icons.arrow_back_ios_new, color: Color(0xFF072C56), size: 24),
-                              ),
-                            ),
-                            const SizedBox(width: 18),
-                            Text(
-                              'Hàm số và đồ thị',
-                              style: TextStyle(
-                                color: Color(0xFF072C56),
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: Row(
-                          children: [
-                            _FilterChipButton(
-                              'Tất cả',
-                              selected: _selectedType == 'Tất cả',
-                              onTap: () => setState(() => _selectedType = 'Tất cả'),
-                            ),
-                            SizedBox(width: 8),
-                            Expanded(
-                              child: _FilterChipButton(
-                                'Lý thuyết',
-                                selected: _selectedType == 'Lý thuyết',
-                                onTap: () => setState(() => _selectedType = 'Lý thuyết'),
-                              ),
-                            ),
-                            SizedBox(width: 8),
-                            Expanded(
-                              child: _FilterChipButton(
-                                'Công thức',
-                                selected: _selectedType == 'Công thức',
-                                onTap: () => setState(() => _selectedType = 'Công thức'),
-                              ),
-                            ),
-                            SizedBox(width: 8),
-                            _FilterChipButton(
-                              'PDF',
-                              selected: _selectedType == 'PDF',
-                              onTap: () => setState(() => _selectedType = 'PDF'),
-                            ),
-                          ],
-                        ),
-                      ),
-                      ..._documents
-                          .where((document) =>
-                              _selectedType == 'Tất cả' || document.subtitle.startsWith(_selectedType))
-                          .map(_documentButton),
-                      const SizedBox(height: 207),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _documentButton(_DocumentItem document) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(10),
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const TaiLieu05ChiTietTaiLieu(),
-          ),
-        );
-      },
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.black),
-          borderRadius: BorderRadius.circular(10),
-          color: Colors.white,
-        ),
-        padding: const EdgeInsets.all(15),
-        margin: const EdgeInsets.only(bottom: 12),
-        child: Row(
+        child: Column(
           children: [
-            Expanded(
+            Padding(
+              padding: const EdgeInsets.fromLTRB(15, 36, 15, 12),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(document.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 3),
-                  Text(document.subtitle, style: const TextStyle(color: Color(0xFF4A5B6B), fontSize: 12)),
+                  adminPageHeader(context, 'Tài liệu chung', showBack: false),
+                  TextField(
+                    onChanged: (value) => setState(() => _query = value),
+                    decoration: InputDecoration(
+                      hintText: 'Tìm kiếm tài liệu...',
+                      prefixIcon: const Icon(Icons.search),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        for (final type in const [
+                          'Tất cả',
+                          'PDF',
+                          'Video',
+                          'Tài liệu',
+                        ])
+                          Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: ChoiceChip(
+                              label: Text(type),
+                              selected: _type == type,
+                              onSelected: (_) => setState(() => _type = type),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: document.badgeColor,
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 10),
-              child: Text(
-                document.status,
-                style: TextStyle(
-                  color: document.badgeTextColor,
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                ),
+            Expanded(
+              child: FutureBuilder<List<AdminMaterial>>(
+                future: _materials,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState != ConnectionState.done) {
+                    return adminLoading();
+                  }
+                  if (snapshot.hasError) {
+                    return adminLoadError(
+                      'Không tải được danh sách tài liệu: ${snapshot.error}',
+                      () => setState(_reload),
+                    );
+                  }
+                  final all = snapshot.data ?? const <AdminMaterial>[];
+                  final query = _query.trim().toLowerCase();
+                  final visible = all.where((material) {
+                    final matchesSearch =
+                        query.isEmpty ||
+                        material.name.toLowerCase().contains(query) ||
+                        material.description.toLowerCase().contains(query);
+                    final matchesType = switch (_type) {
+                      'PDF' => material.fileType == 'PDF',
+                      'Video' => material.fileType == 'Video',
+                      'Tài liệu' =>
+                        material.fileType != 'PDF' &&
+                            material.fileType != 'Video',
+                      _ => true,
+                    };
+                    return matchesSearch && matchesType;
+                  }).toList();
+                  if (all.isEmpty) return adminEmpty('Chưa có tài liệu nào.');
+                  if (visible.isEmpty) {
+                    return adminEmpty('Không tìm thấy tài liệu phù hợp.');
+                  }
+                  return RefreshIndicator(
+                    onRefresh: () async => setState(_reload),
+                    child: ListView.builder(
+                      padding: const EdgeInsets.fromLTRB(15, 4, 15, 90),
+                      itemCount: visible.length,
+                      itemBuilder: (context, index) {
+                        final material = visible[index];
+                        return Card(
+                          color: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            side: const BorderSide(color: Colors.black),
+                          ),
+                          child: ListTile(
+                            onTap: () => _openDetail(material),
+                            leading: CircleAvatar(
+                              backgroundColor: const Color(0xFFD9F0F4),
+                              child: Icon(
+                                material.fileType == 'PDF'
+                                    ? Icons.picture_as_pdf_outlined
+                                    : material.fileType == 'Video'
+                                    ? Icons.play_circle_outline
+                                    : Icons.description_outlined,
+                                color: adminNavy,
+                              ),
+                            ),
+                            title: Text(
+                              material.name,
+                              style: const TextStyle(
+                                color: adminNavy,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            subtitle: Text(
+                              '${material.fileType} • ${formatAdminDate(material.updatedDate)}\n'
+                              '${material.scopeType == 'SCHOOL' ? material.schoolName : 'Tài liệu chung'}',
+                            ),
+                            isThreeLine: true,
+                            trailing: const Icon(
+                              Icons.chevron_right,
+                              color: Color(0xFF0A3694),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
               ),
             ),
           ],
@@ -183,47 +196,4 @@ class TaiLieu03DanhSachTaiLieuState extends State<TaiLieu03DanhSachTaiLieu> {
       ),
     );
   }
-}
-
-class _FilterChipButton extends StatelessWidget {
-  const _FilterChipButton(this.label, {this.selected = false, required this.onTap});
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(16),
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          border: selected ? null : Border.all(color: Colors.black),
-          borderRadius: BorderRadius.circular(16),
-          color: selected ? const Color(0xFF0D99FF) : Colors.white,
-        ),
-        padding: EdgeInsets.symmetric(vertical: selected ? 7 : 8, horizontal: selected ? 14 : 15),
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: selected ? Colors.white : const Color(0xFF072C56),
-            fontSize: 13,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _DocumentItem {
-  const _DocumentItem(this.title, this.subtitle, this.status, this.badgeColor, this.badgeTextColor);
-
-  final String title;
-  final String subtitle;
-  final String status;
-  final Color badgeColor;
-  final Color badgeTextColor;
 }

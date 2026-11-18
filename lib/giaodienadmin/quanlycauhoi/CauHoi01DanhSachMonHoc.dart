@@ -1,394 +1,154 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/admin_content_data.dart';
+import 'package:ungdungonthi/giaodienadmin/admin_content_widgets.dart';
 import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi02DanhSachChuyenDe.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi34NguVanDanhSachChuyenDe.dart';
 
 class CauHoi01DanhSachMonHoc extends StatefulWidget {
   const CauHoi01DanhSachMonHoc({super.key});
+
   @override
-  CauHoi01DanhSachMonHocState createState() => CauHoi01DanhSachMonHocState();
+  State<CauHoi01DanhSachMonHoc> createState() => _CauHoi01DanhSachMonHocState();
 }
 
-class CauHoi01DanhSachMonHocState extends State<CauHoi01DanhSachMonHoc> {
-  String textField1 = '';
-  final List<_SubjectItem> _subjects = const [
-    _SubjectItem(
-      'T',
-      'Toán',
-      '3.200 câu hỏi • 7 chuyên đề',
-      Color(0xFFF8EDED),
-      'qfap1tlt',
-      'u1opy049',
-      122,
-    ),
-    _SubjectItem(
-      'V',
-      'Ngữ văn',
-      '1.400 câu hỏi • 4 chuyên đề',
-      Color(0xFFDFF0DC),
-      'pqpoxiy1',
-      '9t2c0o1w',
-      95,
-      isLiterature: true,
-    ),
-    _SubjectItem(
-      'A',
-      'Tiếng Anh',
-      '2.800 câu hỏi • 6 chuyên đề',
-      Color(0xFFFDF7D6),
-      'wyqpy3ei',
-      'jfc5jlt6',
-      81,
-    ),
-    _SubjectItem(
-      'L',
-      'Vật lý',
-      '2.100 câu hỏi • 7 chuyên đề',
-      Color(0xFFF6E4F6),
-      '4kxwxxht',
-      'a5oss0v3',
-      113,
-      letterPadding: 18,
-    ),
-    _SubjectItem(
-      'H',
-      'Hóa học',
-      '2.300 câu hỏi • 6 chuyên đề',
-      Color(0xFFEEF1F7),
-      '7f6ou7p5',
-      'yqszcmam',
-      98,
-    ),
-    _SubjectItem(
-      'S',
-      'Sinh học',
-      '1.900 câu hỏi • 6 chuyên đề',
-      Color(0xFFDFF0DC),
-      'lzrkbo5p',
-      'r3rjn0k4',
-      92,
-    ),
-    _SubjectItem(
-      'Sử',
-      'Lịch sử',
-      '1.500 câu hỏi • 5 chuyên đề',
-      Color(0xFFFDF7D6),
-      'x0e5fetp',
-      'qfxnrj71',
-      101,
-      letterPadding: 12,
-    ),
-  ];
+class _CauHoi01DanhSachMonHocState extends State<CauHoi01DanhSachMonHoc> {
+  late Future<List<AdminSubject>> _subjects;
+  String _query = '';
+
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Container(
-          constraints: const BoxConstraints.expand(),
-          color: Color(0xFFFFFFFF),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: IntrinsicHeight(
-                  child: Container(
-                    color: Color(0xFFF6F4F0),
-                    width: double.infinity,
-                    height: double.infinity,
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.only(top: 36),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          IntrinsicWidth(
-                            child: IntrinsicHeight(
-                              child: Container(
-                                margin: const EdgeInsets.only(
-                                  bottom: 17,
-                                  left: 27,
-                                ),
-                                child: Row(
-                                  children: [
-                                    InkWell(
-                                      key: const ValueKey(
-                                        'admin-back-questions',
-                                      ),
-                                      borderRadius: BorderRadius.circular(18),
-                                      onTap: () => Navigator.maybePop(context),
-                                      child: Container(
-                                        margin: const EdgeInsets.only(
-                                          right: 18,
-                                        ),
-                                        width: 35,
-                                        height: 35,
-                                        child: Image.network(
-                                          "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/xd5cb15m_expires_30_days.png",
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                    ),
-                                    Text(
-                                      "Quản lý câu hỏi",
-                                      style: TextStyle(
-                                        color: Color(0xFF072C56),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          Container(
-                            margin: const EdgeInsets.only(bottom: 12, left: 27),
+  void initState() {
+    super.initState();
+    _reload();
+  }
+
+  void _reload() => _subjects = AdminContentRepository.subjects();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: adminBackground,
+    bottomNavigationBar: const SafeArea(
+      top: false,
+      child: AdminClassicBottomNavigation(
+        currentIndex: 1,
+        allowActiveTap: true,
+      ),
+    ),
+    body: SafeArea(
+      bottom: false,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(15, 36, 15, 12),
+            child: Column(
+              children: [
+                adminPageHeader(context, 'Quản lý câu hỏi', showBack: false),
+                TextField(
+                  onChanged: (value) => setState(() => _query = value),
+                  decoration: InputDecoration(
+                    hintText: 'Tìm kiếm môn học...',
+                    prefixIcon: const Icon(Icons.search),
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: FutureBuilder<List<AdminSubject>>(
+              future: _subjects,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState != ConnectionState.done) {
+                  return adminLoading();
+                }
+                if (snapshot.hasError) {
+                  return adminLoadError(
+                    'Không tải được danh sách môn học: ${snapshot.error}',
+                    () => setState(_reload),
+                  );
+                }
+                final subjects = snapshot.data ?? const <AdminSubject>[];
+                final query = _query.trim().toLowerCase();
+                final visible = subjects
+                    .where(
+                      (subject) => subject.name.toLowerCase().contains(query),
+                    )
+                    .toList();
+                if (subjects.isEmpty) return adminEmpty('Chưa có môn học nào.');
+                if (visible.isEmpty) {
+                  return adminEmpty('Không tìm thấy môn học phù hợp.');
+                }
+                return RefreshIndicator(
+                  onRefresh: () async => setState(_reload),
+                  child: ListView.builder(
+                    padding: const EdgeInsets.fromLTRB(15, 4, 15, 24),
+                    itemCount: visible.length,
+                    itemBuilder: (context, index) {
+                      final subject = visible[index];
+                      final colors = [
+                        const Color(0xFFF8EDED),
+                        const Color(0xFFDFF0DC),
+                        const Color(0xFFFDF7D6),
+                        const Color(0xFFF6E4F6),
+                        const Color(0xFFEEF1F7),
+                      ];
+                      return Card(
+                        color: colors[index % colors.length],
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          side: const BorderSide(color: Colors.black),
+                        ),
+                        child: ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: Colors.white,
                             child: Text(
-                              "18.000 câu hỏi • 9 môn học",
-                              style: TextStyle(
-                                color: Color(0xFF144497),
-                                fontSize: 13,
+                              subject.name.isEmpty
+                                  ? '?'
+                                  : subject.name.substring(0, 1),
+                              style: const TextStyle(
+                                color: adminNavy,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                           ),
-                          IntrinsicHeight(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: Color(0x80000000),
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(15),
-                                color: Color(0xFFFFFFFF),
-                              ),
-                              margin: const EdgeInsets.only(
-                                bottom: 14,
-                                left: 16,
-                                right: 16,
-                              ),
-                              width: double.infinity,
-                              child: Row(
-                                children: [
-                                  Container(
-                                    margin: const EdgeInsets.only(
-                                      left: 15,
-                                      right: 8,
-                                    ),
-                                    width: 25,
-                                    height: 25,
-                                    child: Image.network(
-                                      "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/zav8rpz3_expires_30_days.png",
-                                      fit: BoxFit.fill,
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: IntrinsicHeight(
-                                      child: Container(
-                                        alignment: Alignment.center,
-                                        margin: const EdgeInsets.only(right: 4),
-                                        width: double.infinity,
-                                        child: TextField(
-                                          style: TextStyle(
-                                            color: Color(0xFF000000),
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                          onChanged: (value) {
-                                            setState(() {
-                                              textField1 = value;
-                                            });
-                                          },
-                                          decoration: InputDecoration(
-                                            hintText: "Tìm kiếm môn học...",
-                                            isDense: true,
-                                            contentPadding:
-                                                const EdgeInsets.symmetric(
-                                                  vertical: 11,
-                                                ),
-                                            border: InputBorder.none,
-                                            focusedBorder: InputBorder.none,
-                                            filled: false,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                          title: Text(
+                            subject.name,
+                            style: const TextStyle(
+                              color: adminNavy,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
-                          IntrinsicHeight(
-                            child: Container(
-                              margin: const EdgeInsets.only(
-                                bottom: 76,
-                                left: 15,
-                                right: 15,
-                              ),
-                              width: double.infinity,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  ..._subjects.map(
-                                    (subject) =>
-                                        _buildSubjectCard(context, subject),
-                                  ),
-                                ],
-                              ),
-                            ),
+                          subtitle: Text(
+                            '${subject.questionCount} câu hỏi • ${subject.topicCount} chuyên đề',
                           ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: const AdminClassicBottomNavigation(
-          currentIndex: 1,
-          allowActiveTap: true,
-        ),
-      ),
-    );
-  }
-}
-
-Widget _buildSubjectCard(BuildContext context, _SubjectItem subject) {
-  return IntrinsicHeight(
-    child: Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFF000000), width: 1),
-        borderRadius: BorderRadius.circular(10),
-        color: subject.color,
-      ),
-      padding: const EdgeInsets.only(top: 12, bottom: 12, left: 14, right: 14),
-      margin: const EdgeInsets.only(bottom: 8),
-      width: double.infinity,
-      child: Row(
-        children: [
-          IntrinsicWidth(
-            child: IntrinsicHeight(
-              child: Container(
-                padding: EdgeInsets.only(
-                  top: 13,
-                  bottom: 13,
-                  left: subject.letterPadding,
-                  right: subject.letterPadding,
-                ),
-                margin: const EdgeInsets.only(right: 12),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  image: DecorationImage(
-                    image: NetworkImage(
-                      'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/${subject.iconAsset}_expires_30_days.png',
-                    ),
-                    fit: BoxFit.fill,
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      subject.letter,
-                      style: const TextStyle(
-                        color: Color(0xFF072C56),
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          IntrinsicWidth(
-            child: IntrinsicHeight(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    margin: EdgeInsets.only(
-                      bottom: 8,
-                      right: subject.titleRightMargin,
-                    ),
-                    child: Text(
-                      subject.name,
-                      style: const TextStyle(
-                        color: Color(0xFF072C56),
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    subject.summary,
-                    style: const TextStyle(
-                      color: Color(0xFF000000),
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Expanded(
-            child: Container(width: double.infinity, child: const SizedBox()),
-          ),
-          Container(
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
-            width: 28,
-            height: 28,
-            child: InkWell(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => subject.isLiterature
-                        ? const CauHoi34NguVanDanhSachChuyenDe()
-                        : const CauHoi02DanhSachChuyenDe(),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () {
+                            AdminContentDraft.subject = subject;
+                            AdminContentDraft.topic = null;
+                            AdminContentDraft.difficulty = null;
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    const CauHoi02DanhSachChuyenDe(),
+                              ),
+                            ).then((_) {
+                              if (mounted) setState(_reload);
+                            });
+                          },
+                        ),
+                      );
+                    },
                   ),
                 );
               },
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.network(
-                  'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/${subject.arrowAsset}_expires_30_days.png',
-                  fit: BoxFit.fill,
-                ),
-              ),
             ),
           ),
         ],
       ),
     ),
   );
-}
-
-class _SubjectItem {
-  const _SubjectItem(
-    this.letter,
-    this.name,
-    this.summary,
-    this.color,
-    this.iconAsset,
-    this.arrowAsset,
-    this.titleRightMargin, {
-    this.letterPadding = 17,
-    this.isLiterature = false,
-  });
-
-  final String letter;
-  final String name;
-  final String summary;
-  final Color color;
-  final String iconAsset;
-  final String arrowAsset;
-  final double titleRightMargin;
-  final double letterPadding;
-  final bool isLiterature;
 }

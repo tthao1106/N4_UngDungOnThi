@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/api/api_service.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhap.dart';
-import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone13142.dart';
 class CaNhan04XacNhanDangXuat extends StatefulWidget {
 	const CaNhan04XacNhanDangXuat({super.key});
 	@override
@@ -70,7 +70,15 @@ class CaNhan04XacNhanDangXuatState extends State<CaNhan04XacNhanDangXuat> {
 																					),
 																					InkWell(
 																						onTap: () { 
-                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const DangNhap()));
+                                              ApiService.token = null;
+                                              ApiService.fullName = null;
+                                              ApiService.email = null;
+                                              ApiService.roleName = null;
+                                              Navigator.pushAndRemoveUntil(
+                                                context,
+                                                MaterialPageRoute(builder: (context) => const DangNhap()),
+                                                (_) => false,
+                                              );
                                              },
 																						child: IntrinsicHeight(
 																							child: Container(
