@@ -1,16 +1,12 @@
-
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'LichHocData.dart';
 
 class ThemLichHoc extends StatefulWidget {
   final DateTime? initialDate;
   final HocSchedule? schedule;
 
-  const ThemLichHoc({
-    super.key,
-    this.initialDate,
-    this.schedule,
-  });
+  const ThemLichHoc({super.key, this.initialDate, this.schedule});
 
   @override
   State<ThemLichHoc> createState() => ThemLichHocState();
@@ -36,10 +32,9 @@ class ThemLichHocState extends State<ThemLichHoc> {
 
   String subject = 'Toán';
   late DateTime selectedDate;
-  TimeOfDay startTime =
-      const TimeOfDay(hour: 8, minute: 30);
-  TimeOfDay endTime =
-      const TimeOfDay(hour: 10, minute: 0);
+  TimeOfDay startTime = const TimeOfDay(hour: 8, minute: 30);
+  TimeOfDay endTime = const TimeOfDay(hour: 10, minute: 0);
+  bool _isSaving = false;
 
   static const pink = Color(0xFFFC8888);
   static const blue = Color(0xFF4587E0);
@@ -51,9 +46,7 @@ class ThemLichHocState extends State<ThemLichHoc> {
     super.initState();
 
     final old = widget.schedule;
-    selectedDate = old?.date ??
-        widget.initialDate ??
-        DateTime.now();
+    selectedDate = old?.date ?? widget.initialDate ?? DateTime.now();
 
     if (old != null) {
       _titleController.text = old.title;
@@ -89,9 +82,7 @@ class ThemLichHocState extends State<ThemLichHoc> {
     final selected = await showTimePicker(
       context: context,
       initialTime: isStart ? startTime : endTime,
-      helpText: isStart
-          ? 'Chọn giờ bắt đầu'
-          : 'Chọn giờ kết thúc',
+      helpText: isStart ? 'Chọn giờ bắt đầu' : 'Chọn giờ kết thúc',
     );
 
     if (selected != null) {
@@ -105,17 +96,13 @@ class ThemLichHocState extends State<ThemLichHoc> {
     }
   }
 
-  void _save() {
+  Future<void> _save() async {
+    if (_isSaving) return;
     if (!_formKey.currentState!.validate()) return;
 
-    if (LichHocData.minutes(endTime) <=
-        LichHocData.minutes(startTime)) {
+    if (LichHocData.minutes(endTime) <= LichHocData.minutes(startTime)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Giờ kết thúc phải sau giờ bắt đầu.',
-          ),
-        ),
+        const SnackBar(content: Text('Giờ kết thúc phải sau giờ bắt đầu.')),
       );
       return;
     }
@@ -123,8 +110,7 @@ class ThemLichHocState extends State<ThemLichHoc> {
     final old = widget.schedule;
 
     final item = HocSchedule(
-      id: old?.id ??
-          DateTime.now().microsecondsSinceEpoch.toString(),
+      id: old?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
       title: _titleController.text.trim(),
       subject: subject,
       date: LichHocData.onlyDate(selectedDate),
@@ -134,12 +120,25 @@ class ThemLichHocState extends State<ThemLichHoc> {
       completed: old?.completed ?? false,
     );
 
-    if (editing) {
-      LichHocData.update(item);
-    } else {
-      LichHocData.add(item);
+    setState(() => _isSaving = true);
+    try {
+      if (editing) {
+        await LichHocData.update(item);
+      } else {
+        await LichHocData.add(item);
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Không lưu được lịch học: $error')),
+        );
+      }
+      return;
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
     }
 
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -150,7 +149,7 @@ class ThemLichHocState extends State<ThemLichHoc> {
       ),
     );
 
-    Navigator.pop(context, true);
+    Navigator.pop(context, editing ? true : item);
   }
 
   Widget _fieldTitle(String title, {bool required = false}) {
@@ -160,16 +159,9 @@ class ThemLichHocState extends State<ThemLichHoc> {
         children: [
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
-          if (required)
-            const Text(
-              ' *',
-              style: TextStyle(color: Colors.red),
-            ),
+          if (required) const Text(' *', style: TextStyle(color: Colors.red)),
         ],
       ),
     );
@@ -185,31 +177,18 @@ class ThemLichHocState extends State<ThemLichHoc> {
       borderRadius: BorderRadius.circular(10),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: 15,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
         decoration: BoxDecoration(
           color: Colors.white,
-          border: Border.all(
-            color: const Color(0xFFCFD5DE),
-          ),
+          border: Border.all(color: const Color(0xFFCFD5DE)),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           children: [
             Icon(icon, color: blue),
             const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                text,
-                style: const TextStyle(fontSize: 14),
-              ),
-            ),
-            const Icon(
-              Icons.keyboard_arrow_down,
-              color: Colors.grey,
-            ),
+            Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
+            const Icon(Icons.keyboard_arrow_down, color: Colors.grey),
           ],
         ),
       ),
@@ -218,15 +197,11 @@ class ThemLichHocState extends State<ThemLichHoc> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: Colors.white),
       appBar: AppBar(
         title: Text(
           editing ? 'Chỉnh sửa lịch học' : 'Thêm lịch học',
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 21,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 21),
         ),
         centerTitle: true,
         backgroundColor: const Color(0xFFFBEFF1),
@@ -242,8 +217,7 @@ class ThemLichHocState extends State<ThemLichHoc> {
                 controller: _titleController,
                 decoration: InputDecoration(
                   hintText: 'Ví dụ: Ôn tập Hàm số',
-                  prefixIcon:
-                      const Icon(Icons.edit_note_outlined),
+                  prefixIcon: const Icon(Icons.edit_note_outlined),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -269,10 +243,7 @@ class ThemLichHocState extends State<ThemLichHoc> {
                   ),
                 ),
                 items: subjects.map((item) {
-                  return DropdownMenuItem(
-                    value: item,
-                    child: Text(item),
-                  );
+                  return DropdownMenuItem(value: item, child: Text(item));
                 }).toList(),
                 onChanged: (value) {
                   if (value != null) {
@@ -301,16 +272,13 @@ class ThemLichHocState extends State<ThemLichHoc> {
                       children: [
                         const Text(
                           'Bắt đầu',
-                          style: TextStyle(
-                            color: Color(0xFF5B6472),
-                          ),
+                          style: TextStyle(color: Color(0xFF5B6472)),
                         ),
                         const SizedBox(height: 8),
                         _selectionBox(
                           icon: Icons.access_time,
                           text: LichHocData.timeText(startTime),
-                          onTap: () =>
-                              _chooseTime(isStart: true),
+                          onTap: () => _chooseTime(isStart: true),
                         ),
                       ],
                     ),
@@ -322,16 +290,13 @@ class ThemLichHocState extends State<ThemLichHoc> {
                       children: [
                         const Text(
                           'Kết thúc',
-                          style: TextStyle(
-                            color: Color(0xFF5B6472),
-                          ),
+                          style: TextStyle(color: Color(0xFF5B6472)),
                         ),
                         const SizedBox(height: 8),
                         _selectionBox(
                           icon: Icons.access_time,
                           text: LichHocData.timeText(endTime),
-                          onTap: () =>
-                              _chooseTime(isStart: false),
+                          onTap: () => _chooseTime(isStart: false),
                         ),
                       ],
                     ),
@@ -346,8 +311,7 @@ class ThemLichHocState extends State<ThemLichHoc> {
                 controller: _noteController,
                 maxLines: 4,
                 decoration: InputDecoration(
-                  hintText:
-                      'Nhập nội dung học tập, mục tiêu...',
+                  hintText: 'Nhập nội dung học tập, mục tiêu...',
                   alignLabelWithHint: true,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -361,10 +325,21 @@ class ThemLichHocState extends State<ThemLichHoc> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton.icon(
-                  onPressed: _save,
-                  icon: const Icon(Icons.save_outlined),
+                  onPressed: _isSaving ? null : _save,
+                  icon: _isSaving
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.save_outlined),
                   label: Text(
-                    editing
+                    _isSaving
+                        ? 'Đang lưu...'
+                        : editing
                         ? 'Lưu thay đổi'
                         : 'Lưu lịch học',
                     style: const TextStyle(

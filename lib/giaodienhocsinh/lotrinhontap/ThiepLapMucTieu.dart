@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/lotrinhontap/LoTrinhHocTap.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class ThiepLapMucTieu extends StatefulWidget {
   const ThiepLapMucTieu({super.key});
@@ -283,10 +284,10 @@ class ThiepLapMucTieuState extends State<ThiepLapMucTieu> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: StudentTheme.background(context, light: background),
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: StudentTheme.surface(context),
+        surfaceTintColor: Colors.transparent,
         title: const Text(
           'Lộ trình học tập',
           style: TextStyle(fontWeight: FontWeight.bold),

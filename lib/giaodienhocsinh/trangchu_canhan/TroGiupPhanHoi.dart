@@ -1,16 +1,14 @@
-
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class TroGiupPhanHoi extends StatefulWidget {
   const TroGiupPhanHoi({super.key});
 
   @override
-  TroGiupPhanHoiState createState() =>
-      TroGiupPhanHoiState();
+  TroGiupPhanHoiState createState() => TroGiupPhanHoiState();
 }
 
-class TroGiupPhanHoiState
-    extends State<TroGiupPhanHoi> {
+class TroGiupPhanHoiState extends State<TroGiupPhanHoi> {
   final _formKey = GlobalKey<FormState>();
   final _message = TextEditingController();
 
@@ -19,8 +17,7 @@ class TroGiupPhanHoiState
   final Map<String, String> _faqs = {
     'Làm thế nào để bắt đầu ôn tập?':
         'Vào Trang chủ, chọn Ôn tập và chọn môn học.',
-    'Làm sao để xem lịch học?':
-        'Mở mục Lịch học để xem và quản lý lịch.',
+    'Làm sao để xem lịch học?': 'Mở mục Lịch học để xem và quản lý lịch.',
     'Làm sao để dùng chế độ tập trung?':
         'Chọn Chế độ tập trung, chọn môn và tạo phiên học.',
     'Tôi có thể xem kết quả bài thi ở đâu?':
@@ -60,14 +57,14 @@ class TroGiupPhanHoiState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFD),
+      backgroundColor: StudentTheme.background(
+        context,
+        light: const Color(0xFFF8FAFD),
+      ),
       appBar: AppBar(
         title: const Text(
           'Trợ giúp & Phản hồi',
-          style: TextStyle(
-            fontWeight: FontWeight.w900,
-            fontSize: 19,
-          ),
+          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 19),
         ),
         backgroundColor: const Color(0xFFF8FAFD),
         surfaceTintColor: Colors.transparent,
@@ -92,10 +89,7 @@ class TroGiupPhanHoiState
                 Expanded(
                   child: Text(
                     'Chúng mình có thể\ngiúp gì cho bạn?',
-                    style: TextStyle(
-                      fontSize: 21,
-                      fontWeight: FontWeight.w900,
-                    ),
+                    style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900),
                   ),
                 ),
               ],
@@ -104,10 +98,7 @@ class TroGiupPhanHoiState
           const SizedBox(height: 27),
           const Text(
             'Câu hỏi thường gặp',
-            style: TextStyle(
-              fontSize: 19,
-              fontWeight: FontWeight.w900,
-            ),
+            style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 12),
           ..._faqs.entries.map(
@@ -126,9 +117,7 @@ class TroGiupPhanHoiState
                     fontSize: 14,
                   ),
                 ),
-                childrenPadding: const EdgeInsets.fromLTRB(
-                  16, 0, 16, 18,
-                ),
+                childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
                 children: [
                   Align(
                     alignment: Alignment.centerLeft,
@@ -147,10 +136,7 @@ class TroGiupPhanHoiState
           const SizedBox(height: 25),
           const Text(
             'Gửi phản hồi',
-            style: TextStyle(
-              fontSize: 19,
-              fontWeight: FontWeight.w900,
-            ),
+            style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 12),
           Container(
@@ -169,17 +155,18 @@ class TroGiupPhanHoiState
                       labelText: 'Loại phản hồi',
                       border: OutlineInputBorder(),
                     ),
-                    items: [
-                      'Góp ý giao diện',
-                      'Báo lỗi ứng dụng',
-                      'Đề xuất tính năng',
-                      'Khác',
-                    ].map((value) {
-                      return DropdownMenuItem(
-                        value: value,
-                        child: Text(value),
-                      );
-                    }).toList(),
+                    items:
+                        [
+                          'Góp ý giao diện',
+                          'Báo lỗi ứng dụng',
+                          'Đề xuất tính năng',
+                          'Khác',
+                        ].map((value) {
+                          return DropdownMenuItem(
+                            value: value,
+                            child: Text(value),
+                          );
+                        }).toList(),
                     onChanged: (value) {
                       if (value != null) {
                         setState(() => _category = value);
@@ -192,8 +179,7 @@ class TroGiupPhanHoiState
                     maxLines: 5,
                     maxLength: 1000,
                     decoration: const InputDecoration(
-                      hintText:
-                          'Nhập nội dung phản hồi của bạn...',
+                      hintText: 'Nhập nội dung phản hồi của bạn...',
                       border: OutlineInputBorder(),
                     ),
                     validator: (value) {
@@ -210,15 +196,12 @@ class TroGiupPhanHoiState
                     child: FilledButton.icon(
                       onPressed: _submit,
                       style: FilledButton.styleFrom(
-                        backgroundColor:
-                            const Color(0xFF438E82),
+                        backgroundColor: const Color(0xFF438E82),
                       ),
                       icon: const Icon(Icons.send_rounded),
                       label: const Text(
                         'Kiểm tra phản hồi',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),

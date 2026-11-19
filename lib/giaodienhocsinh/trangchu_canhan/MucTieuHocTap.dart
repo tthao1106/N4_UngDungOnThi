@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class MucTieuHocTap extends StatefulWidget {
   const MucTieuHocTap({super.key});
@@ -137,11 +138,10 @@ class MucTieuHocTapState extends State<MucTieuHocTap> {
     final completed =
         _goals.where((goal) => goal['completed'] == true).length;
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFFFF9FC),
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: const Color(0xFFFFF9FC)),
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: StudentTheme.surface(context),
+        surfaceTintColor: Colors.transparent,
         title: const Text(
           'Mục tiêu học tập',
           style: TextStyle(
@@ -199,7 +199,7 @@ class MucTieuHocTapState extends State<MucTieuHocTap> {
                         : completed / _goals.length,
                     minHeight: 9,
                     borderRadius: BorderRadius.circular(8),
-                    backgroundColor: Colors.white,
+                    backgroundColor: StudentTheme.surface(context),
                     valueColor:
                         const AlwaysStoppedAnimation<Color>(pink),
                   ),

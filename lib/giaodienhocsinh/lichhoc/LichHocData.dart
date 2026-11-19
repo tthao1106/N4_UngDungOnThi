@@ -1,5 +1,9 @@
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/ChinhSuaThongTinCaNhan.dart';
 
 class HocSchedule {
   final String id;
@@ -21,6 +25,40 @@ class HocSchedule {
     this.note = '',
     this.completed = false,
   });
+
+  factory HocSchedule.fromJson(Map<String, dynamic> json) {
+    final date = DateTime.parse(json['date'] as String);
+
+    return HocSchedule(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      subject: json['subject'] as String,
+      date: LichHocData.onlyDate(date),
+      startTime: TimeOfDay(
+        hour: json['startHour'] as int,
+        minute: json['startMinute'] as int,
+      ),
+      endTime: TimeOfDay(
+        hour: json['endHour'] as int,
+        minute: json['endMinute'] as int,
+      ),
+      note: json['note'] as String? ?? '',
+      completed: json['completed'] as bool? ?? false,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'subject': subject,
+    'date': date.toIso8601String(),
+    'startHour': startTime.hour,
+    'startMinute': startTime.minute,
+    'endHour': endTime.hour,
+    'endMinute': endTime.minute,
+    'note': note,
+    'completed': completed,
+  };
 
   HocSchedule copyWith({
     String? title,
@@ -47,8 +85,14 @@ class HocSchedule {
 class LichHocData {
   LichHocData._();
 
-  static final ValueNotifier<List<HocSchedule>> schedules =
-      ValueNotifier<List<HocSchedule>>([
+  static final SharedPreferencesAsync _storage = SharedPreferencesAsync();
+  static const FlutterSecureStorage _legacyStorage = FlutterSecureStorage();
+  static const String _storageKeyPrefix = 'student_schedules_';
+  static String? _loadedKey;
+  static String? _loadingKey;
+  static Future<void>? _loadFuture;
+
+  static List<HocSchedule> _sampleSchedules() => [
     HocSchedule(
       id: 'demo-1',
       title: 'Làm đề trắc nghiệm',
@@ -75,19 +119,77 @@ class LichHocData {
       startTime: const TimeOfDay(hour: 7, minute: 0),
       endTime: const TimeOfDay(hour: 8, minute: 30),
     ),
-  ]);
+  ];
+
+  static final ValueNotifier<List<HocSchedule>> schedules =
+      ValueNotifier<List<HocSchedule>>(_sampleSchedules());
+
+  static String _keyForCurrentStudent() {
+    final email =
+        StudentProfile.data.value['email']?.trim().toLowerCase() ?? '';
+    final encodedEmail = base64Url
+        .encode(utf8.encode(email))
+        .replaceAll('=', '');
+    return '$_storageKeyPrefix$encodedEmail';
+  }
+
+  static Future<void> load() async {
+    final key = _keyForCurrentStudent();
+    if (_loadedKey == key) return;
+    if (_loadingKey == key && _loadFuture != null) {
+      await _loadFuture;
+      return;
+    }
+
+    _loadingKey = key;
+    final future = _loadFromStorage(key);
+    _loadFuture = future;
+    try {
+      await future;
+    } finally {
+      if (_loadingKey == key) {
+        _loadingKey = null;
+        _loadFuture = null;
+      }
+    }
+  }
+
+  static Future<void> _loadFromStorage(String key) async {
+    var stored = await _storage.getString(key);
+    if (stored == null) {
+      stored = await _legacyStorage.read(key: key);
+      if (stored != null) {
+        await _storage.setString(key, stored);
+      }
+    }
+
+    if (stored != null) {
+      final decoded = jsonDecode(stored);
+      if (decoded is! List) {
+        throw const FormatException('Dữ liệu lịch học không hợp lệ.');
+      }
+
+      schedules.value = decoded.map((item) {
+        if (item is! Map) {
+          throw const FormatException('Lịch học không hợp lệ.');
+        }
+        return HocSchedule.fromJson(Map<String, dynamic>.from(item));
+      }).toList();
+    } else {
+      schedules.value = _sampleSchedules();
+    }
+    _loadedKey = key;
+  }
 
   static DateTime onlyDate(DateTime date) =>
       DateTime(date.year, date.month, date.day);
 
   static List<HocSchedule> onDate(DateTime date) {
-    final result = schedules.value.where(
-      (item) => DateUtils.isSameDay(item.date, date),
-    ).toList();
+    final result = schedules.value
+        .where((item) => DateUtils.isSameDay(item.date, date))
+        .toList();
 
-    result.sort(
-      (a, b) => minutes(a.startTime).compareTo(minutes(b.startTime)),
-    );
+    result.sort((a, b) => minutes(a.startTime).compareTo(minutes(b.startTime)));
 
     return result;
   }
@@ -115,8 +217,7 @@ class LichHocData {
     return result;
   }
 
-  static int minutes(TimeOfDay time) =>
-      time.hour * 60 + time.minute;
+  static int minutes(TimeOfDay time) => time.hour * 60 + time.minute;
 
   static String timeText(TimeOfDay time) =>
       '${time.hour.toString().padLeft(2, '0')}:'
@@ -153,29 +254,46 @@ class LichHocData {
     return dateText(date);
   }
 
-  static void add(HocSchedule item) {
-    schedules.value = [...schedules.value, item];
+  static Future<void> add(HocSchedule item) async {
+    await load();
+    final updated = [...schedules.value, item];
+    await _save(updated);
+    schedules.value = updated;
   }
 
-  static void update(HocSchedule item) {
-    schedules.value = [
+  static Future<void> update(HocSchedule item) async {
+    await load();
+    final updated = [
       for (final old in schedules.value)
         if (old.id == item.id) item else old,
     ];
+    await _save(updated);
+    schedules.value = updated;
   }
 
-  static void delete(String id) {
-    schedules.value =
-        schedules.value.where((item) => item.id != id).toList();
+  static Future<void> delete(String id) async {
+    await load();
+    final updated = schedules.value.where((item) => item.id != id).toList();
+    await _save(updated);
+    schedules.value = updated;
   }
 
-  static void toggleCompleted(String id) {
-    schedules.value = [
+  static Future<void> toggleCompleted(String id) async {
+    await load();
+    final updated = [
       for (final item in schedules.value)
-        if (item.id == id)
-          item.copyWith(completed: !item.completed)
-        else
-          item,
+        if (item.id == id) item.copyWith(completed: !item.completed) else item,
     ];
+    await _save(updated);
+    schedules.value = updated;
+  }
+
+  static Future<void> _save(List<HocSchedule> items) async {
+    final key = _keyForCurrentStudent();
+    await _storage.setString(
+      key,
+      jsonEncode(items.map((item) => item.toJson()).toList()),
+    );
+    _loadedKey = key;
   }
 }

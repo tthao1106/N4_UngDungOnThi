@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'OnTapData.dart';
 import 'TrangTracNghiem.dart';
 
@@ -114,10 +115,9 @@ class TrangDapAnState extends State<TrangDapAn> {
       (i) => answers[i] == topic.questions[i].correct,
     ).where((x) => x).length;
 
-    return Scaffold(
-      backgroundColor: OnTapTheme.background,
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: OnTapTheme.background),
       appBar: AppBar(
-        backgroundColor: OnTapTheme.background,
+        backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Kết quả & đáp án',

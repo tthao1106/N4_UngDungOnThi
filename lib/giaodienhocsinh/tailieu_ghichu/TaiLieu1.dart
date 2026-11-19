@@ -1,5 +1,6 @@
 ﻿
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'TaiLieuData.dart';
 import 'GhiChu.dart';
 
@@ -47,10 +48,9 @@ class TaiLieu1State extends State<TaiLieu1> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => Scaffold(
-          backgroundColor: TLColors.background,
+        builder: (_) => Scaffold(backgroundColor: StudentTheme.background(context, light: TLColors.background),
           appBar: AppBar(
-            backgroundColor: TLColors.background,
+            backgroundColor: StudentTheme.surface(context),
             surfaceTintColor: Colors.transparent,
             title: const Text(
               'Chi tiết tài liệu',
@@ -148,10 +148,9 @@ class TaiLieu1State extends State<TaiLieu1> {
       return matchSubject && matchSearch;
     }).toList();
 
-    return Scaffold(
-      backgroundColor: TLColors.background,
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: TLColors.background),
       appBar: AppBar(
-        backgroundColor: TLColors.background,
+        backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded),
@@ -193,7 +192,7 @@ class TaiLieu1State extends State<TaiLieu1> {
                     color: TLColors.darkPink,
                   ),
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: StudentTheme.surface(context),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide.none,
@@ -220,7 +219,7 @@ class TaiLieu1State extends State<TaiLieu1> {
                     label: Text(subject),
                     selected: selected,
                     selectedColor: TLColors.lightPink,
-                    backgroundColor: Colors.white,
+                    backgroundColor: StudentTheme.surface(context),
                     side: BorderSide(
                       color: selected
                           ? TLColors.pink

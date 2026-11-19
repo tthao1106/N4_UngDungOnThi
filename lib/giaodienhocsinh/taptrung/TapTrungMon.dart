@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'PhienHoc.dart';
 import 'TaoPhienHoc.dart';
 
@@ -62,10 +63,9 @@ class TapTrungMonState extends State<TapTrungMon> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: FocusTheme.background,
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: FocusTheme.background),
       appBar: AppBar(
-        backgroundColor: FocusTheme.background,
+        backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded),

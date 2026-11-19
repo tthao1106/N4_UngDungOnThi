@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'OnTapData.dart';
 import 'TrangChuyenDeToan.dart';
 
@@ -95,10 +96,9 @@ class TrangChonMonOnTapState extends State<TrangChonMonOnTap> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: OnTapTheme.background,
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: OnTapTheme.background),
       appBar: AppBar(
-        backgroundColor: OnTapTheme.background,
+        backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Ôn tập',

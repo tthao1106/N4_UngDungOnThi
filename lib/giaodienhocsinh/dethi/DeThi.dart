@@ -1,8 +1,10 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/api/api_service.dart';
 import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
 import 'package:ungdungonthi/giaodienhocsinh/widgets/StudentBottomNav.dart';
-import 'package:ungdungonthi/giaodienhocsinh/dethi/LamBaiThi1.dart';
+import 'package:ungdungonthi/giaodienhocsinh/dethi/LamBaiThi.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class DeThi extends StatefulWidget {
   const DeThi({super.key});
@@ -13,64 +15,163 @@ class DeThi extends StatefulWidget {
 
 class _DeThiState extends State<DeThi> {
   static const Color pink = Color(0xFFEF5DA8);
-  static const Color dark = Color(0xFF17233C);
-  static const Color grey = Color(0xFF777777);
+  static Color get dark =>
+      StudentTheme.textColor(const Color(0xFF17233C));
+  static Color get grey =>
+      StudentTheme.mutedTextColor(const Color(0xFF777777));
 
   String selectedSubject = 'Tất cả';
 
-  final List<Map<String, dynamic>> exams = [
-    {
-      'title': 'Đề ôn tập chương 1: Hàm số',
-      'subject': 'Toán',
-      'questions': 40,
-      'minutes': 45,
-      'level': 'Dễ',
-      'color': Color(0xFF57BA78),
-      'available': true,
-    },
-    {
-      'title': 'Đề thi thử THPTQG 2024 - Đề 1',
-      'subject': 'Toán',
-      'questions': 50,
-      'minutes': 90,
-      'level': 'Trung bình',
-      'color': Color(0xFFFFAA47),
-      'available': true,
-    },
-    {
-      'title': 'Đề ôn tập tiếng Anh tổng hợp',
-      'subject': 'Tiếng Anh',
-      'questions': 40,
-      'minutes': 60,
-      'level': 'Trung bình',
-      'color': Color(0xFFFFAA47),
-      'available': false,
-    },
-    {
-      'title': 'Đề ôn tập Vật lý',
-      'subject': 'Vật lý',
-      'questions': 40,
-      'minutes': 50,
-      'level': 'Khó',
-      'color': Color(0xFFEF7777),
-      'available': false,
-    },
-  ];
+  List<Map<String, dynamic>> exams = [];
+  bool isLoading = true;
+  String? errorMessage;
+  String? openingExamId;
 
-  void openExam(Map<String, dynamic> exam) {
-    if (exam['available'] == true) {
-      Navigator.push(
+  @override
+  void initState() {
+    super.initState();
+    loadExams();
+  }
+
+  Future<void> loadExams() async {
+    if (mounted) {
+      setState(() {
+        isLoading = true;
+        errorMessage = null;
+      });
+    }
+
+    try {
+      final response = await ApiService.get('/api/exams');
+
+      final List<dynamic> data;
+      if (response is List) {
+        data = response;
+      } else if (response is Map && response['data'] is List) {
+        data = response['data'] as List;
+      } else if (response is Map && response['exams'] is List) {
+        data = response['exams'] as List;
+      } else {
+        throw Exception('Dữ liệu danh sách đề thi không hợp lệ.');
+      }
+
+      final parsed = data
+          .whereType<Map>()
+          .map((item) => Map<String, dynamic>.from(item))
+          .toList();
+
+      if (!mounted) return;
+
+      setState(() {
+        exams = parsed;
+        isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        isLoading = false;
+        errorMessage = e.toString();
+      });
+    }
+  }
+
+  String _subjectName(Map<String, dynamic> exam) {
+    return (exam['subjectName'] ??
+            exam['SubjectName'] ??
+            'Chưa phân loại')
+        .toString();
+  }
+
+  String _examName(Map<String, dynamic> exam) {
+    return (exam['examName'] ?? exam['ExamName'] ?? 'Đề thi')
+        .toString();
+  }
+
+  int _number(Map<String, dynamic> exam, String key) {
+    return int.tryParse(
+          (exam[key] ?? exam[key[0].toUpperCase() + key.substring(1)])
+              .toString(),
+        ) ??
+        0;
+  }
+
+  List<String> get subjects {
+    final values = exams.map(_subjectName).toSet().toList();
+    values.sort();
+    return ['Tất cả', ...values];
+  }
+
+  Future<void> openExam(Map<String, dynamic> exam) async {
+    final examId = (exam['examId'] ?? exam['ExamId'] ?? '').toString();
+
+    if (examId.isEmpty || openingExamId != null) return;
+
+    setState(() {
+      openingExamId = examId;
+    });
+
+    try {
+      // Tạo lượt thi đúng một lần khi học sinh bấm Làm đề.
+      final startResponse = await ApiService.post(
+        '/api/exams/$examId/start',
+        {},
+      );
+
+      if (startResponse is! Map) {
+        throw Exception('API không trả về thông tin lượt thi.');
+      }
+
+      final startData = Map<String, dynamic>.from(startResponse);
+      final attemptId =
+          (startData['attemptId'] ?? startData['AttemptId'] ?? '')
+              .toString();
+
+      if (attemptId.isEmpty) {
+        throw Exception('Không nhận được mã lượt thi từ máy chủ.');
+      }
+
+      // Tải chi tiết đề sau khi tạo lượt thi thành công.
+      final detailResponse =
+          await ApiService.get('/api/exams/$examId');
+
+      if (detailResponse is! Map) {
+        throw Exception('Dữ liệu chi tiết đề thi không hợp lệ.');
+      }
+
+      final detail = Map<String, dynamic>.from(detailResponse);
+
+      if (!mounted) return;
+
+      await Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => const LamBaiThi1(),
+          builder: (_) => LamBaiThi(
+            examId: examId,
+            attemptId: attemptId,
+            examDetail: detail,
+          ),
         ),
       );
-    } else {
+
+      if (mounted) {
+        loadExams();
+      }
+    } catch (e) {
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Đề thi này đang được cập nhật'),
+        SnackBar(
+          content: Text('Không thể mở đề thi: $e'),
+          backgroundColor: Colors.red,
         ),
       );
+    } finally {
+      if (mounted) {
+        setState(() {
+          openingExamId = null;
+        });
+      }
     }
   }
 
@@ -78,33 +179,32 @@ class _DeThiState extends State<DeThi> {
   Widget build(BuildContext context) {
     final filteredExams = selectedSubject == 'Tất cả'
         ? exams
-        : exams
-            .where((exam) => exam['subject'] == selectedSubject)
-            .toList();
+        : exams.where((exam) {
+            return _subjectName(exam) == selectedSubject;
+          }).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFBFD),
-
+      backgroundColor: StudentTheme.background(
+        context,
+        light: const Color(0xFFFFFBFD),
+      ),
       bottomNavigationBar: const StudentBottomNav(
         selected: StudentSection.exams,
       ),
-
       body: SafeArea(
         child: Column(
           children: [
             _header(),
-
             Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+              child: RefreshIndicator(
+                color: pink,
+                onRefresh: loadExams,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                   children: [
                     _banner(),
-
                     const SizedBox(height: 24),
-
-                    const Text(
+                    Text(
                       'Danh sách đề thi',
                       style: TextStyle(
                         fontSize: 20,
@@ -112,33 +212,63 @@ class _DeThiState extends State<DeThi> {
                         color: dark,
                       ),
                     ),
-
                     const SizedBox(height: 14),
-
-                    _subjectFilters(),
-
+                    if (!isLoading && exams.isNotEmpty)
+                      _subjectFilters(),
                     const SizedBox(height: 18),
-
-                    ...filteredExams.map(
-                      (exam) => _examCard(exam),
-                    ),
-
-                    if (filteredExams.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.all(30),
+                    if (isLoading)
+                      Padding(
+                        padding: EdgeInsets.all(35),
+                        child: Center(
+                          child: CircularProgressIndicator(color: pink),
+                        ),
+                      )
+                    else if (errorMessage != null)
+                      _errorView()
+                    else if (filteredExams.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(30),
                         child: Center(
                           child: Text(
                             'Chưa có đề thi cho môn học này',
                             style: TextStyle(color: grey),
                           ),
                         ),
-                      ),
+                      )
+                    else
+                      ...filteredExams.map(_examCard),
                   ],
                 ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _errorView() {
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
+          Icon(Icons.cloud_off, size: 42, color: grey),
+          const SizedBox(height: 10),
+          Text(
+            errorMessage ?? 'Không tải được danh sách đề thi.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: grey),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: loadExams,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: pink,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Thử lại'),
+          ),
+        ],
       ),
     );
   }
@@ -150,15 +280,18 @@ class _DeThiState extends State<DeThi> {
         horizontal: 18,
         vertical: 18,
       ),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: StudentTheme.surface(context),
         border: Border(
           bottom: BorderSide(
-            color: Color(0xFFF1E9EF),
+            color: StudentTheme.border(
+              context,
+              light: const Color(0xFFF1E9EF),
+            ),
           ),
         ),
       ),
-      child: const Text(
+      child: Text(
         'Đề thi',
         textAlign: TextAlign.center,
         style: TextStyle(
@@ -183,7 +316,7 @@ class _DeThiState extends State<DeThi> {
         ),
         borderRadius: BorderRadius.circular(18),
       ),
-      child: const Row(
+      child: Row(
         children: [
           Expanded(
             child: Column(
@@ -211,24 +344,13 @@ class _DeThiState extends State<DeThi> {
             ),
           ),
           SizedBox(width: 12),
-          Icon(
-            Icons.menu_book_rounded,
-            size: 65,
-            color: pink,
-          ),
+          Icon(Icons.menu_book_rounded, size: 65, color: pink),
         ],
       ),
     );
   }
 
   Widget _subjectFilters() {
-    const subjects = [
-      'Tất cả',
-      'Toán',
-      'Tiếng Anh',
-      'Vật lý',
-    ];
-
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
@@ -241,17 +363,14 @@ class _DeThiState extends State<DeThi> {
               label: Text(subject),
               selected: selected,
               selectedColor: const Color(0xFFFFDCEB),
-              backgroundColor: Colors.white,
-              side: BorderSide(
-                color: selected
-                    ? pink
-                    : const Color(0xFFE7E7E7),
+              backgroundColor: StudentTheme.surface(context),
+                      side: BorderSide(
+                color: selected ? pink : const Color(0xFFE7E7E7),
               ),
               labelStyle: TextStyle(
                 color: selected ? pink : grey,
-                fontWeight: selected
-                    ? FontWeight.bold
-                    : FontWeight.normal,
+                fontWeight:
+                    selected ? FontWeight.bold : FontWeight.normal,
               ),
               onSelected: (_) {
                 setState(() {
@@ -266,16 +385,25 @@ class _DeThiState extends State<DeThi> {
   }
 
   Widget _examCard(Map<String, dynamic> exam) {
-    final Color levelColor = exam['color'] as Color;
+    final subject = _subjectName(exam);
+    final duration = _number(exam, 'duration');
+    final total = _number(exam, 'totalQuestions');
+    final examId = (exam['examId'] ?? exam['ExamId'] ?? '').toString();
+    final isOpening = openingExamId == examId;
+
+    final level = (exam['examType'] ?? exam['ExamType'] ?? 'Đề thi')
+        .toString();
+
+    final Color levelColor = const Color(0xFFFFAA47);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: StudentTheme.surface(context),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFE8E8E8),
+          color: StudentTheme.border(context, light: const Color(0xFFE8E8E8)),
         ),
         boxShadow: const [
           BoxShadow(
@@ -304,16 +432,14 @@ class _DeThiState extends State<DeThi> {
                   color: Color(0xFF4274D8),
                 ),
               ),
-
               const SizedBox(width: 12),
-
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      exam['title'] as String,
-                      style: const TextStyle(
+                      _examName(exam),
+                      style: TextStyle(
                         color: dark,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -321,22 +447,15 @@ class _DeThiState extends State<DeThi> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '${exam['subject']} • '
-                      '${exam['questions']} câu • '
-                      '${exam['minutes']} phút',
-                      style: const TextStyle(
-                        color: grey,
-                        fontSize: 13,
-                      ),
+                      '$subject • $total câu • $duration phút',
+                      style: TextStyle(color: grey, fontSize: 13),
                     ),
                   ],
                 ),
               ),
             ],
           ),
-
           const SizedBox(height: 16),
-
           Row(
             children: [
               Container(
@@ -349,21 +468,20 @@ class _DeThiState extends State<DeThi> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  exam['level'] as String,
+                  level,
                   style: TextStyle(
                     color: levelColor,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
-
               const Spacer(),
-
               ElevatedButton(
-                onPressed: () => openExam(exam),
+                onPressed: isOpening ? null : () => openExam(exam),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEF5DA8),
+                  backgroundColor: pink,
                   foregroundColor: Colors.white,
+                  disabledBackgroundColor: pink.withValues(alpha: 0.5),
                   elevation: 0,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 22,
@@ -373,12 +491,19 @@ class _DeThiState extends State<DeThi> {
                     borderRadius: BorderRadius.circular(11),
                   ),
                 ),
-                child: const Text(
-                  'Làm đề',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                child: isOpening
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Text(
+                        'Làm đề',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
               ),
             ],
           ),

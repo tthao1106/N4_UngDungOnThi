@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'OnTapData.dart';
 import 'TrangDapAn.dart';
 
@@ -156,10 +157,9 @@ class TrangTracNghiemState extends State<TrangTracNghiem> {
   Widget build(BuildContext context) {
     final question = topic.questions[index];
 
-    return Scaffold(
-      backgroundColor: OnTapTheme.background,
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: OnTapTheme.background),
       appBar: AppBar(
-        backgroundColor: OnTapTheme.background,
+        backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         title: Text(
           topic.name,

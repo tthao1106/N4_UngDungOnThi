@@ -2,10 +2,23 @@ import 'package:flutter/material.dart';
 import 'LamBaiThi.dart';
 
 class LamBaiThi1 extends StatelessWidget {
-  const LamBaiThi1({super.key});
+  final String examId;
+  final String attemptId;
+  final Map<String, dynamic> examDetail;
+
+  const LamBaiThi1({
+    super.key,
+    required this.examId,
+    required this.attemptId,
+    required this.examDetail,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return const LamBaiThi(initialIndex: 0);
+    return LamBaiThi(
+      examId: examId,
+      attemptId: attemptId,
+      examDetail: examDetail,
+    );
   }
 }

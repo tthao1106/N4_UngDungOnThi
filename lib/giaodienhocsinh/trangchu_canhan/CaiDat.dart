@@ -1,17 +1,7 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/app_settings.dart';
 import 'package:ungdungonthi/giaodienhocsinh/thongbao/CaiDatThongBao.dart';
-
-class AppSettings {
-  static final ValueNotifier<bool> darkMode =
-      ValueNotifier<bool>(false);
-
-  static final ValueNotifier<bool> sound =
-      ValueNotifier<bool>(true);
-
-  static final ValueNotifier<bool> vibration =
-      ValueNotifier<bool>(true);
-}
 
 class CaiDat extends StatefulWidget {
   const CaiDat({super.key});
@@ -206,20 +196,6 @@ class CaiDatState extends State<CaiDat> {
 
               const SizedBox(height: 14),
 
-              Padding(
-                padding: const EdgeInsets.all(10),
-                child: Text(
-                  'Chế độ tối đã áp dụng cho màn hình '
-                  'Cài đặt. Để toàn bộ ứng dụng đổi '
-                  'giao diện, cần kết nối chế độ tối '
-                  'với MaterialApp và các màn hình khác.',
-                  style: TextStyle(
-                    color: subtitleColor,
-                    fontSize: 12,
-                    height: 1.5,
-                  ),
-                ),
-              ),
             ],
           ),
         );

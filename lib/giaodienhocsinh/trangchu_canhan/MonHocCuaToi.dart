@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'package:ungdungonthi/giaodienhocsinh/ontap/TrangChonMonOnTap.dart';
 
 class MonHocCuaToi extends StatefulWidget {
@@ -39,8 +40,7 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
         .where((s) => _completed[s] == _showCompleted)
         .toList();
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFD),
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: const Color(0xFFF8FAFD)),
       appBar: AppBar(
         title: const Text(
           'Môn học của tôi',

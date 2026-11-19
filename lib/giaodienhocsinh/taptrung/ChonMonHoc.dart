@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'PhienHoc.dart';
 import 'TaoPhienHoc.dart';
 import 'TapTrungMon.dart';
@@ -32,10 +33,9 @@ class ChonMonHocState extends State<ChonMonHoc> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: FocusTheme.background,
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: FocusTheme.background),
       appBar: AppBar(
-        backgroundColor: FocusTheme.background,
+        backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Chế độ tập trung',

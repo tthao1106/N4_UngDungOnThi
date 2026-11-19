@@ -1,5 +1,8 @@
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/ChinhSuaThongTinCaNhan.dart';
 
 class TLColors {
   static const pink = Color(0xFFFC8888);
@@ -10,17 +13,13 @@ class TLColors {
   static const muted = Color(0xFF7B8190);
 
   static BoxDecoration card() => BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF4E4E9)),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0D9D5E77),
-            blurRadius: 18,
-            offset: Offset(0, 5),
-          ),
-        ],
-      );
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(20),
+    border: Border.all(color: const Color(0xFFF4E4E9)),
+    boxShadow: const [
+      BoxShadow(color: Color(0x0D9D5E77), blurRadius: 18, offset: Offset(0, 5)),
+    ],
+  );
 }
 
 class TaiLieuItem {
@@ -55,28 +54,37 @@ class GhiChuItem {
     this.pinned = false,
     required this.updatedAt,
   });
+
+  factory GhiChuItem.fromJson(Map<String, dynamic> json) {
+    return GhiChuItem(
+      id: json['id'] as int,
+      title: json['title'] as String,
+      subject: json['subject'] as String,
+      content: json['content'] as String,
+      pinned: json['pinned'] as bool? ?? false,
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'subject': subject,
+    'content': content,
+    'pinned': pinned,
+    'updatedAt': updatedAt.toIso8601String(),
+  };
 }
 
 class TaiLieuStore {
+  static final SharedPreferencesAsync _storage = SharedPreferencesAsync();
+  static const String _storageKeyPrefix = 'student_notes_';
+  static String? _loadedKey;
+  static String? _loadingKey;
+  static Future<void>? _loadFuture;
+
   static final ValueNotifier<List<GhiChuItem>> notes =
-      ValueNotifier<List<GhiChuItem>>([
-    GhiChuItem(
-      id: 1,
-      title: 'Tác giả, tác phẩm – Truyện Kiều',
-      subject: 'Ngữ văn',
-      content:
-          'Tác giả: Nguyễn Du (1765–1820)\n'
-          'Quê quán: Tiên Điền, Hà Tĩnh.\n\n'
-          'Tác phẩm: Truyện Kiều\n'
-          'Thể loại: Truyện thơ Nôm.\n\n'
-          'Nội dung: Phản ánh số phận con người '
-          'trong xã hội phong kiến, đề cao giá trị nhân đạo.\n\n'
-          'Nghệ thuật: Thể thơ lục bát, ngôn ngữ '
-          'giàu hình ảnh và nghệ thuật miêu tả tâm lý.',
-      pinned: true,
-      updatedAt: DateTime(2026, 10, 22, 12, 30),
-    ),
-  ]);
+      ValueNotifier<List<GhiChuItem>>([]);
 
   static const List<TaiLieuItem> documents = [
     TaiLieuItem(
@@ -177,7 +185,63 @@ class TaiLieuStore {
     ),
   ];
 
-  static void saveNote(GhiChuItem item) {
+  static String _keyForCurrentStudent() {
+    final email =
+        StudentProfile.data.value['email']?.trim().toLowerCase() ?? '';
+    if (email.isEmpty) {
+      throw StateError('Không xác định được tài khoản để tải ghi chú.');
+    }
+
+    final encodedEmail = base64Url
+        .encode(utf8.encode(email))
+        .replaceAll('=', '');
+    return '$_storageKeyPrefix$encodedEmail';
+  }
+
+  static Future<void> loadNotes() async {
+    final key = _keyForCurrentStudent();
+    if (_loadedKey == key) return;
+    if (_loadingKey == key && _loadFuture != null) {
+      await _loadFuture;
+      return;
+    }
+
+    _loadingKey = key;
+    final future = _loadFromStorage(key);
+    _loadFuture = future;
+    try {
+      await future;
+    } finally {
+      if (_loadingKey == key) {
+        _loadingKey = null;
+        _loadFuture = null;
+      }
+    }
+  }
+
+  static Future<void> _loadFromStorage(String key) async {
+    final stored = await _storage.getString(key);
+    if (stored == null) {
+      notes.value = [];
+    } else {
+      final decoded = jsonDecode(stored);
+      if (decoded is! List) {
+        throw const FormatException('Dữ liệu ghi chú không hợp lệ.');
+      }
+
+      notes.value = decoded.map((item) {
+        if (item is! Map) {
+          throw const FormatException('Ghi chú không hợp lệ.');
+        }
+        return GhiChuItem.fromJson(Map<String, dynamic>.from(item));
+      }).toList();
+    }
+
+    _loadedKey = key;
+  }
+
+  static Future<void> saveNote(GhiChuItem item) async {
+    await loadNotes();
     final updated = [...notes.value];
     final index = updated.indexWhere((e) => e.id == item.id);
 
@@ -187,21 +251,41 @@ class TaiLieuStore {
       updated[index] = item;
     }
 
+    await _save(updated);
     notes.value = updated;
   }
 
-  static void deleteNote(int id) {
-    notes.value =
-        notes.value.where((note) => note.id != id).toList();
+  static Future<void> deleteNote(int id) async {
+    await loadNotes();
+    final updated = notes.value.where((note) => note.id != id).toList();
+    await _save(updated);
+    notes.value = updated;
   }
 
-  static void togglePin(int id) {
-    notes.value = notes.value.map((note) {
-      if (note.id == id) {
-        note.pinned = !note.pinned;
-      }
-      return note;
+  static Future<void> togglePin(int id) async {
+    await loadNotes();
+    final updated = notes.value.map((note) {
+      if (note.id != id) return note;
+      return GhiChuItem(
+        id: note.id,
+        title: note.title,
+        subject: note.subject,
+        content: note.content,
+        pinned: !note.pinned,
+        updatedAt: note.updatedAt,
+      );
     }).toList();
+    await _save(updated);
+    notes.value = updated;
+  }
+
+  static Future<void> _save(List<GhiChuItem> items) async {
+    final key = _keyForCurrentStudent();
+    await _storage.setString(
+      key,
+      jsonEncode(items.map((item) => item.toJson()).toList()),
+    );
+    _loadedKey = key;
   }
 
   static List<GhiChuItem> get sortedNotes {
