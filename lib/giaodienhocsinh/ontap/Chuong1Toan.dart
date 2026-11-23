@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'OnTapData.dart';
 import 'TrangTracNghiem.dart';
 
@@ -29,10 +30,9 @@ class OnTapChapterTopics extends StatelessWidget {
   Widget build(BuildContext context) {
     final chapter = mathChapters[chapterIndex];
 
-    return Scaffold(
-      backgroundColor: OnTapTheme.background,
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: OnTapTheme.background),
       appBar: AppBar(
-        backgroundColor: OnTapTheme.background,
+        backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         title: Text(
           'Chương ${chapterIndex + 1}',

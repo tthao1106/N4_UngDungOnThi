@@ -1,6 +1,7 @@
 
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class FocusTheme {
   static const mint = Color(0xFFBCE8DA);
@@ -276,8 +277,7 @@ class PhienHocState extends State<PhienHoc>
           _endSession();
         }
       },
-      child: Scaffold(
-        backgroundColor: FocusTheme.background,
+      child: Scaffold(backgroundColor: StudentTheme.background(context, light: FocusTheme.background),
         body: SafeArea(
           child: Column(
             children: [

@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 import 'CaiDat.dart';
 import 'ChinhSuaThongTinCaNhan.dart';
@@ -18,8 +19,10 @@ class CaNhan extends StatefulWidget {
 }
 
 class CaNhanState extends State<CaNhan> {
-  static const Color ink = Color(0xFF17233C);
-  static const Color muted = Color(0xFF59647A);
+  static Color get ink =>
+      StudentTheme.textColor(const Color(0xFF17233C));
+  static Color get muted =>
+      StudentTheme.mutedTextColor(const Color(0xFF59647A));
   static const Color pink = Color(0xFFEF5DA8);
 
   static const String imageBase =
@@ -53,7 +56,7 @@ class CaNhanState extends State<CaNhan> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: StudentTheme.background(context, light: Colors.white),
 
       // THANH ĐIỀU HƯỚNG LUÔN Ở DƯỚI CÙNG
       bottomNavigationBar: _bottomNavigation(),
@@ -65,13 +68,16 @@ class CaNhanState extends State<CaNhan> {
             children: [
               Container(
                 width: double.infinity,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.white,
-                      Color(0xFFF3EBEB),
+                      StudentTheme.surface(context),
+                      StudentTheme.tint(
+                        context,
+                        const Color(0xFFF3EBEB),
+                      ),
                     ],
                   ),
                 ),
@@ -165,7 +171,7 @@ class CaNhanState extends State<CaNhan> {
             size: 24,
             fallback: Icons.arrow_back,
           ),
-          const Expanded(
+          Expanded(
             child: Center(
               child: Text(
                 'Cá nhân',
@@ -190,7 +196,7 @@ class CaNhanState extends State<CaNhan> {
       padding: const EdgeInsets.all(16),
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: StudentTheme.surface(context),
         borderRadius: BorderRadius.circular(16),
         boxShadow: const [
           BoxShadow(
@@ -212,7 +218,10 @@ class CaNhanState extends State<CaNhan> {
                     width: 76,
                     height: 76,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFCE6F0),
+                      color: StudentTheme.tint(
+                        context,
+                        const Color(0xFFFCE6F0),
+                      ),
                       borderRadius: BorderRadius.circular(38),
                     ),
                     child: ClipOval(
@@ -238,14 +247,14 @@ class CaNhanState extends State<CaNhan> {
                       children: [
                         Text(
                           profile['name'] ?? 'Nguyễn Văn A',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: ink,
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 5),
-                        const Text(
+                        Text(
                           '2001240279',
                           style: TextStyle(
                             color: muted,
@@ -255,7 +264,7 @@ class CaNhanState extends State<CaNhan> {
                         const SizedBox(height: 5),
                         Text(
                           'Lớp ${profile['class'] ?? '12A1'}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: muted,
                             fontSize: 12,
                           ),
@@ -264,7 +273,7 @@ class CaNhanState extends State<CaNhan> {
                         Text(
                           profile['school'] ??
                               'Trường THPT ABC',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: muted,
                             fontSize: 12,
                           ),
@@ -284,7 +293,10 @@ class CaNhanState extends State<CaNhan> {
                   vertical: 13,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF3F8),
+                  color: StudentTheme.tint(
+                    context,
+                    const Color(0xFFFFF3F8),
+                  ),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -295,7 +307,7 @@ class CaNhanState extends State<CaNhan> {
                       fallback: Icons.auto_awesome,
                     ),
                     const SizedBox(width: 10),
-                    const Expanded(
+                    Expanded(
                       child: Text(
                         'Cố gắng hôm nay để trở thành '
                         'phiên bản tốt hơn ngày mai!',
@@ -383,7 +395,7 @@ class CaNhanState extends State<CaNhan> {
           horizontal: 5,
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: StudentTheme.surface(context),
           borderRadius: BorderRadius.circular(14),
           boxShadow: const [
             BoxShadow(
@@ -402,7 +414,7 @@ class CaNhanState extends State<CaNhan> {
             const SizedBox(height: 7),
             Text(
               value,
-              style: const TextStyle(
+              style: TextStyle(
                 color: ink,
                 fontSize: 19,
                 fontWeight: FontWeight.bold,
@@ -413,7 +425,7 @@ class CaNhanState extends State<CaNhan> {
               fit: BoxFit.scaleDown,
               child: Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   color: muted,
                   fontSize: 12,
                 ),
@@ -432,7 +444,7 @@ class CaNhanState extends State<CaNhan> {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: StudentTheme.surface(context),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: const Color(0xFFF0F1F5),
@@ -476,14 +488,14 @@ class CaNhanState extends State<CaNhan> {
                 Expanded(
                   child: Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: ink,
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
-                const Icon(
+                Icon(
                   Icons.chevron_right_rounded,
                   color: muted,
                   size: 21,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class StudentBottomNav extends StatelessWidget {
   final StudentSection selected;
@@ -12,7 +13,9 @@ class StudentBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const pink = Color(0xFFEF5DA8);
-    const grey = Color(0xFF777777);
+    final grey = StudentTheme.mutedTextColor(
+      const Color(0xFF777777),
+    );
 
     Widget item(
       String title,
@@ -38,7 +41,10 @@ class StudentBottomNav extends StatelessWidget {
                   height: 32,
                   decoration: BoxDecoration(
                     color: active
-                        ? const Color(0xFFFFE5F0)
+                        ? StudentTheme.tint(
+                            context,
+                            const Color(0xFFFFE5F0),
+                          )
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(16),
                   ),
@@ -69,7 +75,7 @@ class StudentBottomNav extends StatelessWidget {
     }
 
     return Container(
-      color: Colors.white,
+      color: StudentTheme.surface(context),
       child: SafeArea(
         top: false,
         child: Row(

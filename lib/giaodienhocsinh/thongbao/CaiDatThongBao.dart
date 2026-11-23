@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'ThongBaoData.dart';
 
 class CaiDatThongBao extends StatefulWidget {
@@ -24,10 +25,9 @@ class CaiDatThongBaoState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: TBColors.bg,
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: TBColors.bg),
       appBar: AppBar(
-        backgroundColor: TBColors.bg,
+        backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Cài đặt thông báo',

@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class StudentProfile {
   static final ValueNotifier<Map<String, String>> data =
@@ -84,8 +85,7 @@ class ChinhSuaThongTinCaNhanState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFD),
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: const Color(0xFFF8FAFD)),
       appBar: AppBar(
         title: const Text(
           'Chỉnh sửa thông tin cá nhân',
@@ -210,7 +210,7 @@ class ChinhSuaThongTinCaNhanState
             color: const Color(0xFF438E82),
           ),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: StudentTheme.surface(context),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
           ),

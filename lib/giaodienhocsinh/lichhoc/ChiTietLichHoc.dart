@@ -1,17 +1,15 @@
-
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 import 'StudentCalendar.dart';
 import 'ThemLichHoc.dart';
 import 'LichHocData.dart';
+import 'GoogleCalendarIntegration.dart';
 
 class ChiTietLichHoc extends StatefulWidget {
   final DateTime? selectedDate;
 
-  const ChiTietLichHoc({
-    super.key,
-    this.selectedDate,
-  });
+  const ChiTietLichHoc({super.key, this.selectedDate});
 
   @override
   State<ChiTietLichHoc> createState() => ChiTietLichHocState();
@@ -19,6 +17,7 @@ class ChiTietLichHoc extends StatefulWidget {
 
 class ChiTietLichHocState extends State<ChiTietLichHoc> {
   late DateTime selectedDate;
+  bool _isUpdatingSchedule = false;
 
   static const blue = Color(0xFF4587E0);
   static const pink = Color(0xFFFC8888);
@@ -30,20 +29,19 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
   }
 
   Future<void> _addSchedule() async {
-    await Navigator.push(
+    final result = await Navigator.push<Object?>(
       context,
-      MaterialPageRoute(
-        builder: (_) => ThemLichHoc(initialDate: selectedDate),
-      ),
+      MaterialPageRoute(builder: (_) => ThemLichHoc(initialDate: selectedDate)),
     );
+    if (result is HocSchedule && mounted) {
+      await openGoogleCalendar(context, result);
+    }
   }
 
   Future<void> _editSchedule(HocSchedule item) async {
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => ThemLichHoc(schedule: item),
-      ),
+      MaterialPageRoute(builder: (_) => ThemLichHoc(schedule: item)),
     );
   }
 
@@ -55,13 +53,11 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
         content: Text('Bạn muốn xóa "${item.title}"?'),
         actions: [
           TextButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, false),
+            onPressed: () => Navigator.pop(dialogContext, false),
             child: const Text('Hủy'),
           ),
           ElevatedButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, true),
+            onPressed: () => Navigator.pop(dialogContext, true),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.red,
               foregroundColor: Colors.white,
@@ -73,7 +69,27 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
     );
 
     if (confirmed == true) {
-      LichHocData.delete(item.id);
+      await _updateSchedule(() => LichHocData.delete(item.id));
+    }
+  }
+
+  Future<void> _toggleCompleted(HocSchedule item) async {
+    await _updateSchedule(() => LichHocData.toggleCompleted(item.id));
+  }
+
+  Future<void> _updateSchedule(Future<void> Function() update) async {
+    if (_isUpdatingSchedule) return;
+    setState(() => _isUpdatingSchedule = true);
+    try {
+      await update();
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Không cập nhật được lịch học: $error')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isUpdatingSchedule = false);
     }
   }
 
@@ -106,10 +122,7 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
                 const SizedBox(height: 5),
                 Text(
                   LichHocData.timeText(item.endTime),
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: Colors.grey,
-                  ),
+                  style: const TextStyle(fontSize: 11, color: Colors.grey),
                 ),
               ],
             ),
@@ -120,9 +133,7 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: const Color(0xFFF6F9FF),
-                border: Border.all(
-                  color: const Color(0xFFE2E7F0),
-                ),
+                border: Border.all(color: const Color(0xFFE2E7F0)),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Column(
@@ -159,9 +170,7 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
                   const SizedBox(height: 12),
                   Text(
                     'Môn học: ${item.subject}',
-                    style: const TextStyle(
-                      color: Color(0xFF5B6472),
-                    ),
+                    style: const TextStyle(color: Color(0xFF5B6472)),
                   ),
                   const SizedBox(height: 5),
                   Text(
@@ -175,10 +184,7 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
                   ),
                   if (item.note.isNotEmpty) ...[
                     const SizedBox(height: 8),
-                    Text(
-                      item.note,
-                      style: const TextStyle(fontSize: 13),
-                    ),
+                    Text(item.note, style: const TextStyle(fontSize: 13)),
                   ],
                   const SizedBox(height: 12),
                   const Divider(),
@@ -187,8 +193,9 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
                     runSpacing: 6,
                     children: [
                       TextButton.icon(
-                        onPressed: () =>
-                            LichHocData.toggleCompleted(item.id),
+                        onPressed: _isUpdatingSchedule
+                            ? null
+                            : () => _toggleCompleted(item),
                         icon: Icon(
                           item.completed
                               ? Icons.undo
@@ -196,9 +203,7 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
                           size: 18,
                         ),
                         label: Text(
-                          item.completed
-                              ? 'Chưa hoàn thành'
-                              : 'Hoàn thành',
+                          item.completed ? 'Chưa hoàn thành' : 'Hoàn thành',
                         ),
                       ),
                       TextButton.icon(
@@ -207,7 +212,14 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
                         label: const Text('Sửa'),
                       ),
                       TextButton.icon(
-                        onPressed: () => _deleteSchedule(item),
+                        onPressed: () => openGoogleCalendar(context, item),
+                        icon: const Icon(Icons.event_outlined, size: 18),
+                        label: const Text('Google Calendar'),
+                      ),
+                      TextButton.icon(
+                        onPressed: _isUpdatingSchedule
+                            ? null
+                            : () => _deleteSchedule(item),
                         icon: const Icon(Icons.delete_outline, size: 18),
                         label: const Text('Xóa'),
                         style: TextButton.styleFrom(
@@ -227,8 +239,7 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: Colors.white),
       appBar: AppBar(
         title: const Text(
           'Lịch học',
@@ -271,9 +282,7 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
               IconButton(
                 onPressed: () {
                   setState(() {
-                    selectedDate = selectedDate.add(
-                      const Duration(days: 7),
-                    );
+                    selectedDate = selectedDate.add(const Duration(days: 7));
                   });
                 },
                 icon: const Icon(Icons.chevron_right),
@@ -328,9 +337,7 @@ class ChiTietLichHocState extends State<ChiTietLichHoc> {
                   if (items.isEmpty)
                     Center(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 45,
-                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 45),
                         child: Column(
                           children: [
                             const Icon(

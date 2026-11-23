@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class SavedDocument {
   final String title;
@@ -125,8 +126,7 @@ class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
       return matchesType && matchesSearch;
     }).toList();
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFD),
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: const Color(0xFFF8FAFD)),
       appBar: AppBar(
         title: const Text(
           'Tài liệu đã lưu',
@@ -149,7 +149,7 @@ class TaiLieuDaLuuState extends State<TaiLieuDaLuu> {
                 color: Color(0xFF438E82),
               ),
               filled: true,
-              fillColor: Colors.white,
+              fillColor: StudentTheme.surface(context),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(17),
                 borderSide: BorderSide.none,

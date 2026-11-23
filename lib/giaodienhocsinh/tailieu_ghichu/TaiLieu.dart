@@ -1,5 +1,6 @@
 ﻿
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
 import 'package:ungdungonthi/giaodienhocsinh/widgets/StudentBottomNav.dart';
 import 'package:ungdungonthi/giaodienhocsinh/tailieu_ghichu/GhiChu.dart';
@@ -104,8 +105,7 @@ class TaiLieuState extends State<TaiLieu> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFFFFAFC),
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: const Color(0xFFFFFAFC)),
 
       // THANH ĐIỀU HƯỚNG CỐ ĐỊNH
       bottomNavigationBar: const StudentBottomNav(
@@ -202,7 +202,7 @@ class TaiLieuState extends State<TaiLieu> {
                     )
                   : null,
               filled: true,
-              fillColor: Colors.white,
+              fillColor: StudentTheme.surface(context),
               contentPadding:
                   const EdgeInsets.symmetric(vertical: 15),
               border: OutlineInputBorder(

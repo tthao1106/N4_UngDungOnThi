@@ -9,8 +9,8 @@ import 'package:ungdungonthi/giaodiengiaovien/trangchu/gv_dashboard.dart';
 
 const String kGvLuong = 'gv_luong';
 
-void gvMoLuong(BuildContext context, Widget manHinh) {
-  Navigator.push(
+Future<void> gvMoLuong(BuildContext context, Widget manHinh) {
+  return Navigator.push<void>(
     context,
     MaterialPageRoute(
       settings: const RouteSettings(name: kGvLuong),

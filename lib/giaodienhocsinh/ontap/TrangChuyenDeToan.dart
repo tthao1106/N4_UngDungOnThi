@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'OnTapData.dart';
 import 'Chuong1Toan.dart';
 import 'Chuong2Toan.dart';
@@ -31,10 +32,9 @@ class TrangChuyenDeToanState extends State<TrangChuyenDeToan> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        backgroundColor: OnTapTheme.background,
+  Widget build(BuildContext context) => Scaffold(backgroundColor: StudentTheme.background(context, light: OnTapTheme.background),
         appBar: AppBar(
-          backgroundColor: OnTapTheme.background,
+          backgroundColor: StudentTheme.surface(context),
           surfaceTintColor: Colors.transparent,
           leading: IconButton(
             onPressed: () => Navigator.maybePop(context),
@@ -162,10 +162,9 @@ class OnTapChapterPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final chapter = mathChapters[chapterIndex];
 
-    return Scaffold(
-      backgroundColor: OnTapTheme.background,
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: OnTapTheme.background),
       appBar: AppBar(
-        backgroundColor: OnTapTheme.background,
+        backgroundColor: StudentTheme.surface(context),
         title: Text(
           'Chương ${chapterIndex + 1}',
           style: const TextStyle(fontWeight: FontWeight.w800),

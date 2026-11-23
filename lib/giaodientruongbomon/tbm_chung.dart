@@ -5,10 +5,7 @@ import 'package:ungdungonthi/giaodientruongbomon/quanlycauhoi/tbm_nganhang.dart'
 import 'package:ungdungonthi/giaodientruongbomon/thongke/tbm_tk.dart';
 import 'package:ungdungonthi/giaodientruongbomon/trangchu/tbm_dashboard.dart';
 
-// FILE DÙNG CHUNG CỦA GIAO DIỆN TRƯỞNG BỘ MÔN
-
 class TbmBottomNav extends StatelessWidget {
-
   final int chiSo;
 
   const TbmBottomNav({super.key, required this.chiSo});
@@ -16,10 +13,30 @@ class TbmBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<_MucNav> cacMuc = [
-      _MucNav('Trang chủ', Icons.home_outlined, Icons.home, () => TbmDashboard()),
-      _MucNav('Duyệt', Icons.fact_check_outlined, Icons.fact_check, () => TbmDuyTCUHI()),
-      _MucNav('Ngân hàng', Icons.inventory_2_outlined, Icons.inventory_2, () => TbmNgNHNgCUHI()),
-      _MucNav('Thống kê', Icons.bar_chart_outlined, Icons.bar_chart, () => TbmThNgK()),
+      _MucNav(
+        'Trang chủ',
+        Icons.home_outlined,
+        Icons.home,
+        () => TbmDashboard(),
+      ),
+      _MucNav(
+        'Duyệt',
+        Icons.fact_check_outlined,
+        Icons.fact_check,
+        () => TbmDuyTCUHI(),
+      ),
+      _MucNav(
+        'Ngân hàng',
+        Icons.inventory_2_outlined,
+        Icons.inventory_2,
+        () => TbmNgNHNgCUHI(),
+      ),
+      _MucNav(
+        'Thống kê',
+        Icons.bar_chart_outlined,
+        Icons.bar_chart,
+        () => TbmThNgK(),
+      ),
       _MucNav('Cá nhân', Icons.person_outline, Icons.person, () => TbmCNhN()),
     ];
 
@@ -39,10 +56,12 @@ class TbmBottomNav extends StatelessWidget {
                 Expanded(
                   child: InkWell(
                     onTap: () {
-                      if (i == chiSo) return; 
+                      if (i == chiSo) return;
                       Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(builder: (context) => cacMuc[i].trang()),
+                        MaterialPageRoute(
+                          builder: (context) => cacMuc[i].trang(),
+                        ),
                       );
                     },
                     child: Padding(
@@ -53,7 +72,9 @@ class TbmBottomNav extends StatelessWidget {
                           Icon(
                             i == chiSo ? cacMuc[i].iconChon : cacMuc[i].icon,
                             size: 22,
-                            color: i == chiSo ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+                            color: i == chiSo
+                                ? const Color(0xFF2563EB)
+                                : const Color(0xFF64748B),
                           ),
                           const SizedBox(height: 4),
                           Text(
@@ -61,10 +82,14 @@ class TbmBottomNav extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: i == chiSo ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+                              color: i == chiSo
+                                  ? const Color(0xFF2563EB)
+                                  : const Color(0xFF64748B),
                               fontSize: 10,
                               fontFamily: 'Inter',
-                              fontWeight: i == chiSo ? FontWeight.w600 : FontWeight.w400,
+                              fontWeight: i == chiSo
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
                             ),
                           ),
                         ],

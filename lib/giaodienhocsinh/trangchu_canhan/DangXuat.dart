@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class DangXuat extends StatefulWidget {
   final Future<void> Function()? onLogout;
@@ -53,8 +54,7 @@ class DangXuatState extends State<DangXuat> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFD),
+    return Scaffold(backgroundColor: StudentTheme.background(context, light: const Color(0xFFF8FAFD)),
       appBar: AppBar(
         title: const Text(
           'Đăng xuất',

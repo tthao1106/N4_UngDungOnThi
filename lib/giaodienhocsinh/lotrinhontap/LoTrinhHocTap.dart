@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/ontap/TrangTracNghiem.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 // DỮ LIỆU CHUNG CHO HAI MÀN HÌNH
 class MucTieuOnTap {
@@ -394,10 +395,10 @@ class LoTrinhHocTapState extends State<LoTrinhHocTap> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: StudentTheme.background(context, light: background),
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: StudentTheme.surface(context),
+        surfaceTintColor: Colors.transparent,
         title: const Text(
           'Lộ trình học tập',
           style: TextStyle(fontWeight: FontWeight.bold),

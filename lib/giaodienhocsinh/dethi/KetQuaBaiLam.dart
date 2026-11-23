@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'package:ungdungonthi/giaodienhocsinh/widgets/StudentBottomNav.dart';
 import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
 
@@ -8,20 +8,24 @@ class KetQuaBaiLam extends StatefulWidget {
   final int soCauDung;
   final int thoiGianLamBai;
   final String tenDeThi;
+
+  // Kết quả chấm thực tế do API trả về.
+  final Map<String, dynamic>? ketQuaApi;
+  final Map<String, dynamic>? examDetail;
+
+  // Giữ tương thích nếu màn hình cũ còn truyền các tham số này.
   final List<int>? dapAnDaChon;
   final List<int>? dapAnDung;
-
-  // Mức độ của từng câu:
-  // 0 = Nhận biết, 1 = Thông hiểu,
-  // 2 = Vận dụng, 3 = Vận dụng cao.
   final List<int>? mucDoCauHoi;
 
   const KetQuaBaiLam({
     super.key,
-    this.tongSoCau = 50,
-    this.soCauDung = 42,
-    this.thoiGianLamBai = 85,
-    this.tenDeThi = 'Đề thi thử THPTQG 2024 - Đề 1',
+    this.tongSoCau = 0,
+    this.soCauDung = 0,
+    this.thoiGianLamBai = 0,
+    this.tenDeThi = 'Đề thi',
+    this.ketQuaApi,
+    this.examDetail,
     this.dapAnDaChon,
     this.dapAnDung,
     this.mucDoCauHoi,
@@ -33,7 +37,6 @@ class KetQuaBaiLam extends StatefulWidget {
 
 class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
   static const pink = Color(0xFFED75A3);
-  static const pinkLight = Color(0xFFFFE8F1);
   static const dark = Color(0xFF202638);
   static const grey = Color(0xFF7B8190);
   static const green = Color(0xFF39CBA2);
@@ -41,97 +44,64 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
 
   bool hienDapAn = false;
 
-  int get tong => widget.tongSoCau;
+  Map<String, dynamic> get result => widget.ketQuaApi ?? {};
 
-  int get dung {
-    if (widget.dapAnDaChon == null ||
-        widget.dapAnDung == null) {
-      return widget.soCauDung.clamp(0, tong);
-    }
-
-    int count = 0;
-
-    for (int i = 0; i < tong; i++) {
-      final chon = i < widget.dapAnDaChon!.length
-          ? widget.dapAnDaChon![i]
-          : -1;
-
-      final dapAn = i < widget.dapAnDung!.length
-          ? widget.dapAnDung![i]
-          : -1;
-
-      if (chon >= 0 && chon == dapAn) {
-        count++;
-      }
-    }
-
-    return count;
+  int _intValue(String key, [int fallback = 0]) {
+    return int.tryParse((result[key] ?? fallback).toString()) ?? fallback;
   }
 
-  double get diem =>
-      tong == 0 ? 0 : dung * 10 / tong;
-
-  String dapAnChu(int index) {
-    if (index < 0 || index > 3) return 'Chưa chọn';
-    return ['A', 'B', 'C', 'D'][index];
+  double _doubleValue(String key, [double fallback = 0]) {
+    return double.tryParse((result[key] ?? fallback).toString()) ?? fallback;
   }
 
-  List<List<int>> get thongKeMucDo {
-    final ketQua = List.generate(4, (_) => [0, 0]);
+  int get tong => _intValue('totalItems', widget.tongSoCau);
 
-    if (widget.mucDoCauHoi == null ||
-        widget.dapAnDaChon == null ||
-        widget.dapAnDung == null) {
-      return ketQua;
-    }
+  int get dung => _intValue('correctItems', widget.soCauDung);
 
-    for (int i = 0; i < tong; i++) {
-      if (i >= widget.mucDoCauHoi!.length ||
-          i >= widget.dapAnDung!.length) {
-        continue;
-      }
+  int get sai => _intValue('wrongItems');
 
-      final muc = widget.mucDoCauHoi![i];
-      if (muc < 0 || muc > 3) continue;
+  int get chuaTraLoi => _intValue('unansweredItems');
 
-      final chon = i < widget.dapAnDaChon!.length
-          ? widget.dapAnDaChon![i]
-          : -1;
+  double get diem => _doubleValue('score', tong == 0 ? 0 : dung * 10 / tong);
 
-      final dungCau = chon >= 0 &&
-          chon == widget.dapAnDung![i];
+  List<Map<String, dynamic>> get details {
+    final raw = result['details'];
 
-      if (dungCau) {
-        ketQua[muc][0]++;
-      } else {
-        ketQua[muc][1]++;
-      }
-    }
+    if (raw is! List) return [];
 
-    return ketQua;
+    return raw
+        .whereType<Map>()
+        .map((item) => Map<String, dynamic>.from(item))
+        .toList();
+  }
+
+  String _value(Map<String, dynamic> item, String key) {
+    return (item[key] ?? '').toString();
+  }
+
+  bool _boolValue(Map<String, dynamic> item, String key) {
+    final value = item[key];
+    return value == true || value == 1 || value == 'true';
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFBFD),
-
+      backgroundColor: StudentTheme.background(
+        context,
+        light: const Color(0xFFFFFBFD),
+      ),
       body: SafeArea(
         child: Column(
           children: [
             _header(),
-
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  16, 10, 16, 22,
-                ),
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 22),
                 child: Column(
                   children: [
                     _cup(),
-
                     const SizedBox(height: 12),
-
                     const Text(
                       'Hoàn thành bài thi!',
                       style: TextStyle(
@@ -140,11 +110,9 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
                         color: dark,
                       ),
                     ),
-
                     const SizedBox(height: 5),
-
                     Text(
-                      '${widget.tenDeThi}\nMôn toán',
+                      '${widget.tenDeThi}\nKết quả được chấm bởi hệ thống',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 11,
@@ -152,26 +120,19 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
                         color: grey,
                       ),
                     ),
-
                     const SizedBox(height: 20),
-
                     _baOThongKe(),
-
                     const SizedBox(height: 22),
-
                     _nutXemDapAn(),
-
                     const SizedBox(height: 9),
-
                     _nutLamLai(),
-
                     const SizedBox(height: 28),
-
-                    _bieuDo(),
-
+                    _thongKeChiTiet(),
                     if (hienDapAn) ...[
                       const SizedBox(height: 24),
                       _danhSachDapAn(),
+                      const SizedBox(height: 12),
+                      _nutAnDapAn(),
                     ],
                   ],
                 ),
@@ -180,7 +141,6 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
           ],
         ),
       ),
-
       bottomNavigationBar: const StudentBottomNav(
         selected: StudentSection.exams,
       ),
@@ -195,13 +155,8 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
         children: [
           IconButton(
             onPressed: () => Navigator.pop(context),
-            icon: const Icon(
-              Icons.chevron_left,
-              color: dark,
-              size: 28,
-            ),
+            icon: const Icon(Icons.chevron_left, color: dark, size: 28),
           ),
-
           const Expanded(
             child: Text(
               'Kết quả bài làm',
@@ -213,7 +168,6 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
               ),
             ),
           ),
-
           const SizedBox(width: 48),
         ],
       ),
@@ -231,7 +185,6 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
             color: Color(0xFFFFBC3D),
             size: 75,
           ),
-
           Positioned(
             left: 95,
             top: 15,
@@ -241,25 +194,15 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
               size: 19,
             ),
           ),
-
           const Positioned(
             right: 95,
             top: 4,
-            child: Icon(
-              Icons.auto_awesome,
-              color: Color(0xFF83C5F7),
-              size: 20,
-            ),
+            child: Icon(Icons.auto_awesome, color: Color(0xFF83C5F7), size: 20),
           ),
-
           const Positioned(
             right: 104,
             bottom: 9,
-            child: Icon(
-              Icons.star,
-              color: Color(0xFFFFCC5B),
-              size: 14,
-            ),
+            child: Icon(Icons.star, color: Color(0xFFFFCC5B), size: 14),
           ),
         ],
       ),
@@ -267,60 +210,55 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
   }
 
   Widget _baOThongKe() {
-    return Row(
+    return Column(
       children: [
-        Expanded(
-          child: _oThongKe(
-            'Điểm số',
-            diem.toStringAsFixed(1),
-            '/10',
-            green,
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: _oThongKe(
+                'Điểm số',
+                diem.toStringAsFixed(2),
+                '/10',
+                green,
+              ),
+            ),
+            const SizedBox(width: 9),
+            Expanded(child: _oThongKe('Số câu đúng', '$dung', '/$tong', pink)),
+            const SizedBox(width: 9),
+            Expanded(
+              child: _oThongKe(
+                'Thời gian làm',
+                '${widget.thoiGianLamBai}',
+                ' phút',
+                dark,
+              ),
+            ),
+          ],
         ),
-
-        const SizedBox(width: 9),
-
-        Expanded(
-          child: _oThongKe(
-            'Số câu đúng',
-            '$dung',
-            '/$tong',
-            pink,
-          ),
-        ),
-
-        const SizedBox(width: 9),
-
-        Expanded(
-          child: _oThongKe(
-            'Thời gian làm',
-            '${widget.thoiGianLamBai}',
-            ' phút',
-            dark,
-          ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(child: _oThongKe('Câu sai', '$sai', ' câu', red)),
+            const SizedBox(width: 9),
+            Expanded(
+              child: _oThongKe('Chưa trả lời', '$chuaTraLoi', ' câu', grey),
+            ),
+            const SizedBox(width: 9),
+            Expanded(child: _oThongKe('Tổng số', '$tong', ' câu', dark)),
+          ],
         ),
       ],
     );
   }
 
-  Widget _oThongKe(
-    String title,
-    String value,
-    String suffix,
-    Color color,
-  ) {
+  Widget _oThongKe(String title, String value, String suffix, Color color) {
     return Container(
       height: 77,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 3,
-        vertical: 12,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(11),
-        border: Border.all(
-          color: const Color(0xFFF2E6EC),
-        ),
+        border: Border.all(color: const Color(0xFFF2E6EC)),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -328,14 +266,9 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 10,
-              color: grey,
-            ),
+            style: const TextStyle(fontSize: 10, color: grey),
           ),
-
           const SizedBox(height: 7),
-
           FittedBox(
             child: RichText(
               text: TextSpan(
@@ -379,18 +312,11 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
           backgroundColor: pink,
           foregroundColor: Colors.white,
           elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(7),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
         ),
         child: Text(
-          hienDapAn
-              ? 'Ẩn đáp án'
-              : 'Xem đáp án và giải thích',
-          style: const TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.bold,
-          ),
+          hienDapAn ? 'Ẩn đáp án' : 'Xem đáp án và giải thích',
+          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
         ),
       ),
     );
@@ -406,226 +332,220 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
         },
         style: OutlinedButton.styleFrom(
           foregroundColor: pink,
-          side: const BorderSide(
-            color: pink,
-            width: 1.5,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(7),
-          ),
+          side: const BorderSide(color: pink, width: 1.5),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
         ),
         child: const Text(
-          'Làm lại đề này',
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.bold,
-          ),
+          'Quay lại danh sách đề',
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
         ),
       ),
     );
   }
 
-  Widget _bieuDo() {
-    final data = thongKeMucDo;
+  Widget _nutAnDapAn() {
+    return SizedBox(
+      width: double.infinity,
+      height: 46,
+      child: OutlinedButton.icon(
+        onPressed: () => setState(() => hienDapAn = false),
+        icon: const Icon(Icons.visibility_off_outlined),
+        label: const Text('Ẩn đáp án'),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: pink,
+          side: const BorderSide(color: pink, width: 1.5),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
+        ),
+      ),
+    );
+  }
 
-    final coDuLieu = widget.mucDoCauHoi != null &&
-        widget.dapAnDaChon != null &&
-        widget.dapAnDung != null;
+  Widget _thongKeChiTiet() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            'Thống kê kết quả',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: dark,
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
+        _progressRow('Câu đúng', dung, tong, green),
+        const SizedBox(height: 12),
+        _progressRow('Câu sai', sai, tong, red),
+        const SizedBox(height: 12),
+        _progressRow('Chưa trả lời', chuaTraLoi, tong, grey),
+      ],
+    );
+  }
 
-    final maxValue = data
-        .expand((item) => item)
-        .fold<int>(0, (max, value) =>
-            value > max ? value : max);
-
-    final maxCot = maxValue == 0 ? 1 : maxValue;
-
-    const labels = [
-      'Nhận biết',
-      'Thông hiểu',
-      'Vận dụng',
-      'Vận dụng cao',
-    ];
+  Widget _progressRow(String label, int value, int total, Color color) {
+    final progress = total <= 0 ? 0.0 : (value / total).clamp(0.0, 1.0);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Text(
-                'Thống kê theo mức độ',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: dark,
-                ),
+                label,
+                style: const TextStyle(fontSize: 12, color: grey),
               ),
             ),
-
-            _chuThich(green, 'Đúng'),
-
-            const SizedBox(width: 10),
-
-            _chuThich(red, 'Sai'),
+            Text(
+              '$value/$total',
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: dark,
+              ),
+            ),
           ],
         ),
+        const SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: LinearProgressIndicator(
+            value: progress,
+            minHeight: 8,
+            backgroundColor: const Color(0xFFF1E8ED),
+            color: color,
+          ),
+        ),
+      ],
+    );
+  }
 
-        const SizedBox(height: 24),
+  List<Map<String, dynamic>> _answersForQuestion(
+    Map<String, dynamic> resultItem,
+  ) {
+    final rawQuestions =
+        widget.examDetail?['questions'] ?? widget.examDetail?['Questions'];
+    if (rawQuestions is! List) return [];
 
-        if (!coDuLieu)
-          const Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: 25,
-            ),
-            child: Center(
-              child: Text(
-                'Chưa có dữ liệu mức độ câu hỏi.\n'
-                'Hãy truyền mucDoCauHoi để hiển thị biểu đồ.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: grey,
-                  fontSize: 12,
-                  height: 1.5,
+    final questionId = _value(resultItem, 'questionId');
+    for (final rawQuestion in rawQuestions.whereType<Map>()) {
+      final question = Map<String, dynamic>.from(rawQuestion);
+      final id = (question['questionId'] ?? question['QuestionId'] ?? '')
+          .toString();
+      if (id != questionId) continue;
+
+      final rawAnswers = question['answers'] ?? question['Answers'];
+      if (rawAnswers is! List) return [];
+      return rawAnswers
+          .whereType<Map>()
+          .map((answer) => Map<String, dynamic>.from(answer))
+          .toList();
+    }
+
+    return [];
+  }
+
+  String _answerId(Map<String, dynamic> answer) {
+    return (answer['answerId'] ?? answer['AnswerId'] ?? '').toString();
+  }
+
+  String _answerLetter(Map<String, dynamic> answer, int index) {
+    return (answer['answerLetter'] ??
+            answer['AnswerLetter'] ??
+            String.fromCharCode(65 + index))
+        .toString()
+        .toUpperCase();
+  }
+
+  String _answerContent(Map<String, dynamic> answer) {
+    return (answer['answerContent'] ?? answer['AnswerContent'] ?? '')
+        .toString();
+  }
+
+  Widget _multipleChoiceDetails(Map<String, dynamic> item) {
+    final answers = _answersForQuestion(item);
+    if (answers.isEmpty) {
+      return const Text(
+        'Không có danh sách phương án của câu hỏi.',
+        style: TextStyle(fontSize: 12, color: Colors.black),
+      );
+    }
+
+    final selectedId = _value(item, 'studentAnswerId');
+    final correctId = _value(item, 'correctAnswerId');
+
+    return Column(
+      children: answers.asMap().entries.map((entry) {
+        final index = entry.key;
+        final answer = entry.value;
+        final answerId = _answerId(answer);
+        final selected = answerId == selectedId && selectedId.isNotEmpty;
+        final correct = answerId == correctId && correctId.isNotEmpty;
+        final background = correct
+            ? const Color(0xFFE3F5E9)
+            : selected
+            ? const Color(0xFFFCE4E4)
+            : Colors.white;
+        final borderColor = correct
+            ? green
+            : selected
+            ? red
+            : const Color(0xFFE2E7F0);
+
+        return Container(
+          key: ValueKey('result-answer-$answerId'),
+          width: double.infinity,
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
+          decoration: BoxDecoration(
+            color: background,
+            border: Border.all(color: borderColor),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 26,
+                child: Text(
+                  '${_answerLetter(answer, index)}.',
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
-            ),
-          )
-        else
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: List.generate(4, (index) {
-              return Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 3,
-                  ),
-                  child: _nhomCot(
-                    labels[index],
-                    data[index][0],
-                    data[index][1],
-                    maxCot,
+              Expanded(
+                child: Text(
+                  _answerContent(answer),
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 12,
+                    height: 1.4,
                   ),
                 ),
-              );
-            }),
-          ),
-      ],
-    );
-  }
-
-  Widget _chuThich(Color color, String text) {
-    return Row(
-      children: [
-        Container(
-          width: 11,
-          height: 11,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(3),
-          ),
-        ),
-
-        const SizedBox(width: 4),
-
-        Text(
-          text,
-          style: const TextStyle(
-            color: grey,
-            fontSize: 10,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _nhomCot(
-    String title,
-    int dung,
-    int sai,
-    int maxValue,
-  ) {
-    return Column(
-      children: [
-        SizedBox(
-          height: 112,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              _cot(dung, maxValue, green),
-
-              const SizedBox(width: 4),
-
-              _cot(sai, maxValue, red),
+              ),
+              if (selected || correct) ...[
+                const SizedBox(width: 8),
+                Icon(
+                  selected && !correct ? Icons.cancel : Icons.check_circle,
+                  color: selected && !correct ? red : green,
+                  size: 20,
+                ),
+              ],
             ],
           ),
-        ),
-
-        const SizedBox(height: 9),
-
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: grey,
-              fontSize: 10,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _cot(
-    int value,
-    int maxValue,
-    Color color,
-  ) {
-    final height = value == 0
-        ? 0.0
-        : 10 + (value / maxValue) * 78;
-
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        Text(
-          '$value',
-          style: const TextStyle(
-            fontSize: 10,
-            color: dark,
-          ),
-        ),
-
-        const SizedBox(height: 4),
-
-        Container(
-          width: 21,
-          height: height,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                color.withOpacity(0.4),
-                color,
-              ],
-            ),
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(6),
-            ),
-          ),
-        ),
-      ],
+        );
+      }).toList(),
     );
   }
 
   Widget _danhSachDapAn() {
-    if (widget.dapAnDaChon == null ||
-        widget.dapAnDung == null) {
+    if (details.isEmpty) {
       return const Text(
-        'Chưa có dữ liệu đáp án.',
+        'Máy chủ chưa trả về chi tiết đáp án.',
         style: TextStyle(color: grey),
       );
     }
@@ -634,82 +554,274 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          'Chi tiết đáp án',
+          'Chi tiết đáp án và giải thích',
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
             color: dark,
           ),
         ),
-
         const SizedBox(height: 12),
+        ...details.asMap().entries.map((entry) {
+          final index = entry.key;
+          final item = entry.value;
 
-        ...List.generate(tong, (index) {
-          final chon =
-              index < widget.dapAnDaChon!.length
-                  ? widget.dapAnDaChon![index]
-                  : -1;
+          final isCorrect = _boolValue(item, 'isCorrect');
+          final isAnswered = _boolValue(item, 'isAnswered');
 
-          final dapAn =
-              index < widget.dapAnDung!.length
-                  ? widget.dapAnDung![index]
-                  : -1;
-
-          final isCorrect =
-              chon >= 0 && chon == dapAn;
+          final content = _value(item, 'questionContent');
+          final type = _value(item, 'questionType');
+          final explanation = _value(item, 'explanation');
 
           return Container(
-            margin: const EdgeInsets.only(bottom: 9),
+            margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(13),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: const Color(0xFFF2E6EC),
-              ),
+              border: Border.all(color: const Color(0xFFF2E6EC)),
             ),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  isCorrect
-                      ? Icons.check_circle
-                      : Icons.cancel,
-                  color: isCorrect ? green : red,
-                ),
-
-                const SizedBox(width: 12),
-
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Câu ${index + 1}',
+                Row(
+                  children: [
+                    Icon(
+                      isCorrect ? Icons.check_circle : Icons.cancel,
+                      color: isCorrect ? green : red,
+                    ),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: Text(
+                        'Câu ${item['questionOrder'] ?? index + 1}',
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           color: dark,
                         ),
                       ),
-
-                      const SizedBox(height: 4),
-
-                      Text(
-                        'Bạn chọn: ${dapAnChu(chon)}'
-                        '  •  Đáp án đúng: ${dapAnChu(dapAn)}',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: grey,
-                        ),
+                    ),
+                    Text(
+                      isCorrect
+                          ? 'Đúng'
+                          : isAnswered
+                          ? 'Sai'
+                          : 'Chưa làm',
+                      style: TextStyle(
+                        color: isCorrect ? green : red,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
+                if (content.isNotEmpty) ...[
+                  const SizedBox(height: 9),
+                  Text(
+                    content,
+                    style: const TextStyle(
+                      color: dark,
+                      fontSize: 13,
+                      height: 1.5,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Text(
+                  'Dạng câu hỏi: $type',
+                  style: const TextStyle(fontSize: 11, color: grey),
+                ),
+                if (type == 'MULTIPLE_CHOICE') ...[
+                  const SizedBox(height: 8),
+                  _multipleChoiceDetails(item),
+                ],
+                if (type == 'SHORT_ANSWER') ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    'Bạn trả lời: ${_value(item, 'studentAnswer').isEmpty ? 'Chưa trả lời' : _value(item, 'studentAnswer')}',
+                    style: const TextStyle(fontSize: 12, color: grey),
+                  ),
+                  Text(
+                    'Đáp án đúng: ${_value(item, 'correctAnswer')}',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: green,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+                if (type == 'TRUE_FALSE') ...[
+                  const SizedBox(height: 8),
+                  _trueFalseDetails(item),
+                ],
+                if (explanation.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF4F8FF),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      'Giải thích: $explanation',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        height: 1.5,
+                        color: dark,
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           );
         }),
       ],
+    );
+  }
+
+  Widget _trueFalseDetails(Map<String, dynamic> item) {
+    final raw = item['propositions'];
+
+    if (raw is! List) {
+      return const Text(
+        'Máy chủ không trả về chi tiết từng ý Đúng/Sai.',
+        style: TextStyle(fontSize: 12, color: grey),
+      );
+    }
+
+    final answers = _answersForQuestion(item);
+
+    return Column(
+      children: raw.whereType<Map>().map((rawItem) {
+        final proposition = Map<String, dynamic>.from(rawItem);
+        final letter = _value(proposition, 'answerLetter');
+        Map<String, dynamic>? matchingAnswer;
+        for (var index = 0; index < answers.length; index++) {
+          if (_answerLetter(answers[index], index) == letter.toUpperCase()) {
+            matchingAnswer = answers[index];
+            break;
+          }
+        }
+        final content = _value(proposition, 'answerContent').isNotEmpty
+            ? _value(proposition, 'answerContent')
+            : matchingAnswer == null
+            ? ''
+            : _answerContent(matchingAnswer);
+        final studentAnswer = proposition['studentAnswer'];
+        final correct = _boolValue(proposition, 'isCorrect');
+        final isAnswered = _boolValue(proposition, 'isAnswered');
+        final background = !isAnswered
+            ? const Color(0xFFF1F2F4)
+            : correct
+            ? const Color(0xFFE3F5E9)
+            : const Color(0xFFFCE4E4);
+
+        return Container(
+          key: ValueKey('result-proposition-$letter'),
+          width: double.infinity,
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.all(11),
+          decoration: BoxDecoration(
+            color: background,
+            border: Border.all(
+              color: !isAnswered
+                  ? const Color(0xFFD8DDE5)
+                  : correct
+                  ? green
+                  : red,
+            ),
+            borderRadius: BorderRadius.circular(9),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '$letter. $content',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.black,
+                        height: 1.4,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _trueFalseResultChoice(
+                            label: 'Đúng',
+                            selected: studentAnswer == true,
+                            isCorrect: correct,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: _trueFalseResultChoice(
+                            label: 'Sai',
+                            selected: studentAnswer == false,
+                            isCorrect: correct,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _trueFalseResultChoice({
+    required String label,
+    required bool selected,
+    required bool isCorrect,
+  }) {
+    final color = selected
+        ? isCorrect
+              ? green
+              : red
+        : grey;
+    final background = selected
+        ? isCorrect
+              ? const Color(0xFFE3F5E9)
+              : const Color(0xFFFCE4E4)
+        : Colors.transparent;
+
+    return Container(
+      height: 38,
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            selected
+                ? Icons.check_box_rounded
+                : Icons.check_box_outline_blank_rounded,
+            color: selected ? color : const Color(0xFFB7BBC4),
+            size: 18,
+          ),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: TextStyle(
+              color: selected ? color : grey,
+              fontSize: 12,
+              fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -9,6 +9,7 @@ import 'package:ungdungonthi/giaodienhocsinh/taptrung/ChonMonHoc.dart';
 import 'package:ungdungonthi/giaodienhocsinh/thongbao/ThongBao.dart';
 import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/MucTieuHocTap.dart';
 import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/ChinhSuaThongTinCaNhan.dart';
+import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class TrangChu extends StatefulWidget {
   const TrangChu({super.key});
@@ -18,8 +19,10 @@ class TrangChu extends StatefulWidget {
 }
 
 class _TrangChuState extends State<TrangChu> {
-  static const Color ink = Color(0xFF16202E);
-  static const Color muted = Color(0xFF5B6472);
+  static Color get ink =>
+      StudentTheme.textColor(const Color(0xFF16202E));
+  static Color get muted =>
+      StudentTheme.mutedTextColor(const Color(0xFF5B6472));
   static const Color pink = Color(0xFFEF5DA8);
 
   // ẢNH GỐC TỪ CODE CŨ
@@ -75,7 +78,10 @@ class _TrangChuState extends State<TrangChu> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: StudentTheme.background(
+        context,
+        light: Colors.white,
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -83,14 +89,17 @@ class _TrangChuState extends State<TrangChu> {
               child: SingleChildScrollView(
                 child: Container(
                   width: double.infinity,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        Colors.white,
-                        Color(0xFFF8F0F4),
-                        Colors.white,
+                        StudentTheme.surface(context),
+                        StudentTheme.tint(
+                          context,
+                          const Color(0xFFF8F0F4),
+                        ),
+                        StudentTheme.surface(context),
                       ],
                     ),
                   ),
@@ -193,7 +202,7 @@ class _TrangChuState extends State<TrangChu> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Xin chào,',
                       style: TextStyle(
                         color: muted,
@@ -207,7 +216,7 @@ class _TrangChuState extends State<TrangChu> {
                       '${profile['name'] ?? 'Nguyễn Văn A'} 👋',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: ink,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -221,7 +230,7 @@ class _TrangChuState extends State<TrangChu> {
                       'Lớp ${profile['class'] ?? '12A1'}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: muted,
                         fontSize: 11,
                       ),
@@ -234,7 +243,7 @@ class _TrangChuState extends State<TrangChu> {
                 onPressed: () {
                   _open(const ThongBao());
                 },
-                icon: const Icon(
+                icon: Icon(
                   Icons.notifications_outlined,
                   size: 28,
                   color: ink,
@@ -271,7 +280,7 @@ class _TrangChuState extends State<TrangChu> {
         ),
         child: Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -333,7 +342,7 @@ class _TrangChuState extends State<TrangChu> {
         ),
         child: Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -377,7 +386,7 @@ class _TrangChuState extends State<TrangChu> {
       padding: const EdgeInsets.symmetric(horizontal: 26),
       child: Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           color: ink,
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -401,7 +410,10 @@ class _TrangChuState extends State<TrangChu> {
         vertical: 12,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFF4F8FF),
+        color: StudentTheme.tint(
+          context,
+          const Color(0xFFF4F8FF),
+        ),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -430,7 +442,7 @@ class _TrangChuState extends State<TrangChu> {
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: ink,
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -441,7 +453,7 @@ class _TrangChuState extends State<TrangChu> {
 
                 Text(
                   subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: muted,
                     fontSize: 11,
                   ),
@@ -485,10 +497,16 @@ class _TrangChuState extends State<TrangChu> {
       margin: const EdgeInsets.symmetric(horizontal: 23),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF8EE),
+        color: StudentTheme.tint(
+          context,
+          const Color(0xFFFFF8EE),
+        ),
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
-          color: const Color(0xFFFFEDD6),
+          color: StudentTheme.border(
+            context,
+            light: const Color(0xFFFFEDD6),
+          ),
         ),
       ),
       child: Row(
@@ -509,7 +527,7 @@ class _TrangChuState extends State<TrangChu> {
 
           const SizedBox(width: 12),
 
-          const Expanded(
+          Expanded(
             child: Text(
               'Ôn tập hôm nay',
               style: TextStyle(
@@ -538,10 +556,16 @@ class _TrangChuState extends State<TrangChu> {
       margin: const EdgeInsets.symmetric(horizontal: 23),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFEFF5),
+        color: StudentTheme.tint(
+          context,
+          const Color(0xFFFFEFF5),
+        ),
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
-          color: const Color(0xFFFADDE8),
+          color: StudentTheme.border(
+            context,
+            light: const Color(0xFFFADDE8),
+          ),
         ),
       ),
       child: Row(
@@ -562,7 +586,7 @@ class _TrangChuState extends State<TrangChu> {
 
           const SizedBox(width: 12),
 
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -632,11 +656,14 @@ class _TrangChuState extends State<TrangChu> {
   // 7. THANH ĐIỀU HƯỚNG DƯỚI CÙNG
   Widget _bottomNavigation() {
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: StudentTheme.surface(context),
         border: Border(
           top: BorderSide(
-            color: Color(0xFFF0EAF0),
+            color: StudentTheme.border(
+              context,
+              light: const Color(0xFFF0EAF0),
+            ),
           ),
         ),
       ),
@@ -706,7 +733,10 @@ class _TrangChuState extends State<TrangChu> {
                 height: 32,
                 decoration: BoxDecoration(
                   color: selected
-                      ? const Color(0xFFFFE5F0)
+                      ? StudentTheme.tint(
+                          context,
+                          const Color(0xFFFFE5F0),
+                        )
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(16),
                 ),
