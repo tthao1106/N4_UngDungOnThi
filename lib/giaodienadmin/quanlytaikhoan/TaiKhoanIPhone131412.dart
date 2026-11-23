@@ -1,413 +1,357 @@
+
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone131411.dart';
+
+const _navy = Color(0xFF072C56);
+const _background = Color(0xFFF6F4F0);
+
 class TaiKhoanIPhone131412 extends StatefulWidget {
-	const TaiKhoanIPhone131412({super.key});
-	@override
-	TaiKhoanIPhone131412State createState() => TaiKhoanIPhone131412State();
+  final String fullName;
+  final String email;
+  final String schoolId;
+  final String schoolName;
+  final String subjectId;
+  final String subjectName;
+  final String roleId;
+
+  const TaiKhoanIPhone131412({
+    super.key,
+    required this.fullName,
+    required this.email,
+    required this.schoolId,
+    required this.schoolName,
+    required this.subjectId,
+    required this.subjectName,
+    required this.roleId,
+  });
+
+  @override
+  State<TaiKhoanIPhone131412> createState() =>
+      _TaiKhoanIPhone131412State();
 }
-class TaiKhoanIPhone131412State extends State<TaiKhoanIPhone131412> {
-	String textField1 = '';
-	String textField2 = '';
-	@override
-	Widget build(BuildContext context) {
-		return Scaffold(
-			body: SafeArea(
-				child: Container(
-					constraints: const BoxConstraints.expand(),
-					color: Color(0xFFFFFFFF),
-					child: Column(
-						crossAxisAlignment: CrossAxisAlignment.start,
-						children: [
-							Expanded(
-								child: IntrinsicHeight(
-									child: Container(
-										color: Color(0xFFF6F4F0),
-										width: double.infinity,
-										height: double.infinity,
-										child: SingleChildScrollView(
-											padding: const EdgeInsets.only( top: 36),
-											child: Column(
-												crossAxisAlignment: CrossAxisAlignment.start,
-												children: [
-													IntrinsicWidth(
-														child: IntrinsicHeight(
-															child: Container(
-																margin: const EdgeInsets.only( bottom: 77, left: 27),
-																child: Row(
-																	children: [
-																		Container(
-																			margin: const EdgeInsets.only( right: 10),
-																			width: 35,
-																			height: 35,
-																			child: Image.network(
-																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/qw4kss5s_expires_30_days.png",
-																				fit: BoxFit.fill,
-																			)
-																		),
-																		Text(
-																			"Thông tin đăng nhập",
-																			style: TextStyle(
-																				color: Color(0xFF072C56),
-																				fontSize: 20,
-																				fontWeight: FontWeight.bold,
-																			),
-																		),
-																	]
-																),
-															),
-														),
-													),
-													IntrinsicHeight(
-														child: Container(
-															decoration: BoxDecoration(
-																border: Border.all(
-																	color: Color(0x992540D8),
-																	width: 2,
-																),
-																borderRadius: BorderRadius.circular(15),
-																color: Color(0xFFFFFFFF),
-															),
-															padding: const EdgeInsets.only( top: 13),
-															margin: const EdgeInsets.only( bottom: 23, left: 20, right: 20),
-															width: double.infinity,
-															child: Column(
-																crossAxisAlignment: CrossAxisAlignment.start,
-																children: [
-																	IntrinsicHeight(
-																		child: Container(
-																			margin: const EdgeInsets.only( bottom: 1, left: 40, right: 25),
-																			width: double.infinity,
-																			child: Row(
-																				children: [
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								padding: const EdgeInsets.only( top: 3, bottom: 3, left: 8, right: 8),
-																								margin: const EdgeInsets.only( right: 8),
-																								decoration: BoxDecoration(
-																									image: DecorationImage(
-																										image: NetworkImage("https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/usjx7t3t_expires_30_days.png"),
-																										fit: BoxFit.fill
-																									),
-																								),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Text(
-																											"1",
-																											style: TextStyle(
-																												color: Color(0xFF000000),
-																												fontSize: 15,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: Container(
-																							color: Color(0xFF5DDA76),
-																							margin: const EdgeInsets.only( right: 7),
-																							height: 2,
-																							width: double.infinity,
-																							child: SizedBox(),
-																						),
-																					),
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								padding: const EdgeInsets.only( top: 3, bottom: 3, left: 7, right: 7),
-																								margin: const EdgeInsets.only( right: 7),
-																								decoration: BoxDecoration(
-																									image: DecorationImage(
-																										image: NetworkImage("https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/lclcgy75_expires_30_days.png"),
-																										fit: BoxFit.fill
-																									),
-																								),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Text(
-																											"2",
-																											style: TextStyle(
-																												color: Color(0xFF000000),
-																												fontSize: 15,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																					Expanded(
-																						child: Container(
-																							color: Color(0xFFD9D9D9),
-																							margin: const EdgeInsets.only( right: 4),
-																							height: 2,
-																							width: double.infinity,
-																							child: SizedBox(),
-																						),
-																					),
-																					IntrinsicWidth(
-																						child: IntrinsicHeight(
-																							child: Container(
-																								padding: const EdgeInsets.only( top: 3, bottom: 3, left: 7, right: 7),
-																								decoration: BoxDecoration(
-																									image: DecorationImage(
-																										image: NetworkImage("https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/jevqhfbv_expires_30_days.png"),
-																										fit: BoxFit.fill
-																									),
-																								),
-																								child: Column(
-																									crossAxisAlignment: CrossAxisAlignment.start,
-																									children: [
-																										Text(
-																											"3",
-																											style: TextStyle(
-																												color: Color(0xFF000000),
-																												fontSize: 15,
-																												fontWeight: FontWeight.bold,
-																											),
-																										),
-																									]
-																								),
-																							),
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			margin: const EdgeInsets.only( bottom: 24, left: 19, right: 19),
-																			width: double.infinity,
-																			child: Row(
-																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																				children: [
-																					Text(
-																						"Điền thông tin",
-																						style: TextStyle(
-																							color: Color(0xFF000000),
-																							fontSize: 10,
-																							fontWeight: FontWeight.bold,
-																						),
-																					),
-																					Text(
-																						"Thông tin đăng nhập",
-																						style: TextStyle(
-																							color: Color(0xFF000000),
-																							fontSize: 10,
-																							fontWeight: FontWeight.bold,
-																						),
-																					),
-																					Text(
-																						"Xác nhận",
-																						style: TextStyle(
-																							color: Color(0xFF000000),
-																							fontSize: 10,
-																							fontWeight: FontWeight.bold,
-																						),
-																					),
-																				]
-																			),
-																		),
-																	),
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 12, left: 25),
-																		child: Text(
-																			"Email",
-																			style: TextStyle(
-																				color: Color(0xFF000000),
-																				fontSize: 16,
-																				fontWeight: FontWeight.bold,
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			alignment: Alignment.center,
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0x80000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0x40D9D9D9),
-																			),
-																			margin: const EdgeInsets.only( bottom: 12, left: 16, right: 16),
-																			width: double.infinity,
-																			child: TextField(
-																				style: TextStyle(
-																					color: Color(0xFF000000),
-																					fontSize: 16,
-																					fontWeight: FontWeight.bold,
-																				),
-																				onChanged: (value) { 
-																					setState(() { textField1 = value; });
-																				},
-																				decoration: InputDecoration(
-																					hintText: "Lấy thông tin từ trang 1",
-																					isDense: true,
-																					contentPadding: const EdgeInsets.only( top: 10, bottom: 10, left: 23, right: 23),
-																					border: InputBorder.none,
-																					focusedBorder: InputBorder.none,
-																					filled: false,
-																				),
-																			),
-																		),
-																	),
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 12, left: 26),
-																		child: Text(
-																			"Số điện thoại",
-																			style: TextStyle(
-																				color: Color(0xFF000000),
-																				fontSize: 16,
-																				fontWeight: FontWeight.bold,
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			alignment: Alignment.center,
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0x80000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0x40D9D9D9),
-																			),
-																			margin: const EdgeInsets.only( bottom: 12, left: 16, right: 16),
-																			width: double.infinity,
-																			child: TextField(
-																				style: TextStyle(
-																					color: Color(0xFF000000),
-																					fontSize: 16,
-																					fontWeight: FontWeight.bold,
-																				),
-																				onChanged: (value) { 
-																					setState(() { textField2 = value; });
-																				},
-																				decoration: InputDecoration(
-																					hintText: "Lấy thông tin từ trang 1",
-																					isDense: true,
-																					contentPadding: const EdgeInsets.only( top: 10, bottom: 10, left: 23, right: 23),
-																					border: InputBorder.none,
-																					focusedBorder: InputBorder.none,
-																					filled: false,
-																				),
-																			),
-																		),
-																	),
-																	Container(
-																		margin: const EdgeInsets.only( bottom: 13, left: 25),
-																		child: Text(
-																			"Mật khẩu",
-																			style: TextStyle(
-																				color: Color(0xFF000000),
-																				fontSize: 16,
-																				fontWeight: FontWeight.bold,
-																			),
-																		),
-																	),
-																	IntrinsicHeight(
-																		child: Container(
-																			decoration: BoxDecoration(
-																				border: Border.all(
-																					color: Color(0x80000000),
-																					width: 1,
-																				),
-																				borderRadius: BorderRadius.circular(10),
-																				color: Color(0x40D9D9D9),
-																			),
-																			padding: const EdgeInsets.symmetric(vertical: 5),
-																			margin: const EdgeInsets.only( bottom: 60, left: 16, right: 16),
-																			width: double.infinity,
-																			child: Row(
-																				mainAxisAlignment: MainAxisAlignment.spaceBetween,
-																				children: [
-																					Container(
-																						margin: const EdgeInsets.only( left: 23),
-																						child: Text(
-																							"Nhập mật khẩu",
-																							style: TextStyle(
-																								color: Color(0xFF000000),
-																								fontSize: 16,
-																								fontWeight: FontWeight.bold,
-																							),
-																						),
-																					),
-																					Container(
-																						margin: const EdgeInsets.only( right: 8),
-																						width: 30,
-																						height: 30,
-																						child: Image.network(
-																							"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/qkhqwq0x_expires_30_days.png",
-																							fit: BoxFit.fill,
-																						)
-																					),
-																				]
-																			),
-																		),
-																	),
-																]
-															),
-														),
-													),
-													IntrinsicHeight(
-														child: Container(
-															margin: const EdgeInsets.only( bottom: 48),
-															width: double.infinity,
-															child: Column(
-																children: [
-																	InkWell(
-																		onTap: () { 
-                                      Navigator.push(context, MaterialPageRoute(builder: (context) => TaiKhoanIPhone131411()));
-                                     },
-																		child: IntrinsicWidth(
-																			child: IntrinsicHeight(
-																				child: Container(
-																					decoration: BoxDecoration(
-																						borderRadius: BorderRadius.circular(10),
-																						color: Color(0xFF728EE9),
-																					),
-																					padding: const EdgeInsets.only( top: 11, bottom: 11, left: 58, right: 58),
-																					child: Column(
-																						crossAxisAlignment: CrossAxisAlignment.start,
-																						children: [
-																							Text(
-																								"Tiếp theo",
-																								style: TextStyle(
-																									color: Color(0xFF0E2C97),
-																									fontSize: 18,
-																									fontWeight: FontWeight.bold,
-																								),
-																							),
-																						]
-																					),
-																				),
-																			),
-																		),
-																	),
-																]
-															),
-														),
-													),
-												],
-											)
-										),
-									),
-								),
-							),
-						],
-					),
-				),
-			),
-		);
-	}
+
+class _TaiKhoanIPhone131412State
+    extends State<TaiKhoanIPhone131412> {
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
+
+  bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
+
+  @override
+  void dispose() {
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _nextStep() async {
+    final password = _passwordController.text;
+    final confirmPassword = _confirmPasswordController.text;
+
+    if (password.isEmpty || confirmPassword.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Vui lòng nhập đầy đủ mật khẩu'),
+        ),
+      );
+      return;
+    }
+
+    if (password.length < 8) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Mật khẩu phải có ít nhất 8 ký tự'),
+        ),
+      );
+      return;
+    }
+
+    if (password != confirmPassword) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Mật khẩu xác nhận không khớp'),
+        ),
+      );
+      return;
+    }
+
+    final result = await Navigator.push<bool>(context,
+    MaterialPageRoute(builder: (_) => TaiKhoanIPhone131411(
+      fullName: widget.fullName,
+      email: widget.email,
+      password: password,
+      schoolId: widget.schoolId,
+      schoolName: widget.schoolName,
+      subjectId: widget.subjectId,
+      subjectName: widget.subjectName,
+      roleId: widget.roleId,
+    ),
+  ),
+);
+
+if (result == true && mounted) {
+  Navigator.pop(context, true);
+}
+}
+
+  Widget _passwordField({
+    required String label,
+    required TextEditingController controller,
+    required bool obscure,
+    required VoidCallback toggle,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontWeight: FontWeight.w600,
+            fontSize: 14,
+          ),
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: controller,
+          obscureText: obscure,
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: Colors.white,
+            hintText: 'Nhập $label',
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 14,
+              vertical: 14,
+            ),
+            suffixIcon: IconButton(
+              onPressed: toggle,
+              icon: Icon(
+                obscure
+                    ? Icons.visibility_off
+                    : Icons.visibility,
+              ),
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide.none,
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: _background,
+      appBar: AppBar(
+        backgroundColor: _background,
+        elevation: 0,
+        foregroundColor: _navy,
+        title: const Text(
+          'Thông tin đăng nhập',
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(22),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const _StepHeader(),
+            const SizedBox(height: 28),
+
+            const Center(
+              child: Text(
+                'Thông tin đăng nhập',
+                style: TextStyle(
+                  color: Color(0xFF096D26),
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 25),
+
+            const Text(
+              'Email đăng nhập',
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 14,
+              ),
+            ),
+            const SizedBox(height: 8),
+
+            TextField(
+              readOnly: true,
+              controller: TextEditingController(
+                text: widget.email,
+              ),
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: Colors.grey.shade200,
+                prefixIcon: const Icon(Icons.email_outlined),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 22),
+
+            _passwordField(
+              label: 'Mật khẩu',
+              controller: _passwordController,
+              obscure: _obscurePassword,
+              toggle: () {
+                setState(() {
+                  _obscurePassword = !_obscurePassword;
+                });
+              },
+            ),
+
+            _passwordField(
+              label: 'Xác nhận mật khẩu',
+              controller: _confirmPasswordController,
+              obscure: _obscureConfirmPassword,
+              toggle: () {
+                setState(() {
+                  _obscureConfirmPassword =
+                      !_obscureConfirmPassword;
+                });
+              },
+            ),
+
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: const Color(0x75AEE0F5),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.info_outline, color: _navy),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Mật khẩu phải có ít nhất 8 ký tự. '
+                      'Hãy kiểm tra kỹ trước khi xác nhận tạo tài khoản.',
+                      style: TextStyle(fontSize: 13),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 35),
+
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 15,
+                      ),
+                      foregroundColor: Colors.black,
+                      backgroundColor: const Color(0x99A7D1EF),
+                      side: BorderSide.none,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: const Text('Quay lại'),
+                  ),
+                ),
+
+                const SizedBox(width: 15),
+
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: _nextStep,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFA6E5B8),
+                      foregroundColor: Colors.black,
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 15,
+                      ),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: const Text('Tiếp theo'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StepHeader extends StatelessWidget {
+  const _StepHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          children: List.generate(3, (index) {
+            final step = index + 1;
+
+            return Expanded(
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 16,
+                    backgroundColor: step <= 2
+                        ? const Color(0xFF5DDA76)
+                        : Colors.grey.shade300,
+                    child: Text(
+                      '$step',
+                      style: const TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  if (step != 3)
+                    Expanded(
+                      child: Container(
+                        height: 2,
+                        color: step < 2
+                            ? const Color(0xFF5DDA76)
+                            : Colors.grey.shade300,
+                      ),
+                    ),
+                ],
+              ),
+            );
+          }),
+        ),
+        const SizedBox(height: 8),
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Điền thông tin', style: TextStyle(fontSize: 10)),
+            Text('Thông tin đăng nhập', style: TextStyle(fontSize: 10)),
+            Text('Xác nhận', style: TextStyle(fontSize: 10)),
+          ],
+        ),
+      ],
+    );
+  }
 }

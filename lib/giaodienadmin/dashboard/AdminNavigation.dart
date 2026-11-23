@@ -37,8 +37,7 @@ class AdminBottomNavigation extends StatelessWidget {
       child: Row(
         children: [
           _AdminImageNavItem(
-            imageUrl:
-                'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/sbvfvzay_expires_30_days.png',
+            imageUrl:'',
             width: 30,
             height: 30,
             margin: const EdgeInsets.only(right: 23),
@@ -52,8 +51,7 @@ class AdminBottomNavigation extends StatelessWidget {
             allowActiveTap: allowActiveTap,
           ),
           _AdminImageNavItem(
-            imageUrl:
-                'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/lyl1k5wc_expires_30_days.png',
+            imageUrl:'',
             width: 25,
             height: 25,
             icon: Icons.grid_view_outlined,
@@ -67,8 +65,7 @@ class AdminBottomNavigation extends StatelessWidget {
           ),
           const Expanded(child: SizedBox()),
           _AdminImageNavItem(
-            imageUrl:
-                'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/gz87ra7o_expires_30_days.png',
+            imageUrl:'',
             width: 30,
             height: 30,
             icon: Icons.checklist_outlined,
@@ -80,12 +77,11 @@ class AdminBottomNavigation extends StatelessWidget {
           ),
           const Expanded(child: SizedBox()),
           _AdminImageNavItem(
-            imageUrl:
-                'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/q44pa5gi_expires_30_days.png',
+            imageUrl:'',
             width: 30,
             height: 30,
-            icon: Icons.notifications_none_outlined,
-            label: 'Thông báo',
+            icon: Icons.bar_chart,
+            label: 'Thống kê',
             keyValue: AdminRouteNames.notifications,
                         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe01TongQuan())),
 
@@ -94,8 +90,7 @@ class AdminBottomNavigation extends StatelessWidget {
           ),
           const Expanded(child: SizedBox()),
           _AdminImageNavItem(
-            imageUrl:
-                'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/eys8re04_expires_30_days.png',
+            imageUrl:'',
             width: 30,
             height: 30,
             icon: Icons.person_outline,

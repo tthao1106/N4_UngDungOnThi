@@ -62,10 +62,8 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
                                         ),
                                         width: 35,
                                         height: 35,
-                                        child: Image.network(
-                                          "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/51ed27dk_expires_30_days.png",
-                                          fit: BoxFit.fill,
-                                        ),
+                                        child: Icon(Icons.arrow_back)
+                                        
                                       ),
                                     ),
                                     Text(
@@ -469,15 +467,7 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
                                                           ),
                                                         ),
                                                       ),
-                                                      Text(
-                                                        "Soạn và theo dõi thông báo",
-                                                        style: TextStyle(
-                                                          color: Color(
-                                                            0xFF4A5B6B,
-                                                          ),
-                                                          fontSize: 12,
-                                                        ),
-                                                      ),
+                                                      
                                                     ],
                                                   ),
                                                 ),

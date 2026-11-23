@@ -54,7 +54,9 @@ class DangNhapState extends State<DangNhap> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
           Image.asset('assets/images/login_logo.png', width: 320, height: 320),
-          SizedBox(height: 20),
+          SizedBox(height: 15),
+          Container(child: Text("Ứng dụng ôn thi THPTQG", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25))),
+          SizedBox(height:20),
           ButtonForAll('Đăng ký tài khoản', () {
             Navigator.push(context, MaterialPageRoute(builder: (context) => DangNhapIPhone131424()));
           }),

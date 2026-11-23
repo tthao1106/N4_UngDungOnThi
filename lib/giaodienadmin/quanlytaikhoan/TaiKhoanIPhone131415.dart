@@ -9,7 +9,7 @@ class TaiKhoanIPhone131415 extends StatefulWidget {
   const TaiKhoanIPhone131415({super.key});
 
   @override
-  TaiKhoanIPhone131415State createState() =>
+  State<TaiKhoanIPhone131415> createState() =>
       TaiKhoanIPhone131415State();
 }
 
@@ -49,10 +49,7 @@ class TaiKhoanIPhone131415State
             horizontal: 18,
           ),
           decoration: BoxDecoration(
-            border: Border.all(
-              color: _green,
-              width: 1,
-            ),
+            border: Border.all(color: _green, width: 1),
             borderRadius: BorderRadius.circular(10),
             color: _white,
           ),
@@ -97,7 +94,6 @@ class TaiKhoanIPhone131415State
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                       ),
-                      softWrap: true,
                     ),
                   ],
                 ),
@@ -109,34 +105,49 @@ class TaiKhoanIPhone131415State
     );
   }
 
-  Widget _cancelButton() {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () {
-          Navigator.push(context, MaterialPageRoute(builder: (context) => const TaiKhoanIPhone13149()));
-        },
-        borderRadius: BorderRadius.circular(10),
-        child: Container(
-          width: double.infinity,
-          margin: const EdgeInsets.symmetric(horizontal: 23),
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: _cancelColor,
-          ),
-          child: const Text(
-            'Hủy',
-            style: TextStyle(
-              color: _black,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+  Future<void> _openTeacherForm(String roleId) async {
+    final result = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => TaiKhoanIPhone131413(
+          initialRoleId: roleId,
         ),
       ),
     );
+
+    if (result == true && mounted) {
+      Navigator.pop(context, true);
+    }
+  }
+
+  Future<void> _openStudentForm() async {
+    final result = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const TaiKhoanIPhone131418(),
+      ),
+    );
+
+    if (result == true && mounted) {
+      Navigator.pop(context, true);
+    }
+  }
+
+  Future<void> _openAdminForm() async {
+    final result = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const TaiKhoanIPhone131419(),
+      ),
+    );
+
+    if (result == true && mounted) {
+      Navigator.pop(context, true);
+    }
+  }
+
+  void _cancel() {
+    Navigator.pop(context, false);
   }
 
   @override
@@ -144,98 +155,94 @@ class TaiKhoanIPhone131415State
     return Scaffold(
       backgroundColor: _background,
       body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.only(
-                  top: 44,
-                  bottom: 24,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: 268,
-                      margin: const EdgeInsets.only(bottom: 38),
-                      child: const Text(
-                        'Vui lòng chọn tài khoản bạn muốn thêm',
-                        style: TextStyle(
-                          color: _titleGreen,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-
-                    // Card Giáo viên
-                    _accountCard(
-                      imageUrl:
-                          'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/n4iijnyj_expires_30_days.png',
-                      title: 'Giáo viên',
-                      description: 'Tạo tài khoản giáo viên',
-                      imageSize: 45,
-                      horizontalMargin: 23,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                TaiKhoanIPhone131413(),
-                          ),
-                        );
-                      },
-                    ),
-
-                    // Card Học sinh
-                    _accountCard(
-                      imageUrl:
-                          'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/4kx6rqnc_expires_30_days.png',
-                      title: 'Học sinh',
-                      description: 'Liên kết với trường học',
-                      imageSize: 50,
-                      verticalPadding: 15,
-                      horizontalMargin: 23,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const TaiKhoanIPhone131418(),
-                          ),
-                        );
-                      },
-                    ),
-
-                    // Card Quản trị viên
-                    _accountCard(
-                      imageUrl:
-                          'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/6fdr6poa_expires_30_days.png',
-                      title: 'Quản trị viên',
-                      description: 'Quản lý hệ thống',
-                      imageSize: 50,
-                      verticalPadding: 16,
-                      horizontalMargin: 20,
-                    
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const TaiKhoanIPhone131419(),
-                          ),
-                        );
-                      },
-                    ),
-
-                    // Nút Hủy
-                    _cancelButton(),
-                  ],
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.only(top: 44, bottom: 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 268,
+                margin: const EdgeInsets.only(bottom: 38),
+                child: const Text(
+                  'Vui lòng chọn tài khoản bạn muốn thêm',
+                  style: TextStyle(
+                    color: _titleGreen,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
               ),
-            ),
-          ],
+
+              // Giáo viên
+              _accountCard(
+                imageUrl:
+                    'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/n4iijnyj_expires_30_days.png',
+                title: 'Giáo viên',
+                description: 'Tạo tài khoản giáo viên',
+                imageSize: 45,
+                onTap: () => _openTeacherForm('R02'),
+              ),
+
+              // Trưởng bộ môn
+              _accountCard(
+                imageUrl:
+                    'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/n4iijnyj_expires_30_days.png',
+                title: 'Trưởng bộ môn',
+                description: 'Tạo tài khoản trưởng bộ môn',
+                imageSize: 45,
+                onTap: () => _openTeacherForm('R03'),
+              ),
+
+              // Học sinh
+              _accountCard(
+                imageUrl:
+                    'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/4kx6rqnc_expires_30_days.png',
+                title: 'Học sinh',
+                description: 'Liên kết với trường học',
+                imageSize: 50,
+                verticalPadding: 15,
+                onTap: _openStudentForm,
+              ),
+
+              // Quản trị viên
+              _accountCard(
+                imageUrl:
+                    'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/6fdr6poa_expires_30_days.png',
+                title: 'Quản trị viên',
+                description: 'Quản lý hệ thống',
+                imageSize: 50,
+                onTap: _openAdminForm,
+              ),
+
+              // Hủy
+              Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: _cancel,
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.symmetric(horizontal: 23),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: _cancelColor,
+                    ),
+                    child: const Text(
+                      'Hủy',
+                      style: TextStyle(
+                        color: _black,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

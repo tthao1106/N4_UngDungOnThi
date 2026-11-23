@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhap.dart';
 
@@ -22,8 +23,11 @@ import 'package:ungdungonthi/giaodienadmin/trangcanhan/CaNhan01HoSo.dart';
 // nằm trong thư mục khác.
 import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/CaiDat.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+  ]);
   runApp(const UngDungOnThi());
 }
 

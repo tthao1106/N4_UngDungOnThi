@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/models/admin/exam_draft.dart';
 
 const _blue = Color(0xFF144497);
 const _navy = Color(0xFF072C56);
@@ -29,14 +30,32 @@ class _Section {
   });
 }
 
-class De06TaoDeBuoc2CauTrucNguVan extends StatefulWidget
-{
-  const De06TaoDeBuoc2CauTrucNguVan({super.key});
+class De06TaoDeBuoc2CauTrucNguVan extends StatefulWidget {
+  final ExamDraft draft;
+
+  const De06TaoDeBuoc2CauTrucNguVan({
+    super.key,
+    required this.draft,
+  });
+
   @override
-  De06TaoDeBuoc2CauTrucNguVanState createState() => De06TaoDeBuoc2CauTrucNguVanState();
-  
+  De06TaoDeBuoc2CauTrucNguVanState createState() =>
+      De06TaoDeBuoc2CauTrucNguVanState();
 }
 class De06TaoDeBuoc2CauTrucNguVanState extends State<De06TaoDeBuoc2CauTrucNguVan> {
+
+  @override
+void initState() {
+  super.initState();
+
+  widget.draft.subjectName = 'Ngữ văn';
+  widget.draft.duration = 120;
+
+  // Mỗi phần Ngữ văn chọn đúng 1 câu hỏi.
+  widget.draft.multipleChoiceCount = 1;
+  widget.draft.trueFalseCount = 1;
+  widget.draft.shortAnswerCount = 1;
+}
 	String textField1 = '';
 	@override
 	Widget build(BuildContext context) {
@@ -794,7 +813,9 @@ class De06TaoDeBuoc2CauTrucNguVanState extends State<De06TaoDeBuoc2CauTrucNguVan
 																					),
 																					Expanded(
 																						child: InkWell(
-																							onTap: () { print('Pressed'); },
+																							onTap: () {
+                                                Navigator.maybePop(context);
+                                              },
 																							child: IntrinsicHeight(
 																								child: Container(
 																									decoration: BoxDecoration(

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De09ChonCauHoiChonChuyenDe.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De12ChonNgauNhienTheoMaTran.dart';
+import 'package:ungdungonthi/models/admin/exam_draft.dart';
 
 const _navy = Color(0xFF072C56);
 const _blue = Color(0xFF144497);
@@ -11,7 +12,8 @@ const _background = Color(0xFFF6F4F0);
 const _border = Color(0xFFCBD5E1);
 
 class De08SoanDeChiTietPhanII extends StatefulWidget {
-  const De08SoanDeChiTietPhanII({super.key});
+  final ExamDraft draft;
+  const De08SoanDeChiTietPhanII({super.key, required this.draft});
 
   @override
   State<De08SoanDeChiTietPhanII> createState() =>
@@ -335,7 +337,7 @@ class De08SoanDeChiTietPhanIIState
                   context,
                   MaterialPageRoute(
                     builder: (context) =>
-                        const De09ChonCauHoiChonChuyenDe(),
+                        De09ChonCauHoiChonChuyenDe(draft: widget.draft, partNumber: 2),
                   ),
                 );
               },

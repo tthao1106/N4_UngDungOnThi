@@ -1,395 +1,468 @@
+
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIphone131425.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIphone131426.dart';
+import 'package:ungdungonthi/services/auth_service.dart';
+import 'package:ungdungonthi/services/google_auth_service.dart';
 
 class DangNhapIPhone131424 extends StatefulWidget {
   const DangNhapIPhone131424({super.key});
+
   @override
-  DangNhapIPhone131424State createState() => DangNhapIPhone131424State();
+  DangNhapIPhone131424State createState() =>
+      DangNhapIPhone131424State();
 }
 
-class DangNhapIPhone131424State extends State<DangNhapIPhone131424> {
-  String textField1 = '';
-  String textField2 = '';
-  String textField3 = '';
+class DangNhapIPhone131424State
+    extends State<DangNhapIPhone131424> {
+
+  // Dữ liệu nhập
+  String textField1 = ''; // Họ tên
+  String textField2 = ''; // Email
+  String textField3 = ''; // Mật khẩu
+  String textField4 = ''; // Nhập lại mật khẩu
+
+  // Trạng thái giao diện
+  bool isAcceptedTerms = false;
+  bool isLoading = false;
+  bool isPasswordVisible = false;
+  bool isConfirmPasswordVisible = false;
+
+  static const _black = Color(0xFF000000);
+  static const _white = Color(0xFFFFFFFF);
+
+  static const _fieldTextStyle = TextStyle(
+    color: _black,
+    fontSize: 20,
+    fontWeight: FontWeight.bold,
+  );
+
+  // Hiển thị thông báo
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  // Khung nhập liệu dùng chung
+  Widget _buildField({
+    required String text,
+    required ValueChanged<String> onChanged,
+    bool obscureText = false,
+    Widget? suffixIcon,
+    TextInputType keyboardType = TextInputType.text,
+    double bottom = 30,
+  }) {
+    return Container(
+      width: double.infinity,
+      margin: EdgeInsets.only(
+        bottom: bottom,
+        left: 15,
+        right: 15,
+      ),
+      decoration: BoxDecoration(
+        border: Border.all(color: _black, width: 1),
+        borderRadius: BorderRadius.circular(10),
+        color: _white,
+      ),
+      child: TextField(
+        obscureText: obscureText,
+        keyboardType: keyboardType,
+        style: _fieldTextStyle,
+        onChanged: onChanged,
+        decoration: InputDecoration(
+          hintText: text,
+          hintStyle: const TextStyle(
+            fontSize: 16,
+            color: Colors.grey,
+            fontWeight: FontWeight.normal,
+          ),
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(
+            vertical: 15,
+            horizontal: 29,
+          ),
+          border: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          filled: false,
+          suffixIcon: suffixIcon,
+        ),
+      ),
+    );
+  }
+
+  // Nút dùng chung
+  Widget _buildButton({
+    required String text,
+    required VoidCallback onTap,
+    required Color bgColor,
+    required Color textColor,
+    required double radius,
+    required EdgeInsets margin,
+    String? iconPath,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(radius),
+      child: Container(
+        width: double.infinity,
+        margin: margin,
+        padding: const EdgeInsets.symmetric(vertical: 15),
+        decoration: BoxDecoration(
+          border: Border.all(color: _black, width: 1),
+          borderRadius: BorderRadius.circular(radius),
+          color: bgColor,
+        ),
+        child: Row(
+          children: [
+            if (iconPath != null)
+              Container(
+                margin: const EdgeInsets.only(
+                  left: 30,
+                  right: 10,
+                ),
+                width: 40,
+                height: 40,
+                child: Image.asset(
+                  iconPath,
+                  fit: BoxFit.fill,
+                ),
+              ),
+
+            Expanded(
+              child: Text(
+                text,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: textColor,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+
+            if (iconPath != null)
+              const SizedBox(width: 58),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Xử lý đăng ký tài khoản
+  Future<void> _handleRegister() async {
+
+    // Kiểm tra họ tên
+    if (textField1.trim().isEmpty) {
+      _showMessage('Vui lòng nhập họ và tên');
+      return;
+    }
+
+    // Kiểm tra Email
+    if (textField2.trim().isEmpty) {
+      _showMessage('Vui lòng nhập Email');
+      return;
+    }
+
+    final emailRegex = RegExp(
+      r'^[\w\.-]+@[\w\.-]+\.\w+$',
+    );
+
+    if (!emailRegex.hasMatch(textField2.trim())) {
+      _showMessage('Email không hợp lệ');
+      return;
+    }
+
+    // Kiểm tra mật khẩu
+    if (textField3.isEmpty) {
+      _showMessage('Vui lòng nhập mật khẩu');
+      return;
+    }
+
+    if (textField3.length < 8) {
+      _showMessage('Mật khẩu phải có ít nhất 8 ký tự');
+      return;
+    }
+
+    // Kiểm tra xác nhận mật khẩu
+    if (textField4.isEmpty) {
+      _showMessage('Vui lòng nhập lại mật khẩu');
+      return;
+    }
+
+    if (textField3 != textField4) {
+      _showMessage('Mật khẩu xác nhận không khớp');
+      return;
+    }
+
+    // Kiểm tra điều khoản
+    if (!isAcceptedTerms) {
+      _showMessage(
+        'Vui lòng đồng ý với điều khoản sử dụng',
+      );
+      return;
+    }
+
+    // Bắt đầu gọi API
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      final result = await AuthService.registerFreeStudent(
+        fullName: textField1,
+        email: textField2,
+        password: textField3,
+        confirmPassword: textField4,
+      );
+
+      if (!mounted) return;
+
+      _showMessage(
+        result['message']?.toString() ??
+            'Đăng ký thành công!',
+      );
+
+      // Đăng ký thành công, quay về màn hình đăng nhập
+      Navigator.pop(context);
+
+    } catch (e) {
+      if (!mounted) return;
+
+      _showMessage(
+        e.toString().replaceFirst('Exception: ', ''),
+      );
+
+    } finally {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> handleGoogleLogin() async 
+  {
+    try
+    {
+      final idToken = await GoogleAuthService.signInAndGetIdToken();
+      final result = await AuthService.googleSignIn(idToken: idToken);
+      if(!mounted) return;
+      
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Xin chào: ${result['fullName']}")));
+    }
+    catch(e)
+    {
+      if(!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+    }
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: Container(
-          constraints: const BoxConstraints.expand(),
-          color: Color(0xFFFFFFFF),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: IntrinsicHeight(
-                  child: Container(
-                    color: Color(0xFFF6F4F0),
-                    width: double.infinity,
-                    height: double.infinity,
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.only(top: 36),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          IntrinsicWidth(
-                            child: IntrinsicHeight(
-                              child: Container(
-                                margin: const EdgeInsets.only(
-                                  bottom: 82,
-                                  left: 27,
-                                ),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      margin: const EdgeInsets.only(right: 23),
-                                      width: 35,
-                                      height: 35,
-                                      child: InkWell(
-                                        onTap: () {
-                                          Navigator.pop(context);
-                                        },
-                                        child: Image.network(
-                                          "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/eujcwrqh_expires_30_days.png",
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                    ),
-                                    Text(
-                                      "Tạo tài khoản",
-                                      style: TextStyle(
-                                        color: Color(0xFF072C56),
-                                        fontSize: 24,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
+          width: double.infinity,
+          height: double.infinity,
+          color: const Color(0xFFF6F4F0),
+
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(top: 36),
+
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+
+                // Header: nút back + tiêu đề
+                Container(
+                  margin: const EdgeInsets.only(
+                    bottom: 82,
+                    left: 27,
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(right: 23),
+                        width: 35,
+                        height: 35,
+                        child: InkWell(
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
+                          child: const Icon(
+                            Icons.arrow_back,
+                            size: 30,
+                            color: Color(0xFF072C56),
                           ),
-                          IntrinsicHeight(
-                            child: Container(
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: Color(0xFF000000),
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                                color: Color(0xFFFFFFFF),
-                              ),
-                              margin: const EdgeInsets.only(
-                                bottom: 30,
-                                left: 15,
-                                right: 15,
-                              ),
-                              width: double.infinity,
-                              child: TextField(
-                                style: TextStyle(
-                                  color: Color(0xFF000000),
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                onChanged: (value) {
-                                  setState(() {
-                                    textField1 = value;
-                                  });
-                                },
-                                decoration: InputDecoration(
-                                  hintText: "Họ và tên",
-                                  isDense: true,
-                                  contentPadding: const EdgeInsets.only(
-                                    top: 15,
-                                    bottom: 15,
-                                    left: 29,
-                                    right: 29,
-                                  ),
-                                  border: InputBorder.none,
-                                  focusedBorder: InputBorder.none,
-                                  filled: false,
-                                ),
-                              ),
-                            ),
-                          ),
-                          IntrinsicHeight(
-                            child: Container(
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: Color(0xFF000000),
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                                color: Color(0xFFFFFFFF),
-                              ),
-                              margin: const EdgeInsets.only(
-                                bottom: 30,
-                                left: 15,
-                                right: 15,
-                              ),
-                              width: double.infinity,
-                              child: TextField(
-                                style: TextStyle(
-                                  color: Color(0xFF000000),
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                onChanged: (value) {
-                                  setState(() {
-                                    textField2 = value;
-                                  });
-                                },
-                                decoration: InputDecoration(
-                                  hintText: "Email / Số điện thoại",
-                                  isDense: true,
-                                  contentPadding: const EdgeInsets.only(
-                                    top: 15,
-                                    bottom: 15,
-                                    left: 29,
-                                    right: 29,
-                                  ),
-                                  border: InputBorder.none,
-                                  focusedBorder: InputBorder.none,
-                                  filled: false,
-                                ),
-                              ),
-                            ),
-                          ),
-                          IntrinsicHeight(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: Color(0xFF000000),
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                                color: Color(0xFFFFFFFF),
-                              ),
-                              padding: const EdgeInsets.only(
-                                top: 12,
-                                bottom: 12,
-                                left: 29,
-                                right: 29,
-                              ),
-                              margin: const EdgeInsets.only(
-                                bottom: 33,
-                                left: 15,
-                                right: 15,
-                              ),
-                              width: double.infinity,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    "Mật khẩu",
-                                    style: TextStyle(
-                                      color: Color(0xFF000000),
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  Container(
-                                    width: 30,
-                                    height: 30,
-                                    child: Image.network(
-                                      "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/lp9tkkir_expires_30_days.png",
-                                      fit: BoxFit.fill,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          IntrinsicHeight(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: Color(0xFF000000),
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                                color: Color(0xFFFFFFFF),
-                              ),
-                              padding: const EdgeInsets.only(
-                                top: 12,
-                                bottom: 12,
-                                left: 29,
-                                right: 29,
-                              ),
-                              margin: const EdgeInsets.only(
-                                bottom: 20,
-                                left: 15,
-                                right: 15,
-                              ),
-                              width: double.infinity,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    "Nhập lại mật khẩu",
-                                    style: TextStyle(
-                                      color: Color(0xFF000000),
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  Container(
-                                    width: 30,
-                                    height: 30,
-                                    child: Image.network(
-                                      "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/adoowrc3_expires_30_days.png",
-                                      fit: BoxFit.fill,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          IntrinsicWidth(
-                            child: IntrinsicHeight(
-                              child: Container(
-                                margin: const EdgeInsets.only(
-                                  bottom: 47,
-                                  left: 27,
-                                ),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      margin: const EdgeInsets.only(right: 13),
-                                      width: 20,
-                                      height: 20,
-                                      child: Image.network(
-                                        "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/jyd1l4i5_expires_30_days.png",
-                                        fit: BoxFit.fill,
-                                      ),
-                                    ),
-                                    Container(
-                                      width: 248,
-                                      child: Text(
-                                        "Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật",
-                                        style: TextStyle(
-                                          color: Color(0xFF000000),
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          InkWell(
-                            onTap: () {
-                              Navigator.push(context,MaterialPageRoute(builder: (context) => DangNhapIPhone131425()),);
-                            },
-                            child: IntrinsicHeight(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    color: Color(0xFF000000),
-                                    width: 1,
-                                  ),
-                                  borderRadius: BorderRadius.circular(25),
-                                  color: Color(0xFF0D4973),
-                                ),
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 15,
-                                ),
-                                margin: const EdgeInsets.only(
-                                  bottom: 20,
-                                  left: 45,
-                                  right: 45,
-                                ),
-                                width: double.infinity,
-                                child: Column(
-                                  children: [
-                                    Text(
-                                      "Đăng ký",
-                                      style: TextStyle(
-                                        color: Color(0xFFFFFFFF),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          IntrinsicHeight(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: Color(0xFF000000),
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                                color: Color(0xFFFFFFFF),
-                              ),
-                              margin: const EdgeInsets.only(
-                                bottom: 48,
-                                left: 15,
-                                right: 15,
-                              ),
-                              width: double.infinity,
-                              child: Row(
-                                children: [
-                                  Container(
-                                    margin: const EdgeInsets.only(
-                                      left: 29,
-                                      right: 23,
-                                    ),
-                                    width: 35,
-                                    height: 35,
-                                    child: Image.network(
-                                      "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/2bhc5642_expires_30_days.png",
-                                      fit: BoxFit.fill,
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Container(
-                                      alignment: Alignment.center,
-                                      margin: const EdgeInsets.only(right: 4),
-                                      width: double.infinity,
-                                      child: InkWell(
-                                        onTap: () {
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) => DangNhapIPhone131426(),
-                                            ),
-                                          );
-                                        },
-                                        child: const Center(
-                                          child: Text(
-                                            "Đăng nhập với Google",
-                                            style: TextStyle(
-                                              color: Color(0xFF0E4974),
-                                              fontSize: 20,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
+
+                      const Text(
+                        "Tạo tài khoản",
+                        style: TextStyle(
+                          color: Color(0xFF072C56),
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ],
+
+                // Họ và tên
+                _buildField(
+                  text: "Họ và tên",
+                  onChanged: (v) {
+                    textField1 = v;
+                  },
+                ),
+
+                // Email
+                _buildField(
+                  text: "Email",
+                  onChanged: (v) {
+                    textField2 = v;
+                  },
+                  keyboardType: TextInputType.emailAddress,
+                ),
+
+                // Mật khẩu
+                _buildField(
+                  text: "Mật khẩu",
+                  onChanged: (v) {
+                    textField3 = v;
+                  },
+                  obscureText: !isPasswordVisible,
+                  bottom: 33,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      isPasswordVisible
+                          ? Icons.visibility
+                          : Icons.visibility_off,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        isPasswordVisible =
+                            !isPasswordVisible;
+                      });
+                    },
+                  ),
+                ),
+
+                // Nhập lại mật khẩu
+                _buildField(
+                  text: "Nhập lại mật khẩu",
+                  onChanged: (v) {
+                    textField4 = v;
+                  },
+                  obscureText: !isConfirmPasswordVisible,
+                  bottom: 20,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      isConfirmPasswordVisible
+                          ? Icons.visibility
+                          : Icons.visibility_off,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        isConfirmPasswordVisible =
+                            !isConfirmPasswordVisible;
+                      });
+                    },
+                  ),
+                ),
+
+                // Checkbox điều khoản
+                Container(
+                  margin: const EdgeInsets.only(
+                    bottom: 47,
+                    left: 27,
+                    right: 20,
+                  ),
+
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 30,
+                        height: 25,
+                        child: Checkbox(
+                          value: isAcceptedTerms,
+                          activeColor: const Color(0xFF0D4973),
+                          onChanged: (value) {
+                            setState(() {
+                              isAcceptedTerms =
+                                  value ?? false;
+                            });
+                          },
+                        ),
+                      ),
+
+                      const SizedBox(width: 13),
+
+                      const Expanded(
+                        child: Text(
+                          "Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật",
+                          style: TextStyle(
+                            color: _black,
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Nút Đăng ký
+                _buildButton(
+                  text: isLoading
+                      ? "Đang đăng ký..."
+                      : "Đăng ký",
+
+                  onTap: isLoading
+                      ? () {}
+                      : _handleRegister,
+
+                  bgColor: const Color(0xFF0D4973),
+                  textColor: _white,
+                  radius: 25,
+
+                  margin: const EdgeInsets.only(
+                    bottom: 20,
+                    left: 45,
+                    right: 45,
+                  ),
+                ),
+
+                // Nút Đăng nhập với Google
+                _buildButton(
+                  text: "Đăng nhập với Google",
+
+                  onTap: () {
+                    handleGoogleLogin();
+                  },
+
+                  bgColor: _white,
+                  textColor: const Color(0xFF0E4974),
+                  radius: 10,
+
+                  margin: const EdgeInsets.only(
+                    bottom: 48,
+                    left: 15,
+                    right: 15,
+                  ),
+
+                  iconPath: 'assets/images/google_logo.png',
+                ),
+              ],
+            ),
           ),
         ),
       ),

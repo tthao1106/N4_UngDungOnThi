@@ -4,6 +4,14 @@ import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone131426.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone131427.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone13143.dart';
 import 'package:ungdungonthi/services/auth_service.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/TrangChu.dart'
+    as HS;
+import 'package:ungdungonthi/giaodiengiaovien/trangchu/gv_dashboard.dart' as GV;
+import 'package:ungdungonthi/giaodientruongbomon/trangchu/tbm_dashboard.dart'
+    as TBM;
+import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart'
+    as QTV;
+import 'package:ungdungonthi/services/google_auth_service.dart';
 
 // ===== Định dạng dùng chung (khai báo trước) =====
 const _bgColor = Color(0xFFF6F3F0);
@@ -13,23 +21,31 @@ const _googleBlue = Color(0xFF0E4974);
 
 /// Viền đen + bo góc, dùng cho ô nhập và các nút
 ShapeBorder _outline(double radius) => RoundedRectangleBorder(
-      side: const BorderSide(color: Colors.black, width: 1),
-      borderRadius: BorderRadius.circular(radius),
-    );
+  side: const BorderSide(color: Colors.black, width: 1),
+  borderRadius: BorderRadius.circular(radius),
+);
 
 /// Ô nhập liệu tái sử dụng
-class _AuthField extends StatelessWidget {
+class _AuthField extends StatefulWidget {
   final TextEditingController controller;
   final String hint;
   final bool obscure;
   final TextInputType? keyboardType;
+  final bool showPasswordToggle;
 
   const _AuthField({
     required this.controller,
     required this.hint,
     this.obscure = false,
     this.keyboardType,
+    this.showPasswordToggle = false,
   });
+  @override
+  State<_AuthField> createState() => _AuthFieldState();
+}
+
+class _AuthFieldState extends State<_AuthField> {
+  bool isPasswordVisible = false;
 
   @override
   Widget build(BuildContext context) {
@@ -39,15 +55,29 @@ class _AuthField extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: TextField(
-          controller: controller,
-          obscureText: obscure,
-          keyboardType: keyboardType,
+          controller: widget.controller,
+          obscureText: widget.obscure && !isPasswordVisible,
+          keyboardType: widget.keyboardType,
           style: const TextStyle(fontSize: 16),
           decoration: InputDecoration(
-            hintText: hint,
+            hintText: widget.hint,
             isDense: true,
             contentPadding: const EdgeInsets.symmetric(vertical: 18),
             border: InputBorder.none,
+            suffixIcon: widget.showPasswordToggle
+                ? IconButton(
+                    icon: Icon(
+                      isPasswordVisible
+                          ? Icons.visibility
+                          : Icons.visibility_off,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        isPasswordVisible = !isPasswordVisible;
+                      });
+                    },
+                  )
+                : null,
           ),
         ),
       ),
@@ -113,61 +143,132 @@ class DangNhapIPhone13142 extends StatefulWidget {
 }
 
 class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
-  bool _isLoading = false;
-
-  Future<void> _login() async {
-  final email = _accountCtrl.text.trim();
-  final password = _passwordCtrl.text;
-
-  if (email.isEmpty || password.isEmpty) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Vui lòng nhập Email và mật khẩu'),
-      ),
-    );
-    return;
-  }
-
-  setState(() => _isLoading = true);
-
-  try {
-    final result = await AuthService.login(
-      email: email,
-      password: password,
-    );
-
-    if (!mounted) return;
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Đăng nhập thành công! Xin chào ${result['fullName']}',
-        ),
-        backgroundColor: Colors.green,
-      ),
-    );
-
-    // Đã lưu token. Bước tiếp theo sẽ điều hướng theo Role.
-  } catch (e) {
-    if (!mounted) return;
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          e.toString().replaceFirst('Exception: ', ''),
-        ),
-        backgroundColor: Colors.red,
-      ),
-    );
-  } finally {
-    if (mounted) {
-      setState(() => _isLoading = false);
-    }
-  }
-}
   final _accountCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
-  bool _rememberMe = false;
+  bool _isLoading = false;
+
+  Future<void> handleGoogleLogin() async {
+    if (_isLoading) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      // Bước 1: Đăng nhập Google và lấy ID Token
+      final idToken = await GoogleAuthService.signInAndGetIdToken();
+
+      // Bước 2: Gửi ID Token đến API Backend
+      final result = await AuthService.googleSignIn(idToken: idToken);
+
+      if (!mounted) return;
+
+      // Bước 3: Lấy vai trò tài khoản
+      final roleId = result['roleId'];
+
+      if (roleId == null) {
+        throw Exception('Không tìm thấy thông tin vai trò tài khoản');
+      }
+
+      // Bước 4: Chào người dùng
+      _showSnack(
+        'Đăng nhập thành công! Xin chào ${result['fullName'] ?? ''}',
+        color: Colors.green,
+      );
+
+      // Bước 5: Chuyển đến Dashboard theo vai trò
+      _navigateByRole(
+        result['roleId'].toString(),
+        result['fullName']?.toString() ?? '',
+        result['avatar']?.toString(),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      _showSnack(
+        e.toString().replaceFirst('Exception: ', ''),
+        color: Colors.red,
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  void _showSnack(String msg, {Color? color}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(msg), backgroundColor: color));
+  }
+
+  Future<void> _login() async {
+    final email = _accountCtrl.text.trim();
+    final password = _passwordCtrl.text;
+
+    if (email.isEmpty || password.isEmpty) {
+      _showSnack('Vui lòng nhập Email và mật khẩu');
+      return;
+    }
+
+    setState(() => _isLoading = true);
+    try {
+      final result = await AuthService.login(email: email, password: password);
+      if (!mounted) return;
+
+      final roleId = result['roleId'];
+      if (roleId == null) {
+        throw Exception('Không tìm thấy thông tin vai trò tài khoản');
+      }
+
+      _showSnack(
+        'Đăng nhập thành công! Xin chào ${result['fullName'] ?? ''}',
+        color: Colors.green,
+      );
+      _navigateByRole(
+        result['roleId'].toString(),
+        result['fullName']?.toString() ?? '',
+        result['avatar']?.toString(),
+      );
+    } catch (e) {
+      _showSnack(
+        e.toString().replaceFirst('Exception: ', ''),
+        color: Colors.red,
+      );
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  void _navigateByRole(String roleId, String fullName, String? avatar) {
+    final Widget page;
+    switch (roleId) {
+      case 'R01':
+        page = const HS.TrangChu();
+        break;
+      case 'R02':
+        page = GV.GvDashboard();
+        break;
+      case 'R03':
+        page = TBM.TbmDashboard();
+        break;
+      case 'R04':
+        page = QTV.DashboardIPhone13145(fullName: fullName, avatar: avatar);
+
+        break;
+      default:
+        _showSnack(
+          'Vai trò không hợp lệ. Vui lòng liên hệ quản trị viên.',
+          color: Colors.red,
+        );
+        return;
+    }
+    // pushReplacement để bấm Back không quay lại màn đăng nhập
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => page));
+  }
 
   @override
   void dispose() {
@@ -186,8 +287,10 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, box) {
-            final logoSize =
-                min(280.0, min(box.maxWidth * 0.6, box.maxHeight * 0.35));
+            final logoSize = min(
+              280.0,
+              min(box.maxWidth * 0.6, box.maxHeight * 0.35),
+            );
 
             return SingleChildScrollView(
               child: ConstrainedBox(
@@ -213,7 +316,7 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
                           const FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
-                              "Đăng nhập tài khoản",
+                              "Welcome back!",
                               style: TextStyle(
                                 fontSize: 36,
                                 fontWeight: FontWeight.bold,
@@ -231,45 +334,50 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
                             controller: _passwordCtrl,
                             hint: "Mật khẩu",
                             obscure: true,
+                            showPasswordToggle: true,
                           ),
                           const SizedBox(height: 8),
                           Row(
                             children: [
-                              SizedBox(
-                                width: 24,
-                                height: 24,
-                                child: Checkbox(
-                                  value: _rememberMe,
-                                  activeColor: _blue,
-                                  onChanged: (v) =>
-                                      setState(() => _rememberMe = v ?? false),
-                                ),
-                              ),
+                              // SizedBox(
+                              //   width: 24,
+                              //   height: 24,
+                              //   child: Checkbox(
+                              //     value: _rememberMe,
+                              //     activeColor: _blue,
+                              //     onChanged: (v) =>
+                              //         setState(() => _rememberMe = v ?? false),
+                              //   ),
+                              // ),
                               const SizedBox(width: 8),
-                              const Flexible(
-                                child: Text(
-                                  "Nhớ tài khoản",
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(color: _blue, fontSize: 15),
-                                ),
-                              ),
+                              // const Flexible(
+                              //   child: Text(
+                              //     "Nhớ tài khoản",
+                              //     overflow: TextOverflow.ellipsis,
+                              //     style: TextStyle(color: _blue, fontSize: 15),
+                              //   ),
+                              // ),
                               const Spacer(),
-                              InkWell(
-                                onTap: () => _go(const DangNhapIPhone13143()),
-                                child: const Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 8),
-                                  child: Text(
-                                    "Quên mật khẩu?",
-                                    style:
-                                        TextStyle(color: _blue, fontSize: 15),
-                                  ),
-                                ),
-                              ),
+                              // InkWell(
+                              //   onTap: () => _go(const DangNhapIPhone13143()),
+                              //   child: const Padding(
+                              //     padding: EdgeInsets.symmetric(vertical: 8),
+                              //     child: Text(
+                              //       "Quên mật khẩu?",
+                              //       style: TextStyle(
+                              //         color: _blue,
+                              //         fontSize: 15,
+                              //       ),
+                              //     ),
+                              //   ),
+                              // ),
                             ],
                           ),
                           const SizedBox(height: 20),
                           _AuthButton(
-                            text: _isLoading ? "Đang đăng nhập..." : "Đăng nhập",
+                            text: _isLoading
+                                ? "Đang đăng nhập..."
+                                : "Đăng nhập",
                             bg: _navy,
                             fg: Colors.white,
                             radius: 25,
@@ -285,7 +393,7 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
                             radius: 25,
                             vPadding: 15,
                             hMargin: 28,
-                            onTap: () => _go(const DangNhapIPhone131426()),
+                            onTap: () => handleGoogleLogin(),
                           ),
                           const SizedBox(height: 32),
                           const Text(

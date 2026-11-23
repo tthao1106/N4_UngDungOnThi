@@ -42,10 +42,7 @@ class De16TaoDeThanhCongState extends State<De16TaoDeThanhCong> {
 																		height: 130,
 																		child: ClipRRect(
 																			borderRadius: BorderRadius.circular(65),
-																			child: Image.network(
-																				"https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/fb9wr6kv_expires_30_days.png",
-																				fit: BoxFit.fill,
-																			)
+																			child: Icon(Icons.check_circle, color: Color(0xFF2E7D32), size:75,)																		
 																		)
 																	),
 																	IntrinsicHeight(
@@ -148,36 +145,7 @@ class De16TaoDeThanhCongState extends State<De16TaoDeThanhCong> {
 																			width: double.infinity,
 																			child: Column(
 																				children: [
-																					InkWell(
-																						onTap: () { 
-                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const De19XemDeToan()));
-                                             },
-																						child: IntrinsicWidth(
-																							child: IntrinsicHeight(
-																								child: Container(
-																									decoration: BoxDecoration(
-																										borderRadius: BorderRadius.circular(10),
-																										color: Color(0x82139037),
-																									),
-																									padding: const EdgeInsets.only( top: 12, bottom: 12, left: 96, right: 96),
-																									margin: const EdgeInsets.only( bottom: 12),
-																									child: Column(
-																										crossAxisAlignment: CrossAxisAlignment.start,
-																										children: [
-																											Text(
-																												"Xem đề",
-																												style: TextStyle(
-																													color: Color(0xFF000000),
-																													fontSize: 16,
-																													fontWeight: FontWeight.bold,
-																												),
-																											),
-																										]
-																									),
-																								),
-																							),
-																						),
-																					),
+																					
 																					InkWell(
 																						onTap: () { 
                                               Navigator.push(context, MaterialPageRoute(builder: (context) => const De01DanhSachDeThi()));

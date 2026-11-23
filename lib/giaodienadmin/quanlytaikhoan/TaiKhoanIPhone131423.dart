@@ -421,9 +421,9 @@ class TaiKhoanIPhone131423State extends State<TaiKhoanIPhone131423> {
 																		),
 																	),
 																	InkWell(
-																		onTap: () { 
-                                      Navigator.push(context, MaterialPageRoute(builder: (context) => TaiKhoanIPhone131422()));
-                                     },
+																		// onTap: () { 
+                                    //   Navigator.push(context, MaterialPageRoute(builder: (context) => TaiKhoanIPhone131422()));
+                                    //  },
 																		child: IntrinsicWidth(
 																			child: IntrinsicHeight(
 																				child: Container(
