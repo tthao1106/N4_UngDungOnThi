@@ -4,6 +4,7 @@ import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIphone131425.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIphone131426.dart';
 import 'package:ungdungonthi/services/auth_service.dart';
 import 'package:ungdungonthi/services/google_auth_service.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class DangNhapIPhone131424 extends StatefulWidget {
   const DangNhapIPhone131424({super.key});
@@ -153,114 +154,176 @@ class DangNhapIPhone131424State
   }
 
   // Xử lý đăng ký tài khoản
-  Future<void> _handleRegister() async {
+ Future<void> _handleRegister() async {
+  // 1. Kiểm tra họ tên
+  if (textField1.trim().isEmpty) {
+    _showMessage('Vui lòng nhập họ và tên');
+    return;
+  }
 
-    // Kiểm tra họ tên
-    if (textField1.trim().isEmpty) {
-      _showMessage('Vui lòng nhập họ và tên');
-      return;
-    }
+  // 2. Kiểm tra email
+  final email = textField2.trim();
 
-    // Kiểm tra Email
-    if (textField2.trim().isEmpty) {
-      _showMessage('Vui lòng nhập Email');
-      return;
-    }
+  if (email.isEmpty) {
+    _showMessage('Vui lòng nhập Email');
+    return;
+  }
 
-    final emailRegex = RegExp(
-      r'^[\w\.-]+@[\w\.-]+\.\w+$',
+  final emailRegex = RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
+
+  if (!emailRegex.hasMatch(email)) {
+    _showMessage('Email không hợp lệ');
+    return;
+  }
+
+  // 3. Kiểm tra mật khẩu
+  if (textField3.isEmpty) {
+    _showMessage('Vui lòng nhập mật khẩu');
+    return;
+  }
+
+  if (textField3.length < 8) {
+    _showMessage('Mật khẩu phải có ít nhất 8 ký tự');
+    return;
+  }
+
+  // 4. Kiểm tra xác nhận mật khẩu
+  if (textField4.isEmpty) {
+    _showMessage('Vui lòng nhập lại mật khẩu');
+    return;
+  }
+
+  if (textField3 != textField4) {
+    _showMessage('Mật khẩu xác nhận không khớp');
+    return;
+  }
+
+  // 5. Kiểm tra điều khoản
+  if (!isAcceptedTerms) {
+    _showMessage('Vui lòng đồng ý với điều khoản sử dụng');
+    return;
+  }
+
+  setState(() => isLoading = true);
+
+  try {
+    // Bước 1: Tạo tài khoản trên Firebase Authentication
+    final credential = await FirebaseAuth.instance
+        .createUserWithEmailAndPassword(
+      email: email,
+      password: textField3,
     );
 
-    if (!emailRegex.hasMatch(textField2.trim())) {
-      _showMessage('Email không hợp lệ');
-      return;
+    final user = credential.user;
+
+    if (user == null) {
+      throw Exception('Không tạo được tài khoản Firebase');
     }
 
-    // Kiểm tra mật khẩu
-    if (textField3.isEmpty) {
-      _showMessage('Vui lòng nhập mật khẩu');
-      return;
+    await user.updateDisplayName(textField1.trim());
+
+  
+    final idToken = await user.getIdToken();
+
+    if (idToken == null) {
+      throw Exception('Không lấy được Firebase ID Token');
     }
 
-    if (textField3.length < 8) {
-      _showMessage('Mật khẩu phải có ít nhất 8 ký tự');
-      return;
+    // Bước 5: Gửi ID Token đến Backend
+    // Backend xác minh token và tạo ACCOUNT trong SQLite
+    final result = await AuthService.registerFreeStudent(
+      fullName: textField1.trim(),
+      idToken: idToken,
+    );
+
+    if (!mounted) return;
+
+    _showMessage(
+      result['message']?.toString() ??
+          'Đăng ký thành công! Vui lòng xác minh email.',
+    );
+
+    // Quay về màn hình đăng nhập
+    Navigator.pop(context);
+
+  } on FirebaseAuthException catch (e) {
+    String message;
+
+    switch (e.code) {
+      case 'email-already-in-use':
+        message = 'Email này đã được đăng ký trên Firebase';
+        break;
+      case 'invalid-email':
+        message = 'Email không hợp lệ';
+        break;
+      case 'weak-password':
+        message = 'Mật khẩu chưa đủ mạnh';
+        break;
+      case 'network-request-failed':
+        message = 'Không có kết nối mạng';
+        break;
+      default:
+        message = e.message ?? 'Đăng ký Firebase thất bại';
     }
 
-    // Kiểm tra xác nhận mật khẩu
-    if (textField4.isEmpty) {
-      _showMessage('Vui lòng nhập lại mật khẩu');
-      return;
+    if (mounted) {
+      _showMessage(message);
     }
 
-    if (textField3 != textField4) {
-      _showMessage('Mật khẩu xác nhận không khớp');
-      return;
-    }
-
-    // Kiểm tra điều khoản
-    if (!isAcceptedTerms) {
-      _showMessage(
-        'Vui lòng đồng ý với điều khoản sử dụng',
-      );
-      return;
-    }
-
-    // Bắt đầu gọi API
-    setState(() {
-      isLoading = true;
-    });
-
-    try {
-      final result = await AuthService.registerFreeStudent(
-        fullName: textField1,
-        email: textField2,
-        password: textField3,
-        confirmPassword: textField4,
-      );
-
-      if (!mounted) return;
-
-      _showMessage(
-        result['message']?.toString() ??
-            'Đăng ký thành công!',
-      );
-
-      // Đăng ký thành công, quay về màn hình đăng nhập
-      Navigator.pop(context);
-
-    } catch (e) {
-      if (!mounted) return;
-
+  } catch (e) {
+    if (mounted) {
       _showMessage(
         e.toString().replaceFirst('Exception: ', ''),
       );
+    }
 
-    } finally {
-      if (mounted) {
-        setState(() {
-          isLoading = false;
-        });
-      }
+  } finally {
+    if (mounted) {
+      setState(() => isLoading = false);
     }
   }
+}
 
-  Future<void> handleGoogleLogin() async 
-  {
-    try
-    {
-      final idToken = await GoogleAuthService.signInAndGetIdToken();
-      final result = await AuthService.googleSignIn(idToken: idToken);
-      if(!mounted) return;
-      
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Xin chào: ${result['fullName']}")));
+  Future<void> handleGoogleLogin() async {
+  if (isLoading) return;
+
+  setState(() => isLoading = true);
+
+  try {
+    // Đăng nhập Google qua Firebase
+    final idToken =
+        await GoogleAuthService.signInAndGetIdToken();
+
+    // Gửi Firebase ID Token đến Backend
+    final result = await AuthService.googleSignIn(
+      idToken: idToken,
+    );
+
+    if (!mounted) return;
+
+    _showMessage(
+      'Xin chào: ${result['fullName'] ?? ''}',
+    );
+
+    // Có thể điều hướng đến Dashboard nếu cần.
+    // Hiện tại giữ nguyên hành vi của màn hình cũ.
+
+  } on FirebaseAuthException catch (e) {
+    if (mounted) {
+      _showMessage(e.message ?? 'Đăng nhập Google thất bại');
     }
-    catch(e)
-    {
-      if(!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+  } catch (e) {
+    if (mounted) {
+      _showMessage(
+        e.toString().replaceFirst('Exception: ', ''),
+      );
+    }
+  } finally {
+    if (mounted) {
+      setState(() => isLoading = false);
     }
   }
+}
 
 
   @override

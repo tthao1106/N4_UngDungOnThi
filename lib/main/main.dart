@@ -1,8 +1,10 @@
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhap.dart';
+import 'package:ungdungonthi/firebase_options.dart';
 
 import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/dashboard/Dashboard09CanXuLy.dart';
@@ -18,6 +20,8 @@ import 'package:ungdungonthi/giaodienadmin/quanlytaikhoan/TaiKhoanIPhone13149.da
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT01DanhSachDaGui.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlytruonghoc/TruongHoc01DanhSach.dart';
 import 'package:ungdungonthi/giaodienadmin/trangcanhan/CaNhan01HoSo.dart';
+import 'package:ungdungonthi/giaodienhocsinh/app_settings.dart';
+
 
 // Đổi đường dẫn này nếu CaiDat.dart
 // nằm trong thư mục khác.
@@ -25,6 +29,7 @@ import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/CaiDat.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);

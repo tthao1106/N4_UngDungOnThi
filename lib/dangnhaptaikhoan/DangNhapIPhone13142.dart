@@ -12,6 +12,7 @@ import 'package:ungdungonthi/giaodientruongbomon/trangchu/tbm_dashboard.dart'
 import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart'
     as QTV;
 import 'package:ungdungonthi/services/google_auth_service.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 // ===== Định dạng dùng chung (khai báo trước) =====
 const _bgColor = Color(0xFFF6F3F0);
@@ -206,42 +207,98 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
   }
 
   Future<void> _login() async {
-    final email = _accountCtrl.text.trim();
-    final password = _passwordCtrl.text;
+  final email = _accountCtrl.text.trim();
+  final password = _passwordCtrl.text;
 
-    if (email.isEmpty || password.isEmpty) {
-      _showSnack('Vui lòng nhập Email và mật khẩu');
-      return;
+  if (email.isEmpty || password.isEmpty) {
+    _showSnack('Vui lòng nhập Email và mật khẩu');
+    return;
+  }
+
+  setState(() => _isLoading = true);
+
+  try {
+    // Bước 1: Đăng nhập bằng Firebase Authentication
+    final credential = await FirebaseAuth.instance
+        .signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+
+    // Bước 2: Lấy Firebase ID Token
+    final idToken = await credential.user?.getIdToken();
+
+    if (idToken == null) {
+      throw Exception('Không lấy được Firebase ID Token');
     }
 
-    setState(() => _isLoading = true);
-    try {
-      final result = await AuthService.login(email: email, password: password);
-      if (!mounted) return;
+    // Bước 3: Gửi ID Token đến Backend
+    final result = await AuthService.login(idToken: idToken);
 
-      final roleId = result['roleId'];
-      if (roleId == null) {
-        throw Exception('Không tìm thấy thông tin vai trò tài khoản');
-      }
+    // In kết quả
+    debugPrint('Account: ${result['accountId']}');
+    debugPrint('Name: ${result['fullName']}');
+    debugPrint('Role: ${result['roleId']}');
+    debugPrint('Role name: ${result['roleName']}');
+    debugPrint('FIREBASE TOKEN: $idToken');
+    if (!mounted) return;
 
-      _showSnack(
-        'Đăng nhập thành công! Xin chào ${result['fullName'] ?? ''}',
-        color: Colors.green,
-      );
-      _navigateByRole(
-        result['roleId'].toString(),
-        result['fullName']?.toString() ?? '',
-        result['avatar']?.toString(),
-      );
-    } catch (e) {
+    // Bước 4: Lấy vai trò tài khoản
+    final roleId = result['roleId'];
+
+    if (roleId == null) {
+      throw Exception('Không tìm thấy thông tin vai trò tài khoản');
+    }
+
+    // Bước 5: Thông báo đăng nhập thành công
+    _showSnack(
+      'Đăng nhập thành công! Xin chào ${result['fullName'] ?? ''}',
+      color: Colors.green,
+    );
+
+    // Bước 6: Điều hướng theo vai trò
+    _navigateByRole(
+      roleId.toString(),
+      result['fullName']?.toString() ?? '',
+      result['avatar']?.toString(),
+    );
+  } on FirebaseAuthException catch (e) {
+    String message;
+
+    switch (e.code) {
+      case 'user-not-found':
+      case 'invalid-credential':
+        message = 'Email hoặc mật khẩu không chính xác';
+        break;
+      case 'wrong-password':
+        message = 'Mật khẩu không chính xác';
+        break;
+      case 'invalid-email':
+        message = 'Email không hợp lệ';
+        break;
+      case 'too-many-requests':
+        message = 'Bạn đã thử đăng nhập quá nhiều lần';
+        break;
+      default:
+        message = e.message ?? 'Đăng nhập Firebase thất bại';
+    }
+
+    if (mounted) {
+      _showSnack(message, color: Colors.red);
+    }
+  } catch (e) {
+    if (mounted) {
       _showSnack(
         e.toString().replaceFirst('Exception: ', ''),
         color: Colors.red,
       );
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
+    }
+  } finally {
+    if (mounted) {
+      setState(() => _isLoading = false);
     }
   }
+}
 
   void _navigateByRole(String roleId, String fullName, String? avatar) {
     final Widget page;
