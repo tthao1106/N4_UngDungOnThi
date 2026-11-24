@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'api_config.dart';
+import 'package:ungdungonthi/services/auth_service.dart';
 
 class ApiException implements Exception {
   final int? statusCode;
@@ -60,28 +61,16 @@ class ApiService {
     }
   }
 
-  /// POST /api/Auth/login — lưu token để các lệnh sau dùng.
-  static Future<void> login(String email, String password) async {
-    final res = await _request(
-      http.post(
-        _uri('/api/Auth/login'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'email': email, 'password': password}),
-      ),
-    );
-    final body = _decode(res);
-    if (res.statusCode != 200) throw _error(res, body);
-    token = body['token'];
-    fullName = body['fullName'];
-    ApiService.email = body['email'];
-    roleName = body['roleName'];
-  }
-
-  /// Chưa có token thì tự đăng nhập bằng tài khoản admin mẫu (để test).
   static Future<void> _ensureLogin() async {
-    if (token == null) {
-      await login(ApiConfig.devEmail, ApiConfig.devPassword);
+    if (token != null && token!.isNotEmpty) return;
+
+    final savedToken = await AuthService.getToken();
+    if (savedToken == null || savedToken.isEmpty) {
+      throw ApiException(
+        'Bạn chưa đăng nhập hoặc phiên đăng nhập đã hết hạn.',
+      );
     }
+    token = savedToken;
   }
 
   static Future<dynamic> get(String path, {Map<String, String?>? query}) =>

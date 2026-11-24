@@ -273,12 +273,7 @@ class _De01DanhSachDeThiState extends State<De01DanhSachDeThi> {
           key: const ValueKey('admin-exam-back'),
           tooltip: 'Quay lại',
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const DashboardIPhone13145(),
-            ),
-          ),
+          onPressed: () => Navigator.pop(context)
         ),
 
         title: const Text(

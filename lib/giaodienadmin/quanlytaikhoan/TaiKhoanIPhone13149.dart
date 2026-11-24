@@ -232,12 +232,7 @@ class _TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
           InkWell(
             borderRadius: BorderRadius.circular(30),
             onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const DashboardMenuMoRong(),
-                ),
-              );
+              Navigator.pop(context);
             },
             child: const Padding(
               padding: EdgeInsets.only(right: 15),

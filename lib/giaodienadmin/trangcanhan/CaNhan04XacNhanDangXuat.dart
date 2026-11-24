@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/api/api_service.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhap.dart';
+import 'package:ungdungonthi/services/auth_service.dart';
 class CaNhan04XacNhanDangXuat extends StatefulWidget {
 	const CaNhan04XacNhanDangXuat({super.key});
 	@override
@@ -69,13 +70,15 @@ class CaNhan04XacNhanDangXuatState extends State<CaNhan04XacNhanDangXuat> {
 																						),
 																					),
 																					InkWell(
-																						onTap: () { 
+																						onTap: () async {
+                                              await AuthService.logout();
+                                              if (!mounted) return;
                                               ApiService.token = null;
                                               ApiService.fullName = null;
                                               ApiService.email = null;
                                               ApiService.roleName = null;
                                               Navigator.pushAndRemoveUntil(
-                                                context,
+                                                this.context,
                                                 MaterialPageRoute(builder: (context) => const DangNhap()),
                                                 (_) => false,
                                               );

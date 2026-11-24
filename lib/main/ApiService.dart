@@ -7,8 +7,8 @@ class ApiService {
   static String get baseUrl {
     const override = String.fromEnvironment('API_BASE_URL');
     if (override.isNotEmpty) return override;
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) return 'http://10.0.2.2:5270';
-    return 'http://localhost:5270';
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) return 'https://bjn18zg9-5270.asse.devtunnels.ms';
+    return 'https://bjn18zg9-5270.asse.devtunnels.ms';
   }
 
   static Future<dynamic> get(String path) async {

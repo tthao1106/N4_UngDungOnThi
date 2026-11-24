@@ -1,7 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
+import 'package:ungdungonthi/services/auth_service.dart';
 
 import 'CaiDat.dart';
 import 'ChinhSuaThongTinCaNhan.dart';
@@ -19,8 +19,7 @@ class CaNhan extends StatefulWidget {
 }
 
 class CaNhanState extends State<CaNhan> {
-  static Color get ink =>
-      StudentTheme.textColor(const Color(0xFF17233C));
+  static Color get ink => StudentTheme.textColor(const Color(0xFF17233C));
   static Color get muted =>
       StudentTheme.mutedTextColor(const Color(0xFF59647A));
   static const Color pink = Color(0xFFEF5DA8);
@@ -38,19 +37,13 @@ class CaNhanState extends State<CaNhan> {
       width: size,
       height: size,
       fit: BoxFit.contain,
-      errorBuilder: (_, __, ___) => Icon(
-        fallback,
-        size: size * 0.7,
-        color: pink,
-      ),
+      errorBuilder: (_, __, ___) =>
+          Icon(fallback, size: size * 0.7, color: pink),
     );
   }
 
   void _open(Widget page) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => page),
-    );
+    Navigator.push(context, MaterialPageRoute(builder: (_) => page));
   }
 
   @override
@@ -74,10 +67,7 @@ class CaNhanState extends State<CaNhan> {
                     end: Alignment.bottomCenter,
                     colors: [
                       StudentTheme.surface(context),
-                      StudentTheme.tint(
-                        context,
-                        const Color(0xFFF3EBEB),
-                      ),
+                      StudentTheme.tint(context, const Color(0xFFF3EBEB)),
                     ],
                   ),
                 ),
@@ -102,9 +92,7 @@ class CaNhanState extends State<CaNhan> {
                     'Thông tin cá nhân',
                     'tt3rtr3s',
                     Icons.person_outline,
-                    () => _open(
-                      const ChinhSuaThongTinCaNhan(),
-                    ),
+                    () => _open(const ChinhSuaThongTinCaNhan()),
                   ),
                   _menuItem(
                     'Môn học của tôi',
@@ -148,7 +136,16 @@ class CaNhanState extends State<CaNhan> {
                     'Đăng xuất',
                     'f19e186d',
                     Icons.logout_rounded,
-                    () => _open(const DangXuat()),
+                    () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => DangXuat(
+                          onLogout: () async {
+                            await AuthService.logout();
+                          },
+                        ),
+                      ),
+                    ),
                     showDivider: false,
                   ),
                 ],
@@ -166,11 +163,7 @@ class CaNhanState extends State<CaNhan> {
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Row(
         children: [
-          _image(
-            'vcz7jd18',
-            size: 24,
-            fallback: Icons.arrow_back,
-          ),
+          _image('vcz7jd18', size: 24, fallback: Icons.arrow_back),
           Expanded(
             child: Center(
               child: Text(
@@ -229,11 +222,7 @@ class CaNhanState extends State<CaNhan> {
                         '${imageBase}g3lms3yc_expires_30_days.png',
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) =>
-                            const Icon(
-                          Icons.person,
-                          size: 44,
-                          color: pink,
-                        ),
+                            const Icon(Icons.person, size: 44, color: pink),
                       ),
                     ),
                   ),
@@ -242,8 +231,7 @@ class CaNhanState extends State<CaNhan> {
 
                   Expanded(
                     child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           profile['name'] ?? 'Nguyễn Văn A',
@@ -256,27 +244,17 @@ class CaNhanState extends State<CaNhan> {
                         const SizedBox(height: 5),
                         Text(
                           '2001240279',
-                          style: TextStyle(
-                            color: muted,
-                            fontSize: 12,
-                          ),
+                          style: TextStyle(color: muted, fontSize: 12),
                         ),
                         const SizedBox(height: 5),
                         Text(
                           'Lớp ${profile['class'] ?? '12A1'}',
-                          style: TextStyle(
-                            color: muted,
-                            fontSize: 12,
-                          ),
+                          style: TextStyle(color: muted, fontSize: 12),
                         ),
                         const SizedBox(height: 5),
                         Text(
-                          profile['school'] ??
-                              'Trường THPT ABC',
-                          style: TextStyle(
-                            color: muted,
-                            fontSize: 12,
-                          ),
+                          profile['school'] ?? 'Trường THPT ABC',
+                          style: TextStyle(color: muted, fontSize: 12),
                         ),
                       ],
                     ),
@@ -293,19 +271,12 @@ class CaNhanState extends State<CaNhan> {
                   vertical: 13,
                 ),
                 decoration: BoxDecoration(
-                  color: StudentTheme.tint(
-                    context,
-                    const Color(0xFFFFF3F8),
-                  ),
+                  color: StudentTheme.tint(context, const Color(0xFFFFF3F8)),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
                   children: [
-                    _image(
-                      '2h8qqfqo',
-                      size: 34,
-                      fallback: Icons.auto_awesome,
-                    ),
+                    _image('2h8qqfqo', size: 34, fallback: Icons.auto_awesome),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -328,16 +299,12 @@ class CaNhanState extends State<CaNhan> {
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton.icon(
-                  onPressed: () => _open(
-                    const ChinhSuaThongTinCaNhan(),
-                  ),
+                  onPressed: () => _open(const ChinhSuaThongTinCaNhan()),
                   icon: const Icon(Icons.edit_outlined),
                   label: const Text('Chỉnh sửa thông tin'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: pink,
-                    side: const BorderSide(
-                      color: Color(0xFFF3C8DC),
-                    ),
+                    side: const BorderSide(color: Color(0xFFF3C8DC)),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -357,12 +324,7 @@ class CaNhanState extends State<CaNhan> {
       padding: const EdgeInsets.symmetric(horizontal: 14),
       child: Row(
         children: [
-          _statItem(
-            '12',
-            'Mục tiêu',
-            'tp3qzynd',
-            Icons.flag_rounded,
-          ),
+          _statItem('12', 'Mục tiêu', 'tp3qzynd', Icons.flag_rounded),
           const SizedBox(width: 9),
           _statItem(
             '28',
@@ -371,12 +333,7 @@ class CaNhanState extends State<CaNhan> {
             Icons.local_fire_department,
           ),
           const SizedBox(width: 9),
-          _statItem(
-            '5',
-            'Huy hiệu',
-            'a869phr1',
-            Icons.workspace_premium,
-          ),
+          _statItem('5', 'Huy hiệu', 'a869phr1', Icons.workspace_premium),
         ],
       ),
     );
@@ -390,27 +347,15 @@ class CaNhanState extends State<CaNhan> {
   ) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          vertical: 14,
-          horizontal: 5,
-        ),
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 5),
         decoration: BoxDecoration(
           color: StudentTheme.surface(context),
           borderRadius: BorderRadius.circular(14),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x0B17233C),
-              blurRadius: 7,
-            ),
-          ],
+          boxShadow: const [BoxShadow(color: Color(0x0B17233C), blurRadius: 7)],
         ),
         child: Column(
           children: [
-            _image(
-              imageFile,
-              size: 31,
-              fallback: fallback,
-            ),
+            _image(imageFile, size: 31, fallback: fallback),
             const SizedBox(height: 7),
             Text(
               value,
@@ -423,13 +368,7 @@ class CaNhanState extends State<CaNhan> {
             const SizedBox(height: 4),
             FittedBox(
               fit: BoxFit.scaleDown,
-              child: Text(
-                label,
-                style: TextStyle(
-                  color: muted,
-                  fontSize: 12,
-                ),
-              ),
+              child: Text(label, style: TextStyle(color: muted, fontSize: 12)),
             ),
           ],
         ),
@@ -438,23 +377,14 @@ class CaNhanState extends State<CaNhan> {
   }
 
   // NHÓM CHỨC NĂNG
-  Widget _menuGroup({
-    required List<Widget> children,
-  }) {
+  Widget _menuGroup({required List<Widget> children}) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         color: StudentTheme.surface(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: const Color(0xFFF0F1F5),
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0717233C),
-            blurRadius: 8,
-          ),
-        ],
+        border: Border.all(color: const Color(0xFFF0F1F5)),
+        boxShadow: const [BoxShadow(color: Color(0x0717233C), blurRadius: 8)],
       ),
       child: Column(children: children),
     );
@@ -473,17 +403,10 @@ class CaNhanState extends State<CaNhan> {
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 15,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
             child: Row(
               children: [
-                _image(
-                  imageFile,
-                  size: 24,
-                  fallback: fallback,
-                ),
+                _image(imageFile, size: 24, fallback: fallback),
                 const SizedBox(width: 13),
                 Expanded(
                   child: Text(
@@ -495,11 +418,7 @@ class CaNhanState extends State<CaNhan> {
                     ),
                   ),
                 ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: muted,
-                  size: 21,
-                ),
+                Icon(Icons.chevron_right_rounded, color: muted, size: 21),
               ],
             ),
           ),
@@ -507,10 +426,7 @@ class CaNhanState extends State<CaNhan> {
         if (showDivider)
           const Padding(
             padding: EdgeInsets.only(left: 52),
-            child: Divider(
-              height: 1,
-              color: Color(0xFFF0F1F5),
-            ),
+            child: Divider(height: 1, color: Color(0xFFF0F1F5)),
           ),
       ],
     );
@@ -521,26 +437,14 @@ class CaNhanState extends State<CaNhan> {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(
-          top: BorderSide(
-            color: Color(0xFFF0EAF0),
-          ),
-        ),
+        border: Border(top: BorderSide(color: Color(0xFFF0EAF0))),
       ),
       child: SafeArea(
         top: false,
         child: Row(
           children: [
-            _navItem(
-              'Trang chủ',
-              Icons.home_outlined,
-              StudentSection.home,
-            ),
-            _navItem(
-              'Đề thi',
-              Icons.assignment_outlined,
-              StudentSection.exams,
-            ),
+            _navItem('Trang chủ', Icons.home_outlined, StudentSection.home),
+            _navItem('Đề thi', Icons.assignment_outlined, StudentSection.exams),
             _navItem(
               'Lịch học',
               Icons.calendar_month_outlined,
@@ -573,17 +477,11 @@ class CaNhanState extends State<CaNhan> {
       child: InkWell(
         onTap: () {
           if (!selected) {
-            navigateToStudentSection(
-              context,
-              section,
-            );
+            navigateToStudentSection(context, section);
           }
         },
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 2,
-            vertical: 9,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 9),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -596,11 +494,7 @@ class CaNhanState extends State<CaNhan> {
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(
-                  icon,
-                  size: 24,
-                  color: selected ? pink : muted,
-                ),
+                child: Icon(icon, size: 24, color: selected ? pink : muted),
               ),
               const SizedBox(height: 4),
               FittedBox(
@@ -610,9 +504,7 @@ class CaNhanState extends State<CaNhan> {
                   style: TextStyle(
                     color: selected ? pink : muted,
                     fontSize: 11,
-                    fontWeight: selected
-                        ? FontWeight.bold
-                        : FontWeight.normal,
+                    fontWeight: selected ? FontWeight.bold : FontWeight.normal,
                   ),
                 ),
               ),
