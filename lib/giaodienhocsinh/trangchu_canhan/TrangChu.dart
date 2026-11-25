@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
@@ -19,8 +18,7 @@ class TrangChu extends StatefulWidget {
 }
 
 class _TrangChuState extends State<TrangChu> {
-  static Color get ink =>
-      StudentTheme.textColor(const Color(0xFF16202E));
+  static Color get ink => StudentTheme.textColor(const Color(0xFF16202E));
   static Color get muted =>
       StudentTheme.mutedTextColor(const Color(0xFF5B6472));
   static const Color pink = Color(0xFFEF5DA8);
@@ -41,11 +39,27 @@ class _TrangChuState extends State<TrangChu> {
   static const String goalImage =
       'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/la31u95q_expires_30_days.png';
 
+  @override
+  void initState() {
+    super.initState();
+    _loadStudentProfile();
+  }
+
+  Future<void> _loadStudentProfile() async {
+    try {
+      await StudentProfile.load();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(error.toString().replaceFirst('Exception: ', '')),
+        ),
+      );
+    }
+  }
+
   void _open(Widget page) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => page),
-    );
+    Navigator.push(context, MaterialPageRoute(builder: (_) => page));
   }
 
   // HIỂN THỊ ẢNH, CÓ ICON DỰ PHÒNG NẾU LINK HẾT HẠN
@@ -65,11 +79,7 @@ class _TrangChuState extends State<TrangChu> {
         return SizedBox(
           width: width,
           height: height,
-          child: Icon(
-            fallback,
-            size: 30,
-            color: const Color(0xFFB48BA0),
-          ),
+          child: Icon(fallback, size: 30, color: const Color(0xFFB48BA0)),
         );
       },
     );
@@ -78,10 +88,7 @@ class _TrangChuState extends State<TrangChu> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: StudentTheme.background(
-        context,
-        light: Colors.white,
-      ),
+      backgroundColor: StudentTheme.background(context, light: Colors.white),
       body: SafeArea(
         child: Column(
           children: [
@@ -95,10 +102,7 @@ class _TrangChuState extends State<TrangChu> {
                       end: Alignment.bottomCenter,
                       colors: [
                         StudentTheme.surface(context),
-                        StudentTheme.tint(
-                          context,
-                          const Color(0xFFF8F0F4),
-                        ),
+                        StudentTheme.tint(context, const Color(0xFFF8F0F4)),
                         StudentTheme.surface(context),
                       ],
                     ),
@@ -204,16 +208,13 @@ class _TrangChuState extends State<TrangChu> {
                   children: [
                     Text(
                       'Xin chào,',
-                      style: TextStyle(
-                        color: muted,
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: muted, fontSize: 12),
                     ),
 
                     const SizedBox(height: 5),
 
                     Text(
-                      '${profile['name'] ?? 'Nguyễn Văn A'} 👋',
+                      '${profile['name']?.isNotEmpty == true ? profile['name'] : 'Đang tải hồ sơ...'} 👋',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -226,14 +227,15 @@ class _TrangChuState extends State<TrangChu> {
                     const SizedBox(height: 7),
 
                     Text(
-                      '${profile['school'] ?? 'THPT ABC'} - '
-                      'Lớp ${profile['class'] ?? '12A1'}',
+                      [
+                        if (profile['school']?.isNotEmpty == true)
+                          profile['school'],
+                        if (profile['class']?.isNotEmpty == true)
+                          'Lớp ${profile['class']}',
+                      ].join(' - '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: muted,
-                        fontSize: 11,
-                      ),
+                      style: TextStyle(color: muted, fontSize: 11),
                     ),
                   ],
                 ),
@@ -243,11 +245,7 @@ class _TrangChuState extends State<TrangChu> {
                 onPressed: () {
                   _open(const ThongBao());
                 },
-                icon: Icon(
-                  Icons.notifications_outlined,
-                  size: 28,
-                  color: ink,
-                ),
+                icon: Icon(Icons.notifications_outlined, size: 28, color: ink),
               ),
             ],
           );
@@ -266,10 +264,7 @@ class _TrangChuState extends State<TrangChu> {
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 21),
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 22,
-          vertical: 17,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 17),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           color: const Color(0xFF9A9ED7),
@@ -297,10 +292,7 @@ class _TrangChuState extends State<TrangChu> {
 
                   Text(
                     'Kiểm tra lộ trình học',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: Colors.white, fontSize: 13),
                   ),
                 ],
               ),
@@ -328,10 +320,7 @@ class _TrangChuState extends State<TrangChu> {
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 23),
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 13,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14),
           color: const Color(0xFFEAF8EA),
@@ -348,10 +337,7 @@ class _TrangChuState extends State<TrangChu> {
                 children: [
                   Text(
                     'Mục tiêu của bạn',
-                    style: TextStyle(
-                      color: muted,
-                      fontSize: 12,
-                    ),
+                    style: TextStyle(color: muted, fontSize: 12),
                   ),
 
                   SizedBox(height: 13),
@@ -386,11 +372,7 @@ class _TrangChuState extends State<TrangChu> {
       padding: const EdgeInsets.symmetric(horizontal: 26),
       child: Text(
         title,
-        style: TextStyle(
-          color: ink,
-          fontSize: 16,
-          fontWeight: FontWeight.bold,
-        ),
+        style: TextStyle(color: ink, fontSize: 16, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -405,15 +387,9 @@ class _TrangChuState extends State<TrangChu> {
   }) {
     return Container(
       margin: const EdgeInsets.fromLTRB(23, 0, 23, 10),
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 12,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
-        color: StudentTheme.tint(
-          context,
-          const Color(0xFFF4F8FF),
-        ),
+        color: StudentTheme.tint(context, const Color(0xFFF4F8FF)),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -425,11 +401,7 @@ class _TrangChuState extends State<TrangChu> {
               color: background,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(
-              icon,
-              size: 27,
-              color: ink,
-            ),
+            child: Icon(icon, size: 27, color: ink),
           ),
 
           const SizedBox(width: 12),
@@ -451,13 +423,7 @@ class _TrangChuState extends State<TrangChu> {
 
                 const SizedBox(height: 6),
 
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    color: muted,
-                    fontSize: 11,
-                  ),
-                ),
+                Text(subtitle, style: TextStyle(color: muted, fontSize: 11)),
               ],
             ),
           ),
@@ -468,10 +434,7 @@ class _TrangChuState extends State<TrangChu> {
             onTap: onTap,
             borderRadius: BorderRadius.circular(9),
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 13,
-                vertical: 10,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
               decoration: BoxDecoration(
                 color: const Color(0xFF487CCE),
                 borderRadius: BorderRadius.circular(9),
@@ -497,16 +460,10 @@ class _TrangChuState extends State<TrangChu> {
       margin: const EdgeInsets.symmetric(horizontal: 23),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: StudentTheme.tint(
-          context,
-          const Color(0xFFFFF8EE),
-        ),
+        color: StudentTheme.tint(context, const Color(0xFFFFF8EE)),
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
-          color: StudentTheme.border(
-            context,
-            light: const Color(0xFFFFEDD6),
-          ),
+          color: StudentTheme.border(context, light: const Color(0xFFFFEDD6)),
         ),
       ),
       child: Row(
@@ -556,16 +513,10 @@ class _TrangChuState extends State<TrangChu> {
       margin: const EdgeInsets.symmetric(horizontal: 23),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: StudentTheme.tint(
-          context,
-          const Color(0xFFFFEFF5),
-        ),
+        color: StudentTheme.tint(context, const Color(0xFFFFEFF5)),
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
-          color: StudentTheme.border(
-            context,
-            light: const Color(0xFFFADDE8),
-          ),
+          color: StudentTheme.border(context, light: const Color(0xFFFADDE8)),
         ),
       ),
       child: Row(
@@ -577,11 +528,7 @@ class _TrangChuState extends State<TrangChu> {
               color: const Color(0xFFFBD9E8),
               borderRadius: BorderRadius.circular(13),
             ),
-            child: const Icon(
-              Icons.timer_outlined,
-              color: pink,
-              size: 28,
-            ),
+            child: const Icon(Icons.timer_outlined, color: pink, size: 28),
           ),
 
           const SizedBox(width: 12),
@@ -603,10 +550,7 @@ class _TrangChuState extends State<TrangChu> {
 
                 Text(
                   'Tập trung học hiệu quả hơn',
-                  style: TextStyle(
-                    color: muted,
-                    fontSize: 11,
-                  ),
+                  style: TextStyle(color: muted, fontSize: 11),
                 ),
               ],
             ),
@@ -633,10 +577,7 @@ class _TrangChuState extends State<TrangChu> {
       onTap: onTap,
       borderRadius: BorderRadius.circular(9),
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: 10,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
           color: color,
           borderRadius: BorderRadius.circular(9),
@@ -660,10 +601,7 @@ class _TrangChuState extends State<TrangChu> {
         color: StudentTheme.surface(context),
         border: Border(
           top: BorderSide(
-            color: StudentTheme.border(
-              context,
-              light: const Color(0xFFF0EAF0),
-            ),
+            color: StudentTheme.border(context, light: const Color(0xFFF0EAF0)),
           ),
         ),
       ),
@@ -721,10 +659,7 @@ class _TrangChuState extends State<TrangChu> {
           }
         },
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 2,
-            vertical: 9,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 9),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -733,20 +668,11 @@ class _TrangChuState extends State<TrangChu> {
                 height: 32,
                 decoration: BoxDecoration(
                   color: selected
-                      ? StudentTheme.tint(
-                          context,
-                          const Color(0xFFFFE5F0),
-                        )
+                      ? StudentTheme.tint(context, const Color(0xFFFFE5F0))
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(
-                  icon,
-                  size: 24,
-                  color: selected
-                      ? pink
-                      : muted,
-                ),
+                child: Icon(icon, size: 24, color: selected ? pink : muted),
               ),
 
               const SizedBox(height: 4),
@@ -758,9 +684,7 @@ class _TrangChuState extends State<TrangChu> {
                   style: TextStyle(
                     color: selected ? pink : muted,
                     fontSize: 11,
-                    fontWeight: selected
-                        ? FontWeight.bold
-                        : FontWeight.normal,
+                    fontWeight: selected ? FontWeight.bold : FontWeight.normal,
                   ),
                 ),
               ),

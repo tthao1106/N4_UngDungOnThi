@@ -27,6 +27,25 @@ class CaNhanState extends State<CaNhan> {
   static const String imageBase =
       'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/D7CNdugjbT/';
 
+  @override
+  void initState() {
+    super.initState();
+    _loadStudentProfile();
+  }
+
+  Future<void> _loadStudentProfile() async {
+    try {
+      await StudentProfile.load();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(error.toString().replaceFirst('Exception: ', '')),
+        ),
+      );
+    }
+  }
+
   Widget _image(
     String file, {
     double size = 24,
@@ -234,7 +253,9 @@ class CaNhanState extends State<CaNhan> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          profile['name'] ?? 'Nguyễn Văn A',
+                          profile['name']?.isNotEmpty == true
+                              ? profile['name']!
+                              : 'Đang tải hồ sơ...',
                           style: TextStyle(
                             color: ink,
                             fontSize: 18,
@@ -243,7 +264,7 @@ class CaNhanState extends State<CaNhan> {
                         ),
                         const SizedBox(height: 5),
                         Text(
-                          '2001240279',
+                          profile['studentId'] ?? '',
                           style: TextStyle(color: muted, fontSize: 12),
                         ),
                         const SizedBox(height: 5),
@@ -253,7 +274,7 @@ class CaNhanState extends State<CaNhan> {
                         ),
                         const SizedBox(height: 5),
                         Text(
-                          profile['school'] ?? 'Trường THPT ABC',
+                          profile['school'] ?? '',
                           style: TextStyle(color: muted, fontSize: 12),
                         ),
                       ],

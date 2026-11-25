@@ -1,20 +1,52 @@
-
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
+import 'package:ungdungonthi/services/auth_service.dart';
 
 class StudentProfile {
-  static final ValueNotifier<Map<String, String>> data =
-      ValueNotifier({
-    'name': 'Nguyễn Văn A',
+  static final ValueNotifier<Map<String, String>> data = ValueNotifier({
+    'name': '',
     'studentId': '',
     'email': '',
     'phone': '',
-    'school': 'THPT ABC',
+    'school': '',
     'class': '12A1',
   });
+  static Future<void>? _loadFuture;
 
   static void update(Map<String, String> values) {
     data.value = {...data.value, ...values};
+  }
+
+  static Future<void> load() async {
+    final pendingLoad = _loadFuture;
+    if (pendingLoad != null) {
+      return pendingLoad;
+    }
+
+    final request = _loadFromApi();
+    _loadFuture = request;
+    try {
+      await request;
+    } finally {
+      if (identical(_loadFuture, request)) {
+        _loadFuture = null;
+      }
+    }
+  }
+
+  static Future<void> _loadFromApi() async {
+    final profile = await AuthService.getProfile();
+    final name = profile['fullName']?.toString().trim() ?? '';
+    if (name.isEmpty) {
+      throw Exception('API không trả về họ tên tài khoản');
+    }
+
+    update({
+      'name': name,
+      'studentId': profile['accountId']?.toString() ?? '',
+      'email': profile['email']?.toString() ?? '',
+      'school': profile['schoolName']?.toString() ?? '',
+    });
   }
 }
 
@@ -22,12 +54,10 @@ class ChinhSuaThongTinCaNhan extends StatefulWidget {
   const ChinhSuaThongTinCaNhan({super.key});
 
   @override
-  ChinhSuaThongTinCaNhanState createState() =>
-      ChinhSuaThongTinCaNhanState();
+  ChinhSuaThongTinCaNhanState createState() => ChinhSuaThongTinCaNhanState();
 }
 
-class ChinhSuaThongTinCaNhanState
-    extends State<ChinhSuaThongTinCaNhan> {
+class ChinhSuaThongTinCaNhanState extends State<ChinhSuaThongTinCaNhan> {
   final _formKey = GlobalKey<FormState>();
 
   late final TextEditingController _name;
@@ -43,8 +73,7 @@ class ChinhSuaThongTinCaNhanState
     final data = StudentProfile.data.value;
 
     _name = TextEditingController(text: data['name']);
-    _studentId =
-        TextEditingController(text: data['studentId']);
+    _studentId = TextEditingController(text: data['studentId']);
     _email = TextEditingController(text: data['email']);
     _phone = TextEditingController(text: data['phone']);
     _school = TextEditingController(text: data['school']);
@@ -75,9 +104,7 @@ class ChinhSuaThongTinCaNhanState
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Đã cập nhật thông tin trong ứng dụng'),
-      ),
+      const SnackBar(content: Text('Đã cập nhật thông tin trong ứng dụng')),
     );
 
     Navigator.pop(context);
@@ -85,14 +112,15 @@ class ChinhSuaThongTinCaNhanState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: StudentTheme.background(context, light: const Color(0xFFF8FAFD)),
+    return Scaffold(
+      backgroundColor: StudentTheme.background(
+        context,
+        light: const Color(0xFFF8FAFD),
+      ),
       appBar: AppBar(
         title: const Text(
           'Chỉnh sửa thông tin cá nhân',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         backgroundColor: const Color(0xFFF8FAFD),
         surfaceTintColor: Colors.transparent,
@@ -122,19 +150,11 @@ class ChinhSuaThongTinCaNhanState
               const Center(
                 child: Text(
                   'Hồ sơ học sinh',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w900,
-                  ),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
                 ),
               ),
               const SizedBox(height: 26),
-              _field(
-                'Họ và tên',
-                _name,
-                Icons.badge_outlined,
-                required: true,
-              ),
+              _field('Họ và tên', _name, Icons.badge_outlined, required: true),
               _field(
                 'Mã số học sinh / MSSV',
                 _studentId,
@@ -152,24 +172,15 @@ class ChinhSuaThongTinCaNhanState
                 Icons.phone_outlined,
                 keyboard: TextInputType.phone,
               ),
-              _field(
-                'Trường học',
-                _school,
-                Icons.school_outlined,
-              ),
-              _field(
-                'Lớp',
-                _className,
-                Icons.groups_outlined,
-              ),
+              _field('Trường học', _school, Icons.school_outlined),
+              _field('Lớp', _className, Icons.groups_outlined),
               const SizedBox(height: 12),
               SizedBox(
                 height: 55,
                 child: FilledButton.icon(
                   onPressed: _save,
                   style: FilledButton.styleFrom(
-                    backgroundColor:
-                        const Color(0xFF438E82),
+                    backgroundColor: const Color(0xFF438E82),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -177,10 +188,7 @@ class ChinhSuaThongTinCaNhanState
                   icon: const Icon(Icons.save_rounded),
                   label: const Text(
                     'Lưu thay đổi',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -205,20 +213,13 @@ class ChinhSuaThongTinCaNhanState
         keyboardType: keyboard,
         decoration: InputDecoration(
           labelText: label,
-          prefixIcon: Icon(
-            icon,
-            color: const Color(0xFF438E82),
-          ),
+          prefixIcon: Icon(icon, color: const Color(0xFF438E82)),
           filled: true,
           fillColor: StudentTheme.surface(context),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(15),
-          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
-            borderSide: const BorderSide(
-              color: Color(0xFFE5EAF0),
-            ),
+            borderSide: const BorderSide(color: Color(0xFFE5EAF0)),
           ),
         ),
         validator: (value) {
@@ -230,9 +231,7 @@ class ChinhSuaThongTinCaNhanState
 
           if (label == 'Email' &&
               text.isNotEmpty &&
-              !RegExp(
-                r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-              ).hasMatch(text)) {
+              !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(text)) {
             return 'Email không hợp lệ';
           }
 

@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -55,33 +54,23 @@ class AuthService {
       final token = result['token'];
 
       if (token != null && token.toString().isNotEmpty) {
-        await _storage.write(
-          key: _tokenKey,
-          value: token.toString(),
-        );
+        await _storage.write(key: _tokenKey, value: token.toString());
       }
 
       return result;
     }
 
-    final message =
-        data is Map ? data['message']?.toString() : null;
+    final message = data is Map ? data['message']?.toString() : null;
 
-    throw Exception(
-      message ?? 'Yêu cầu thất bại (mã ${response.statusCode})',
-    );
+    throw Exception(message ?? 'Yêu cầu thất bại (mã ${response.statusCode})');
   }
 
   // Đăng nhập Email/Password qua Firebase
   // Backend chỉ nhận Firebase ID Token
-  static Future<Map<String, dynamic>> login({
-    required String idToken,
-  }) async {
+  static Future<Map<String, dynamic>> login({required String idToken}) async {
     return _sendAuthRequest(
       endpoint: 'login',
-      body: {
-        'idToken': idToken,
-      },
+      body: {'idToken': idToken},
       successCodes: [200],
     );
   }
@@ -92,9 +81,7 @@ class AuthService {
   }) async {
     return _sendAuthRequest(
       endpoint: 'google-login',
-      body: {
-        'idToken': idToken,
-      },
+      body: {'idToken': idToken},
       successCodes: [200],
     );
   }
@@ -107,16 +94,48 @@ class AuthService {
   }) async {
     return _sendAuthRequest(
       endpoint: 'register-free-student',
-      body: {
-        'fullName': fullName.trim(),
-        'idToken': idToken,
-      },
+      body: {'fullName': fullName.trim(), 'idToken': idToken},
       successCodes: [200, 201],
     );
   }
 
   static Future<String?> getToken() async {
     return _storage.read(key: _tokenKey);
+  }
+
+  static Future<Map<String, dynamic>> getProfile() async {
+    final token = await getToken();
+    if (token == null || token.isEmpty) {
+      throw Exception('Vui lòng đăng nhập trước');
+    }
+
+    final response = await http
+        .get(
+          Uri.parse('$baseUrl/api/admin/profile'),
+          headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer $token',
+          },
+        )
+        .timeout(const Duration(seconds: 15));
+
+    dynamic data;
+    if (response.bodyBytes.isNotEmpty) {
+      try {
+        data = jsonDecode(utf8.decode(response.bodyBytes));
+      } on FormatException {
+        throw Exception('Server trả dữ liệu hồ sơ không hợp lệ');
+      }
+    }
+
+    if (response.statusCode == 200 && data is Map) {
+      return Map<String, dynamic>.from(data);
+    }
+
+    final message = data is Map ? data['message']?.toString() : null;
+    throw Exception(
+      message ?? 'Không thể tải hồ sơ cá nhân (mã ${response.statusCode})',
+    );
   }
 
   static Future<void> logout() async {
