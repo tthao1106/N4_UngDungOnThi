@@ -218,8 +218,8 @@ class De07SoanDeTongQuanToanState extends State<De07SoanDeTongQuanToan> {
             ],
           ),
           const SizedBox(height: 14),
-          const Text(
-            'Đề thi thử THPT 2026 – Toán (Đề 01)',
+          Text(
+            widget.draft.examName,
             style: TextStyle(
               color: _blue,
               fontSize: 13,

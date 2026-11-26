@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De02BoLocDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De04TaoDeBuoc1ThongTin.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De19XemDeToan%20.dart';
 
 import 'package:ungdungonthi/services/admin_exam_service.dart';
 import 'package:ungdungonthi/models/admin/admin_exam.dart';
@@ -483,6 +484,10 @@ class _De01DanhSachDeThiState extends State<De01DanhSachDeThi> {
             subjectBackground: _getSubjectBackground(exams[index].subjectId),
             subjectForeground: _getSubjectForeground(exams[index].subjectId),
             onDelete: () => _confirmDelete(exams[index]),
+            onTap: ()
+            {
+              Navigator.push(context, MaterialPageRoute(builder: (_)=>De19XemDeToan(exam: exams[index])));
+            }
           );
         },
       ),
@@ -549,6 +554,7 @@ class _ExamCard extends StatelessWidget {
     required this.subjectBackground,
     required this.subjectForeground,
     required this.onDelete,
+    required this.onTap
   });
 
   final AdminExam exam;
@@ -559,6 +565,7 @@ class _ExamCard extends StatelessWidget {
   final Color subjectBackground;
   final Color subjectForeground;
   final VoidCallback onDelete;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -574,6 +581,8 @@ class _ExamCard extends StatelessWidget {
         side: const BorderSide(color: Color(0xFFE9E7E2)),
       ),
 
+      child: InkWell(
+        onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.all(15),
 
@@ -699,7 +708,7 @@ class _ExamCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      ),)
     );
   }
 }

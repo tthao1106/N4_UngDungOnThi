@@ -135,7 +135,7 @@ class _AuthButton extends StatelessWidget {
   }
 }
 
-// ===== Màn hình =====
+
 class DangNhapIPhone13142 extends StatefulWidget {
   const DangNhapIPhone13142({super.key});
 
@@ -156,28 +156,23 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
     });
 
     try {
-      // Bước 1: Đăng nhập Google và lấy ID Token
       final idToken = await GoogleAuthService.signInAndGetIdToken();
 
-      // Bước 2: Gửi ID Token đến API Backend
       final result = await AuthService.googleSignIn(idToken: idToken);
 
       if (!mounted) return;
 
-      // Bước 3: Lấy vai trò tài khoản
       final roleId = result['roleId'];
 
       if (roleId == null) {
         throw Exception('Không tìm thấy thông tin vai trò tài khoản');
       }
 
-      // Bước 4: Chào người dùng
       _showSnack(
         'Đăng nhập thành công! Xin chào ${result['fullName'] ?? ''}',
         color: Colors.green,
       );
 
-      // Bước 5: Chuyển đến Dashboard theo vai trò
       _navigateByRole(
         result['roleId'].toString(),
         result['fullName']?.toString() ?? '',
@@ -218,24 +213,20 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
   setState(() => _isLoading = true);
 
   try {
-    // Bước 1: Đăng nhập bằng Firebase Authentication
     final credential = await FirebaseAuth.instance
         .signInWithEmailAndPassword(
       email: email,
       password: password,
     );
 
-    // Bước 2: Lấy Firebase ID Token
     final idToken = await credential.user?.getIdToken();
 
     if (idToken == null) {
       throw Exception('Không lấy được Firebase ID Token');
     }
 
-    // Bước 3: Gửi ID Token đến Backend
     final result = await AuthService.login(idToken: idToken);
 
-    // In kết quả
     debugPrint('Account: ${result['accountId']}');
     debugPrint('Name: ${result['fullName']}');
     debugPrint('Role: ${result['roleId']}');
@@ -243,20 +234,17 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
     debugPrint('FIREBASE TOKEN: $idToken');
     if (!mounted) return;
 
-    // Bước 4: Lấy vai trò tài khoản
     final roleId = result['roleId'];
 
     if (roleId == null) {
       throw Exception('Không tìm thấy thông tin vai trò tài khoản');
     }
 
-    // Bước 5: Thông báo đăng nhập thành công
     _showSnack(
       'Đăng nhập thành công! Xin chào ${result['fullName'] ?? ''}',
       color: Colors.green,
     );
 
-    // Bước 6: Điều hướng theo vai trò
     _navigateByRole(
       roleId.toString(),
       result['fullName']?.toString() ?? '',

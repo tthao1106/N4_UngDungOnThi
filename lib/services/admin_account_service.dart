@@ -114,9 +114,8 @@ class AdminAccountService {
     throw Exception(_getErrorMessage(response));
   }
 
-  // ==========================================
   // 2. LẤY DANH SÁCH TRƯỜNG
-  // ==========================================
+  
 
   static Future<List<Map<String, dynamic>>> getSchools() async {
     final uri = Uri.parse(
@@ -141,9 +140,7 @@ class AdminAccountService {
     throw Exception(_getErrorMessage(response));
   }
 
-  // ==========================================
   // 3. LẤY DANH SÁCH MÔN HỌC
-  // ==========================================
 
   static Future<List<Map<String, dynamic>>> getSubjects() async {
     final uri = Uri.parse(
@@ -168,9 +165,7 @@ class AdminAccountService {
     throw Exception(_getErrorMessage(response));
   }
 
-  // ==========================================
   // 4. TẠO TÀI KHOẢN
-  // ==========================================
 
   static Future<Map<String, dynamic>> createAccount({
     required String fullName,
@@ -210,9 +205,7 @@ class AdminAccountService {
     throw Exception(_getErrorMessage(response));
   }
 
-  // ==========================================
 // 5. KHÓA / MỞ KHÓA TÀI KHOẢN
-// ==========================================
 
 static Future<void> updateAccountStatus({
   required String accountId,

@@ -163,7 +163,7 @@ if (result == true && mounted) {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const _StepHeader(),
+            const _StepHeader(activeStep: 2),
             const SizedBox(height: 28),
 
             const Center(
@@ -302,56 +302,97 @@ if (result == true && mounted) {
 }
 
 class _StepHeader extends StatelessWidget {
-  const _StepHeader();
+  final int activeStep;
+
+  const _StepHeader({
+    required this.activeStep,
+  });
 
   @override
   Widget build(BuildContext context) {
+    const activeColor = Color(0xFF5DDA76);
+
     return Column(
       children: [
-        Row(
-          children: List.generate(3, (index) {
-            final step = index + 1;
+        SizedBox(
+          height: 32,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              const radius = 16.0;
+              final width = constraints.maxWidth;
+              final center1 = radius;
+              final center2 = width / 2;
+              final center3 = width - radius;
 
-            return Expanded(
-              child: Row(
+              return Stack(
+                alignment: Alignment.center,
                 children: [
-                  CircleAvatar(
-                    radius: 16,
-                    backgroundColor: step <= 2
-                        ? const Color(0xFF5DDA76)
-                        : Colors.grey.shade300,
-                    child: Text(
-                      '$step',
-                      style: const TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
-                      ),
+                  Positioned(
+                    left: center1,
+                    right: width - center3,
+                    child: Container(
+                      height: 2,
+                      color: Colors.grey.shade300,
                     ),
                   ),
-                  if (step != 3)
-                    Expanded(
-                      child: Container(
-                        height: 2,
-                        color: step < 2
-                            ? const Color(0xFF5DDA76)
-                            : Colors.grey.shade300,
-                      ),
+                  Positioned(
+                    left: center1,
+                    width: center2 - center1,
+                    child: Container(
+                      height: 2,
+                      color: activeStep >= 2
+                          ? activeColor
+                          : Colors.grey.shade300,
                     ),
+                  ),
+                  Positioned(
+                    left: center2,
+                    width: center3 - center2,
+                    child: Container(
+                      height: 2,
+                      color: activeStep >= 3
+                          ? activeColor
+                          : Colors.grey.shade300,
+                    ),
+                  ),
+                  Positioned(
+                    left: center1 - radius,
+                    child: _buildCircle(1, activeStep),
+                  ),
+                  Positioned(
+                    left: center2 - radius,
+                    child: _buildCircle(2, activeStep),
+                  ),
+                  Positioned(
+                    left: center3 - radius,
+                    child: _buildCircle(3, activeStep),
+                  ),
                 ],
-              ),
-            );
-          }),
+              );
+            },
+          ),
         ),
         const SizedBox(height: 8),
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text('Điền thông tin', style: TextStyle(fontSize: 10)),
-            Text('Thông tin đăng nhập', style: TextStyle(fontSize: 10)),
-            Text('Xác nhận', style: TextStyle(fontSize: 10)),
-          ],
-        ),
+        
       ],
+    );
+  }
+
+  Widget _buildCircle(int step, int activeStep) {
+    final active = step <= activeStep;
+
+    return CircleAvatar(
+      radius: 16,
+      backgroundColor: active
+          ? const Color(0xFF5DDA76)
+          : Colors.grey.shade300,
+      child: Text(
+        '$step',
+        style: const TextStyle(
+          color: Colors.black,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
     );
   }
 }

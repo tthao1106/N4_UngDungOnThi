@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../../models/admin/admin_exam.dart';
 import 'package:ungdungonthi/models/admin/exam_draft.dart';
 import 'package:ungdungonthi/services/auth_service.dart';
+import 'package:ungdungonthi/models/admin/exam_detail.dart';
 
 class AdminExamService {
   final String baseUrl = "https://bjn18zg9-5270.asse.devtunnels.ms";
@@ -135,6 +136,43 @@ Future<void> deleteExam(String examId) async {
 
   throw Exception(
     'HTTP ${response.statusCode}: $errorMessage',
+  );
+}
+
+Future<ExamDetail> getExamById(String examId) async 
+{
+  final token = await AuthService.getToken();
+  if(token == null || token.isEmpty)
+  {
+    throw Exception("Vui lòng đăng nhập trước khi sử dụng");
+  }
+  final url = Uri.parse(
+    '$baseUrl/api/admin/Exam/${Uri.encodeComponent(examId)}',
+  );
+  final response = await http.get(
+    url, headers: 
+    {'Accept': 'application/json',
+      'Authorization': 'Bearer $token',
+    }
+  );
+  if(response.statusCode == 200)
+  {
+    final Map<String, dynamic> data = jsonDecode(response.body);
+    return ExamDetail.fromJson(data);
+  }
+  String errorMessage = response.body;
+  try {
+    final decoded = jsonDecode(response.body);
+
+    if (decoded is Map<String, dynamic>) {
+      errorMessage = decoded['message']?.toString() ??
+          decoded['title']?.toString() ??
+          response.body;
+    }
+  }
+  catch(_){}
+  throw Exception(
+    'Không thể tải chi tiết đề thi: HTTP ${response.statusCode}: $errorMessage',
   );
 }
 

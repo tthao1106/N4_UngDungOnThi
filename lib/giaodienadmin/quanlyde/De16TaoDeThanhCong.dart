@@ -3,6 +3,8 @@ import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De04TaoDeBuoc1ThongTin.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De19XemDeToan%20.dart';
 class De16TaoDeThanhCong extends StatefulWidget {
+
+
 	const De16TaoDeThanhCong({super.key});
 	@override
 	De16TaoDeThanhCongState createState() => De16TaoDeThanhCongState();
@@ -66,7 +68,7 @@ class De16TaoDeThanhCongState extends State<De16TaoDeThanhCong> {
 																						margin: const EdgeInsets.only( bottom: 12, left: 31, right: 31),
 																						width: double.infinity,
 																						child: Text(
-																							"Đề thi thử THPT 2026 – Toán (Đề 01) đã được xuất bản với 4 mã đề (101 – 104)",
+																							"Bạn có thể xem lại đề",
 																							style: TextStyle(
 																								color: Color(0xFF4D8F5E),
 																								fontSize: 15,
@@ -180,7 +182,8 @@ class De16TaoDeThanhCongState extends State<De16TaoDeThanhCong> {
 																							),
 																						),
 																					),
-																					InkWell(
+																					
+                                          InkWell(
 																						onTap: () { 
                                               Navigator.push(context, MaterialPageRoute(builder: (context) => const De04TaoDeBuoc1ThongTin()));
                                              },
