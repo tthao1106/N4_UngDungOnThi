@@ -102,6 +102,7 @@ class De07SoanDeTongQuanToanState extends State<De07SoanDeTongQuanToan> {
     );
   }
 
+ 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -553,11 +554,11 @@ class De07SoanDeTongQuanToanState extends State<De07SoanDeTongQuanToan> {
         children: [
           Expanded(
             child: _buildBottomButton(
-              label: 'Lưu nháp',
-              background: Colors.white,
-              foreground: const Color(0xFF0B7124),
-              borderColor: const Color(0xFF159D31),
-              onTap: _saveDraft,
+              label: 'Quay lại',
+              background: const Color(0xFFEFD7D7),
+              foreground: const Color(0xFF3A1818),
+              borderColor: const Color(0xFF3A1818),
+              onTap: _goBack,
             ),
           ),
           const SizedBox(width: 12),
