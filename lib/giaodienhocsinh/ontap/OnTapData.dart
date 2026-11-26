@@ -70,6 +70,9 @@ class OnTapStore {
           .where((k) => k.startsWith('$chapter::'))
           .length;
 
+  static int completedFor(Iterable<OnTapChapter> chapters) =>
+      chapters.fold(0, (total, chapter) => total + completed(chapter.name));
+
   static int get totalCompleted => results.value.length;
 }
 
@@ -199,6 +202,121 @@ const List<OnTapChapter> mathChapters = [
   ]),
   OnTapChapter('Số phức và ôn tập tổng hợp', [
     OnTapTopic('Bài tập tổng hợp', _vector),
+  ]),
+];
+
+const _literatureReading = <OnTapQuestion>[
+  OnTapQuestion(
+    'Đoạn văn tập trung trình bày quan điểm cùng lí lẽ và dẫn chứng '
+    'thường sử dụng phương thức biểu đạt nào?',
+    ['Tự sự', 'Miêu tả', 'Nghị luận', 'Biểu cảm'],
+    2,
+    'Văn bản nghị luận dùng luận điểm, lí lẽ và dẫn chứng để làm rõ vấn đề.',
+  ),
+  OnTapQuestion(
+    'Phương thức biểu đạt chính của đoạn văn kể lại một chuỗi sự việc là gì?',
+    ['Tự sự', 'Thuyết minh', 'Nghị luận', 'Hành chính'],
+    0,
+    'Tự sự là phương thức kể lại các sự việc, thường có nhân vật và diễn biến.',
+  ),
+  OnTapQuestion(
+    'Biện pháp tu từ nào gán đặc điểm hoặc hoạt động của con người cho '
+    'sự vật, con vật?',
+    ['Ẩn dụ', 'Nhân hóa', 'Hoán dụ', 'Nói quá'],
+    1,
+    'Nhân hóa làm cho sự vật hoặc con vật được miêu tả gần gũi như con người.',
+  ),
+];
+
+const _literatureWorks = <OnTapQuestion>[
+  OnTapQuestion(
+    'Tác giả của Truyện Kiều là ai?',
+    ['Nguyễn Trãi', 'Nguyễn Du', 'Hồ Xuân Hương', 'Nam Cao'],
+    1,
+    'Truyện Kiều là kiệt tác của đại thi hào Nguyễn Du.',
+  ),
+  OnTapQuestion(
+    'Truyện Kiều được viết chủ yếu theo thể thơ nào?',
+    ['Thất ngôn bát cú', 'Song thất lục bát', 'Lục bát', 'Thơ tự do'],
+    2,
+    'Truyện Kiều gồm 3.254 câu thơ lục bát.',
+  ),
+  OnTapQuestion(
+    'Tác giả truyện ngắn Vợ nhặt là ai?',
+    ['Kim Lân', 'Tô Hoài', 'Thạch Lam', 'Nguyễn Minh Châu'],
+    0,
+    'Vợ nhặt là truyện ngắn tiêu biểu của nhà văn Kim Lân.',
+  ),
+];
+
+const _englishGrammar = <OnTapQuestion>[
+  OnTapQuestion(
+    'My sister ___ English every evening.',
+    ['study', 'studies', 'studying', 'have studied'],
+    1,
+    'Chủ ngữ ngôi thứ ba số ít ở thì hiện tại đơn dùng động từ thêm -s/-es.',
+  ),
+  OnTapQuestion(
+    'They ___ in Hanoi since 2020.',
+    ['live', 'lived', 'have lived', 'are living'],
+    2,
+    'Since đi với mốc thời gian thường dùng thì hiện tại hoàn thành.',
+  ),
+  OnTapQuestion(
+    'If it rains tomorrow, we ___ at home.',
+    ['will stay', 'stayed', 'would stay', 'stays'],
+    0,
+    'Câu điều kiện loại 1 dùng hiện tại đơn ở mệnh đề if và will + động từ '
+    'nguyên mẫu ở mệnh đề chính.',
+  ),
+];
+
+const _englishVocabulary = <OnTapQuestion>[
+  OnTapQuestion(
+    'Từ “rapid” gần nghĩa nhất với từ nào?',
+    ['careful', 'fast', 'quiet', 'weak'],
+    1,
+    'Rapid có nghĩa là nhanh; từ đồng nghĩa phù hợp là fast.',
+  ),
+  OnTapQuestion(
+    'Động từ “borrow” có nghĩa là gì?',
+    [
+      'Cho ai đó mượn',
+      'Mua để sử dụng',
+      'Mượn và sẽ trả lại',
+      'Bán cho người khác',
+    ],
+    2,
+    'Borrow là nhận hoặc mượn thứ gì đó với ý định trả lại.',
+  ),
+  OnTapQuestion(
+    '“Environment” nói đến điều gì?',
+    [
+      'Môi trường tự nhiên xung quanh',
+      'Phương tiện giao thông',
+      'Công việc hằng ngày',
+      'Kỳ nghỉ lễ',
+    ],
+    0,
+    'Environment là môi trường, đặc biệt là thế giới tự nhiên xung quanh.',
+  ),
+];
+
+const List<OnTapChapter> literatureChapters = [
+  OnTapChapter('Ngữ văn • Đọc hiểu', [
+    OnTapTopic('Phương thức biểu đạt và biện pháp tu từ', _literatureReading),
+  ]),
+  OnTapChapter('Ngữ văn • Tác phẩm', [
+    OnTapTopic('Tác giả và tác phẩm tiêu biểu', _literatureWorks),
+  ]),
+];
+
+const List<OnTapChapter> englishChapters = [
+  OnTapChapter('Tiếng Anh • Ngữ pháp', [
+    OnTapTopic('Ngữ pháp cơ bản', _englishGrammar),
+  ]),
+  OnTapChapter('Tiếng Anh • Từ vựng', [
+    OnTapTopic('Từ vựng thông dụng', _englishVocabulary),
   ]),
 ];
 

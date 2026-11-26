@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/app_settings.dart';
 import 'package:ungdungonthi/giaodienhocsinh/thongbao/CaiDatThongBao.dart';
@@ -14,14 +13,32 @@ class CaiDatState extends State<CaiDat> {
   static const Color _green = Color(0xFF438E82);
   static const Color _pink = Color(0xFFED75A3);
 
-  void _notConnected(String feature) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          '$feature cần kết nối hệ thống tài khoản.',
-        ),
-      ),
-    );
+  @override
+  void initState() {
+    super.initState();
+    _loadSettings();
+  }
+
+  Future<void> _loadSettings() async {
+    try {
+      await AppSettings.load();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Không tải được cài đặt âm thanh: $error')),
+      );
+    }
+  }
+
+  Future<void> _setSound(bool enabled) async {
+    try {
+      await AppSettings.setSound(enabled);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Không lưu được cài đặt âm thanh: $error')),
+      );
+    }
   }
 
   @override
@@ -33,21 +50,15 @@ class CaiDatState extends State<CaiDat> {
             ? const Color(0xFF15151F)
             : const Color(0xFFF8FAFD);
 
-        final Color cardColor = isDark
-            ? const Color(0xFF252532)
-            : Colors.white;
+        final Color cardColor = isDark ? const Color(0xFF252532) : Colors.white;
 
-        final Color ink = isDark
-            ? Colors.white
-            : const Color(0xFF30394B);
+        final Color ink = isDark ? Colors.white : const Color(0xFF30394B);
 
         final Color subtitleColor = isDark
             ? const Color(0xFFB6B6C4)
             : const Color(0xFF7E8999);
 
-        final Color iconColor = isDark
-            ? const Color(0xFFF4A1C3)
-            : _green;
+        final Color iconColor = isDark ? const Color(0xFFF4A1C3) : _green;
 
         return Scaffold(
           backgroundColor: background,
@@ -57,41 +68,12 @@ class CaiDatState extends State<CaiDat> {
             iconTheme: IconThemeData(color: ink),
             title: Text(
               'Cài đặt',
-              style: TextStyle(
-                fontWeight: FontWeight.w900,
-                color: ink,
-              ),
+              style: TextStyle(fontWeight: FontWeight.w900, color: ink),
             ),
           ),
           body: ListView(
             padding: const EdgeInsets.all(18),
             children: [
-              _heading('Tài khoản', ink),
-
-              _action(
-                'Đổi mật khẩu',
-                Icons.lock_outline_rounded,
-                const Color(0xFFE7DEFA),
-                () => _notConnected('Đổi mật khẩu'),
-                cardColor,
-                ink,
-                iconColor,
-                isDark,
-              ),
-
-              _action(
-                'Bảo mật tài khoản',
-                Icons.shield_outlined,
-                const Color(0xFFDCECFB),
-                () => _notConnected('Bảo mật tài khoản'),
-                cardColor,
-                ink,
-                iconColor,
-                isDark,
-              ),
-
-              const SizedBox(height: 20),
-
               _heading('Tùy chỉnh', ink),
 
               _toggle(
@@ -117,34 +99,11 @@ class CaiDatState extends State<CaiDat> {
                 builder: (context, value, child) {
                   return _toggle(
                     'Âm thanh',
-                    'Bật hoặc tắt âm thanh trong ứng dụng',
+                    'Phát âm báo khi kết thúc phiên học tập trung',
                     Icons.volume_up_outlined,
                     const Color(0xFFFFEDD6),
                     value,
-                    (v) {
-                      AppSettings.sound.value = v;
-                    },
-                    cardColor,
-                    ink,
-                    subtitleColor,
-                    iconColor,
-                    isDark,
-                  );
-                },
-              ),
-
-              ValueListenableBuilder<bool>(
-                valueListenable: AppSettings.vibration,
-                builder: (context, value, child) {
-                  return _toggle(
-                    'Rung',
-                    'Cho phép rung khi có tương tác',
-                    Icons.vibration_rounded,
-                    const Color(0xFFD9F1E8),
-                    value,
-                    (v) {
-                      AppSettings.vibration.value = v;
-                    },
+                    _setSound,
                     cardColor,
                     ink,
                     subtitleColor,
@@ -161,10 +120,7 @@ class CaiDatState extends State<CaiDat> {
                 () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          const CaiDatThongBao(),
-                    ),
+                    MaterialPageRoute(builder: (_) => const CaiDatThongBao()),
                   );
                 },
                 cardColor,
@@ -172,30 +128,6 @@ class CaiDatState extends State<CaiDat> {
                 iconColor,
                 isDark,
               ),
-
-              const SizedBox(height: 20),
-
-              _heading('Thông tin', ink),
-
-              _action(
-                'Phiên bản ứng dụng',
-                Icons.info_outline_rounded,
-                const Color(0xFFFFEDD6),
-                () {
-                  showAboutDialog(
-                    context: context,
-                    applicationName:
-                        'N4 - Ứng dụng ôn thi',
-                  );
-                },
-                cardColor,
-                ink,
-                iconColor,
-                isDark,
-              ),
-
-              const SizedBox(height: 14),
-
             ],
           ),
         );
@@ -203,19 +135,12 @@ class CaiDatState extends State<CaiDat> {
     );
   }
 
-  Widget _heading(
-    String title,
-    Color ink,
-  ) {
+  Widget _heading(String title, Color ink) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(
         title,
-        style: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w900,
-          color: ink,
-        ),
+        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: ink),
       ),
     );
   }
@@ -234,32 +159,20 @@ class CaiDatState extends State<CaiDat> {
       color: cardColor,
       elevation: 0,
       margin: const EdgeInsets.only(bottom: 10),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: ListTile(
         onTap: onTap,
         leading: CircleAvatar(
-          backgroundColor: isDark
-              ? const Color(0xFF403446)
-              : tint,
-          child: Icon(
-            icon,
-            color: iconColor,
-          ),
+          backgroundColor: isDark ? const Color(0xFF403446) : tint,
+          child: Icon(icon, color: iconColor),
         ),
         title: Text(
           title,
-          style: TextStyle(
-            color: ink,
-            fontWeight: FontWeight.w700,
-          ),
+          style: TextStyle(color: ink, fontWeight: FontWeight.w700),
         ),
         trailing: Icon(
           Icons.chevron_right_rounded,
-          color: isDark
-              ? Colors.white70
-              : const Color(0xFF777777),
+          color: isDark ? Colors.white70 : const Color(0xFF777777),
         ),
       ),
     );
@@ -282,41 +195,26 @@ class CaiDatState extends State<CaiDat> {
       color: cardColor,
       elevation: 0,
       margin: const EdgeInsets.only(bottom: 10),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: SwitchListTile(
         value: value,
         onChanged: onChanged,
         activeTrackColor: isDark
             ? const Color(0xFF70455B)
             : const Color(0xFFD9F1E8),
-        activeColor: isDark ? _pink : _green,
-        inactiveTrackColor: isDark
-            ? const Color(0xFF464653)
-            : null,
+        activeThumbColor: isDark ? _pink : _green,
+        inactiveTrackColor: isDark ? const Color(0xFF464653) : null,
         secondary: CircleAvatar(
-          backgroundColor: isDark
-              ? const Color(0xFF403446)
-              : tint,
-          child: Icon(
-            icon,
-            color: iconColor,
-          ),
+          backgroundColor: isDark ? const Color(0xFF403446) : tint,
+          child: Icon(icon, color: iconColor),
         ),
         title: Text(
           title,
-          style: TextStyle(
-            color: ink,
-            fontWeight: FontWeight.w700,
-          ),
+          style: TextStyle(color: ink, fontWeight: FontWeight.w700),
         ),
         subtitle: Text(
           subtitle,
-          style: TextStyle(
-            fontSize: 12,
-            color: subtitleColor,
-          ),
+          style: TextStyle(fontSize: 12, color: subtitleColor),
         ),
       ),
     );

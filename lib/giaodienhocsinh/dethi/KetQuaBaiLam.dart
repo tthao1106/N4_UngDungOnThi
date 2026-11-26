@@ -62,7 +62,31 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
 
   int get chuaTraLoi => _intValue('unansweredItems');
 
+  int get manualGradingQuestionCount => _intValue('manualGradingQuestionCount');
+
+  int get pendingManualGradingCount => _intValue('pendingManualGradingCount');
+
+  bool get scorePending =>
+      manualGradingQuestionCount > 0 &&
+      result.containsKey('score') &&
+      result['score'] == null;
+
   double get diem => _doubleValue('score', tong == 0 ? 0 : dung * 10 / tong);
+
+  String get _resultStatusText {
+    if (pendingManualGradingCount > 0) {
+      final scoreNote = tong > 0
+          ? 'Điểm hiện tại chưa tính phần tự luận.'
+          : 'Phần tự luận chưa được chấm tự động.';
+      return '${widget.tenDeThi}\n$scoreNote';
+    }
+
+    if (manualGradingQuestionCount > 0) {
+      return '${widget.tenDeThi}\nBạn chưa nhập bài tự luận; phần này chưa có điểm.';
+    }
+
+    return '${widget.tenDeThi}\nKết quả được chấm bởi hệ thống';
+  }
 
   List<Map<String, dynamic>> get details {
     final raw = result['details'];
@@ -112,7 +136,7 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      '${widget.tenDeThi}\nKết quả được chấm bởi hệ thống',
+                      _resultStatusText,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 11,
@@ -217,8 +241,8 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
             Expanded(
               child: _oThongKe(
                 'Điểm số',
-                diem.toStringAsFixed(2),
-                '/10',
+                scorePending ? '—' : diem.toStringAsFixed(2),
+                scorePending ? '' : '/10',
                 green,
               ),
             ),
@@ -568,6 +592,15 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
 
           final isCorrect = _boolValue(item, 'isCorrect');
           final isAnswered = _boolValue(item, 'isAnswered');
+          final requiresManualGrading = _boolValue(
+            item,
+            'requiresManualGrading',
+          );
+          final statusColor = requiresManualGrading
+              ? const Color(0xFFB7791F)
+              : isCorrect
+              ? green
+              : red;
 
           final content = _value(item, 'questionContent');
           final type = _value(item, 'questionType');
@@ -587,8 +620,12 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
                 Row(
                   children: [
                     Icon(
-                      isCorrect ? Icons.check_circle : Icons.cancel,
-                      color: isCorrect ? green : red,
+                      requiresManualGrading
+                          ? Icons.hourglass_empty
+                          : isCorrect
+                          ? Icons.check_circle
+                          : Icons.cancel,
+                      color: statusColor,
                     ),
                     const SizedBox(width: 9),
                     Expanded(
@@ -601,13 +638,17 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
                       ),
                     ),
                     Text(
-                      isCorrect
+                      requiresManualGrading
+                          ? isAnswered
+                                ? 'Chờ chấm'
+                                : 'Chưa làm'
+                          : isCorrect
                           ? 'Đúng'
                           : isAnswered
                           ? 'Sai'
                           : 'Chưa làm',
                       style: TextStyle(
-                        color: isCorrect ? green : red,
+                        color: statusColor,
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
                       ),
@@ -646,6 +687,17 @@ class _KetQuaBaiLamState extends State<KetQuaBaiLam> {
                       fontSize: 12,
                       color: green,
                       fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+                if (requiresManualGrading) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    'Bài làm: ${_value(item, 'studentAnswer').isEmpty ? 'Chưa trả lời' : _value(item, 'studentAnswer')}',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      height: 1.5,
+                      color: grey,
                     ),
                   ),
                 ],

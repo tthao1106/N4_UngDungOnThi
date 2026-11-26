@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
+
 import 'LichHocData.dart';
 
 class ThemLichHoc extends StatefulWidget {
@@ -46,7 +47,14 @@ class ThemLichHocState extends State<ThemLichHoc> {
     super.initState();
 
     final old = widget.schedule;
-    selectedDate = old?.date ?? widget.initialDate ?? DateTime.now();
+    final initialDate = LichHocData.onlyDate(
+      widget.initialDate ?? DateTime.now(),
+    );
+    selectedDate =
+        old?.date ??
+        (LichHocData.isPastDate(initialDate)
+            ? LichHocData.onlyDate(DateTime.now())
+            : initialDate);
 
     if (old != null) {
       _titleController.text = old.title;
@@ -65,10 +73,11 @@ class ThemLichHocState extends State<ThemLichHoc> {
   }
 
   Future<void> _chooseDate() async {
+    final today = LichHocData.onlyDate(DateTime.now());
     final date = await showDatePicker(
       context: context,
-      initialDate: selectedDate,
-      firstDate: DateTime(2020),
+      initialDate: LichHocData.isPastDate(selectedDate) ? today : selectedDate,
+      firstDate: today,
       lastDate: DateTime(2100),
       helpText: 'Chọn ngày học',
     );
@@ -99,6 +108,15 @@ class ThemLichHocState extends State<ThemLichHoc> {
   Future<void> _save() async {
     if (_isSaving) return;
     if (!_formKey.currentState!.validate()) return;
+
+    if (!editing && LichHocData.isPastDate(selectedDate)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Không thể tạo lịch học trong ngày đã qua.'),
+        ),
+      );
+      return;
+    }
 
     if (LichHocData.minutes(endTime) <= LichHocData.minutes(startTime)) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -197,7 +215,8 @@ class ThemLichHocState extends State<ThemLichHoc> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: StudentTheme.background(context, light: Colors.white),
+    return Scaffold(
+      backgroundColor: StudentTheme.background(context, light: Colors.white),
       appBar: AppBar(
         title: Text(
           editing ? 'Chỉnh sửa lịch học' : 'Thêm lịch học',

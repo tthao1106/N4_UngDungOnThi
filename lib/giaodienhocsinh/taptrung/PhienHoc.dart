@@ -1,6 +1,6 @@
-
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienhocsinh/app_settings.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class FocusTheme {
@@ -16,22 +16,17 @@ class FocusTheme {
   static const muted = Color(0xFF81899A);
 
   static BoxDecoration card() => BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFFECEEF3)),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0B566078),
-            blurRadius: 16,
-            offset: Offset(0, 5),
-          ),
-        ],
-      );
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(22),
+    border: Border.all(color: const Color(0xFFECEEF3)),
+    boxShadow: const [
+      BoxShadow(color: Color(0x0B566078), blurRadius: 16, offset: Offset(0, 5)),
+    ],
+  );
 }
 
 class FocusStore {
-  static final ValueNotifier<Map<String, int>> studySeconds =
-      ValueNotifier({
+  static final ValueNotifier<Map<String, int>> studySeconds = ValueNotifier({
     'Toán': 0,
     'Ngữ văn': 0,
     'Tiếng Anh': 0,
@@ -73,8 +68,7 @@ class PhienHoc extends StatefulWidget {
   State<PhienHoc> createState() => PhienHocState();
 }
 
-class PhienHocState extends State<PhienHoc>
-    with WidgetsBindingObserver {
+class PhienHocState extends State<PhienHoc> with WidgetsBindingObserver {
   Timer? _timer;
   late final int _targetSeconds;
 
@@ -94,17 +88,13 @@ class PhienHocState extends State<PhienHoc>
     _targetSeconds = widget.durationMinutes * 60;
     _startedAt = DateTime.now();
 
-    _timer = Timer.periodic(
-      const Duration(milliseconds: 250),
-      (_) => _tick(),
-    );
+    _timer = Timer.periodic(const Duration(milliseconds: 250), (_) => _tick());
   }
 
   int _actualElapsed() {
     if (_startedAt == null) return _elapsedBeforeRun;
 
-    return _elapsedBeforeRun +
-        DateTime.now().difference(_startedAt!).inSeconds;
+    return _elapsedBeforeRun + DateTime.now().difference(_startedAt!).inSeconds;
   }
 
   void _tick() {
@@ -136,8 +126,7 @@ class PhienHocState extends State<PhienHoc>
         _startedAt = DateTime.now();
         _paused = false;
       } else {
-        _elapsedBeforeRun =
-            _actualElapsed().clamp(0, _targetSeconds);
+        _elapsedBeforeRun = _actualElapsed().clamp(0, _targetSeconds);
         _elapsed = _elapsedBeforeRun;
         _startedAt = null;
         _paused = true;
@@ -157,6 +146,15 @@ class PhienHocState extends State<PhienHoc>
       _startedAt = null;
     });
 
+    String? soundError;
+    try {
+      await AppSettings.playSessionCompleteSound();
+    } catch (error) {
+      soundError = 'Âm báo không phát được: $error';
+    }
+
+    if (!mounted) return;
+
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
@@ -164,13 +162,12 @@ class PhienHocState extends State<PhienHoc>
         title: const Text('Hoàn thành phiên học! 🎉'),
         content: Text(
           'Bạn đã học ${widget.subject} trong '
-          '${widget.durationMinutes} phút.',
+          '${widget.durationMinutes} phút.'
+          '${soundError == null ? '' : '\n$soundError'}',
         ),
         actions: [
           FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: FocusTheme.green,
-            ),
+            style: FilledButton.styleFrom(backgroundColor: FocusTheme.green),
             onPressed: () => Navigator.pop(dialogContext),
             child: const Text('Hoàn tất'),
           ),
@@ -189,8 +186,7 @@ class PhienHocState extends State<PhienHoc>
     final wasPaused = _paused;
 
     if (!wasPaused) {
-      _elapsedBeforeRun =
-          _actualElapsed().clamp(0, _targetSeconds);
+      _elapsedBeforeRun = _actualElapsed().clamp(0, _targetSeconds);
       _elapsed = _elapsedBeforeRun;
       _startedAt = null;
       setState(() => _paused = true);
@@ -211,9 +207,7 @@ class PhienHocState extends State<PhienHoc>
             child: const Text('Tiếp tục học'),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: FocusTheme.green,
-            ),
+            style: FilledButton.styleFrom(backgroundColor: FocusTheme.green),
             onPressed: () => Navigator.pop(dialogContext, true),
             child: const Text('Kết thúc'),
           ),
@@ -257,8 +251,9 @@ class PhienHocState extends State<PhienHoc>
 
   @override
   Widget build(BuildContext context) {
-    final displaySeconds =
-        widget.isCountdown ? _targetSeconds - _elapsed : _elapsed;
+    final displaySeconds = widget.isCountdown
+        ? _targetSeconds - _elapsed
+        : _elapsed;
 
     final progress = _targetSeconds == 0
         ? 0.0
@@ -277,7 +272,11 @@ class PhienHocState extends State<PhienHoc>
           _endSession();
         }
       },
-      child: Scaffold(backgroundColor: StudentTheme.background(context, light: FocusTheme.background),
+      child: Scaffold(
+        backgroundColor: StudentTheme.background(
+          context,
+          light: FocusTheme.background,
+        ),
         body: SafeArea(
           child: Column(
             children: [
@@ -287,9 +286,7 @@ class PhienHocState extends State<PhienHoc>
                   children: [
                     IconButton(
                       onPressed: _endSession,
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_rounded,
-                      ),
+                      icon: const Icon(Icons.arrow_back_ios_new_rounded),
                     ),
                     const Expanded(
                       child: Text(
@@ -338,8 +335,7 @@ class PhienHocState extends State<PhienHoc>
                         strokeWidth: 13,
                         strokeCap: StrokeCap.round,
                         backgroundColor: FocusTheme.mint,
-                        valueColor:
-                            const AlwaysStoppedAnimation<Color>(
+                        valueColor: const AlwaysStoppedAnimation<Color>(
                           FocusTheme.green,
                         ),
                       ),
@@ -369,9 +365,7 @@ class PhienHocState extends State<PhienHoc>
                           widget.isCountdown
                               ? 'Đang đếm ngược'
                               : 'Đang đếm giờ',
-                          style: const TextStyle(
-                            color: FocusTheme.muted,
-                          ),
+                          style: const TextStyle(color: FocusTheme.muted),
                         ),
                       ],
                     ),
@@ -384,10 +378,7 @@ class PhienHocState extends State<PhienHoc>
                     ? 'Đã tạm dừng • Nghỉ một chút nhé'
                     : 'Tập trung vào mục tiêu của bạn',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: FocusTheme.muted,
-                  fontSize: 15,
-                ),
+                style: const TextStyle(color: FocusTheme.muted, fontSize: 15),
               ),
               const Spacer(),
               Padding(

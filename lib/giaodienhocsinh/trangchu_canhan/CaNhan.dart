@@ -9,7 +9,6 @@ import 'DangXuat.dart';
 import 'MonHocCuaToi.dart';
 import 'MucTieuHocTap.dart';
 import 'TaiLieuDaLuu.dart';
-import 'TroGiupPhanHoi.dart';
 
 class CaNhan extends StatefulWidget {
   const CaNhan({super.key});
@@ -56,8 +55,7 @@ class CaNhanState extends State<CaNhan> {
       width: size,
       height: size,
       fit: BoxFit.contain,
-      errorBuilder: (_, __, ___) =>
-          Icon(fallback, size: size * 0.7, color: pink),
+      errorBuilder: (_, _, _) => Icon(fallback, size: size * 0.7, color: pink),
     );
   }
 
@@ -96,8 +94,6 @@ class CaNhanState extends State<CaNhan> {
                     _header(),
                     const SizedBox(height: 22),
                     _profileCard(),
-                    const SizedBox(height: 12),
-                    _statistics(),
                     const SizedBox(height: 24),
                   ],
                 ),
@@ -144,12 +140,6 @@ class CaNhanState extends State<CaNhan> {
                     'jvsbzkpg',
                     Icons.settings_outlined,
                     () => _open(const CaiDat()),
-                  ),
-                  _menuItem(
-                    'Trợ giúp & Phản hồi',
-                    'yqvv3bbb',
-                    Icons.help_outline,
-                    () => _open(const TroGiupPhanHoi()),
                   ),
                   _menuItem(
                     'Đăng xuất',
@@ -240,7 +230,7 @@ class CaNhanState extends State<CaNhan> {
                       child: Image.network(
                         '${imageBase}g3lms3yc_expires_30_days.png',
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) =>
+                        errorBuilder: (_, _, _) =>
                             const Icon(Icons.person, size: 44, color: pink),
                       ),
                     ),
@@ -335,64 +325,6 @@ class CaNhanState extends State<CaNhan> {
             ],
           );
         },
-      ),
-    );
-  }
-
-  // BA Ô THỐNG KÊ
-  Widget _statistics() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      child: Row(
-        children: [
-          _statItem('12', 'Mục tiêu', 'tp3qzynd', Icons.flag_rounded),
-          const SizedBox(width: 9),
-          _statItem(
-            '28',
-            'Ngày liên tiếp',
-            'i56vre5g',
-            Icons.local_fire_department,
-          ),
-          const SizedBox(width: 9),
-          _statItem('5', 'Huy hiệu', 'a869phr1', Icons.workspace_premium),
-        ],
-      ),
-    );
-  }
-
-  Widget _statItem(
-    String value,
-    String label,
-    String imageFile,
-    IconData fallback,
-  ) {
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 5),
-        decoration: BoxDecoration(
-          color: StudentTheme.surface(context),
-          borderRadius: BorderRadius.circular(14),
-          boxShadow: const [BoxShadow(color: Color(0x0B17233C), blurRadius: 7)],
-        ),
-        child: Column(
-          children: [
-            _image(imageFile, size: 31, fallback: fallback),
-            const SizedBox(height: 7),
-            Text(
-              value,
-              style: TextStyle(
-                color: ink,
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 4),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(label, style: TextStyle(color: muted, fontSize: 12)),
-            ),
-          ],
-        ),
       ),
     );
   }

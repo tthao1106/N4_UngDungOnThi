@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'OnTapData.dart';
 import 'TrangChuyenDeToan.dart';
+import 'TrangChuyenDeMon.dart';
 
 class TrangChonMonOnTap extends StatefulWidget {
   const TrangChonMonOnTap({super.key});
@@ -22,17 +23,33 @@ class TrangChonMonOnTapState extends State<TrangChonMonOnTap> {
     );
   }
 
+  void _openSubject(
+    String subject,
+    List<OnTapChapter> chapters,
+    Color color,
+  ) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => TrangChuyenDeMon(
+          subject: subject,
+          chapters: chapters,
+          color: color,
+        ),
+      ),
+    );
+  }
+
   Widget _subject(
     String name,
     String detail,
     IconData icon,
     Color color,
-    bool available,
+    VoidCallback? onTap,
   ) {
     return InkWell(
-      onTap: available
-          ? _openMath
-          : () => ScaffoldMessenger.of(context).showSnackBar(
+      onTap: onTap ??
+          () => ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
                     'Môn $name đang được bổ sung nội dung.',
@@ -50,7 +67,7 @@ class TrangChonMonOnTapState extends State<TrangChonMonOnTap> {
               width: 54,
               height: 54,
               decoration: BoxDecoration(
-                color: color.withOpacity(.13),
+                color: color.withValues(alpha: .13),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(icon, color: color, size: 29),
@@ -80,10 +97,10 @@ class TrangChonMonOnTapState extends State<TrangChonMonOnTap> {
               ),
             ),
             Icon(
-              available
+              onTap != null
                   ? Icons.arrow_forward_ios_rounded
                   : Icons.lock_outline_rounded,
-              color: available
+              color: onTap != null
                   ? OnTapTheme.pink
                   : OnTapTheme.muted,
               size: 18,
@@ -164,49 +181,57 @@ class TrangChonMonOnTapState extends State<TrangChonMonOnTap> {
             const SizedBox(height: 14),
             ValueListenableBuilder<Map<String, int>>(
               valueListenable: OnTapStore.results,
-              builder: (context, results, _) => _subject(
+              builder: (context, _, _) => _subject(
                 'Toán học',
-                '${OnTapStore.totalCompleted} chuyên đề đã luyện • '
+                '${OnTapStore.completedFor(mathChapters)} chuyên đề đã luyện • '
                     '${mathChapters.length} chương',
                 Icons.calculate_rounded,
                 OnTapTheme.purple,
-                true,
+                _openMath,
               ),
             ),
             _subject(
               'Ngữ văn',
-              'Đang cập nhật nội dung',
+              'Đọc hiểu và tác phẩm • 2 phần ôn tập',
               Icons.menu_book_rounded,
               const Color(0xFFE97E91),
-              false,
+              () => _openSubject(
+                'Ngữ văn',
+                literatureChapters,
+                const Color(0xFFE97E91),
+              ),
             ),
             _subject(
               'Tiếng Anh',
-              'Đang cập nhật nội dung',
+              'Ngữ pháp và từ vựng • 2 phần ôn tập',
               Icons.translate_rounded,
               const Color(0xFF6B9CC8),
-              false,
+              () => _openSubject(
+                'Tiếng Anh',
+                englishChapters,
+                const Color(0xFF6B9CC8),
+              ),
             ),
             _subject(
               'Vật lý',
               'Đang cập nhật nội dung',
               Icons.bolt_rounded,
               const Color(0xFFE7A252),
-              false,
+              null,
             ),
             _subject(
               'Hóa học',
               'Đang cập nhật nội dung',
               Icons.science_rounded,
               const Color(0xFF64B59A),
-              false,
+              null,
             ),
             _subject(
               'Sinh học',
               'Đang cập nhật nội dung',
               Icons.eco_rounded,
               const Color(0xFF7DBD85),
-              false,
+              null,
             ),
           ],
         ),

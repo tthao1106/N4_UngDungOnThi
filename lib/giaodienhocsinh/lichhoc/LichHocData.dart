@@ -184,6 +184,9 @@ class LichHocData {
   static DateTime onlyDate(DateTime date) =>
       DateTime(date.year, date.month, date.day);
 
+  static bool isPastDate(DateTime date) =>
+      onlyDate(date).isBefore(onlyDate(DateTime.now()));
+
   static List<HocSchedule> onDate(DateTime date) {
     final result = schedules.value
         .where((item) => DateUtils.isSameDay(item.date, date))
@@ -255,6 +258,9 @@ class LichHocData {
   }
 
   static Future<void> add(HocSchedule item) async {
+    if (isPastDate(item.date)) {
+      throw ArgumentError('Không thể tạo lịch học trong ngày đã qua.');
+    }
     await load();
     final updated = [...schedules.value, item];
     await _save(updated);

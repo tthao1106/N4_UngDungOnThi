@@ -38,7 +38,6 @@ class _LamBaiThiState extends State<LamBaiThi> {
   Timer? timer;
   bool submitted = false;
   bool submitting = false;
-  bool saving = false;
 
   int get totalDuration {
     final value =
@@ -78,6 +77,11 @@ class _LamBaiThiState extends State<LamBaiThi> {
     final initialDuration = totalDuration;
     remainingSeconds = initialDuration > 0 ? initialDuration : 90 * 60;
 
+    _startTimer();
+  }
+
+  void _startTimer() {
+    timer?.cancel();
     timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted || submitted || submitting) return;
 
@@ -175,7 +179,9 @@ class _LamBaiThiState extends State<LamBaiThi> {
       return trueFalseAnswers[index].isNotEmpty;
     }
 
-    if (type == 'SHORT_ANSWER') {
+    if (type == 'SHORT_ANSWER' ||
+        type == 'LITERATURE_READING' ||
+        type == 'LITERATURE_WRITING') {
       return shortAnswerControllers[index].text.trim().isNotEmpty;
     }
 
@@ -206,12 +212,34 @@ class _LamBaiThiState extends State<LamBaiThi> {
     saveTimers[index]?.cancel();
     saveTimers[index] = Timer(
       const Duration(milliseconds: 500),
-      () => saveAnswer(index),
+      () => _saveAnswerSafely(index),
     );
   }
 
-  Future<void> saveAnswer(int index) async {
-    if (submitted || submitting || index < 0 || index >= questions.length) {
+  Future<void> _saveAnswerSafely(int index) async {
+    try {
+      await saveAnswer(index);
+    } catch (e) {
+      if (!mounted || submitted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Chưa lưu được câu ${index + 1}: $e'),
+          backgroundColor: Colors.red,
+          duration: const Duration(seconds: 3),
+        ),
+      );
+    }
+  }
+
+  Future<void> saveAnswer(
+    int index, {
+    bool allowWhileSubmitting = false,
+  }) async {
+    if (submitted ||
+        (submitting && !allowWhileSubmitting) ||
+        index < 0 ||
+        index >= questions.length) {
       return;
     }
 
@@ -237,32 +265,22 @@ class _LamBaiThiState extends State<LamBaiThi> {
       body['trueFalseAnswers'] = Map<String, bool>.from(
         trueFalseAnswers[index],
       );
-    } else if (type == 'SHORT_ANSWER') {
+    } else if (type == 'SHORT_ANSWER' ||
+        type == 'LITERATURE_READING' ||
+        type == 'LITERATURE_WRITING') {
       body['answerText'] = shortAnswerControllers[index].text;
     } else {
       return;
     }
 
-    try {
-      await ApiService.post('/api/exams/${widget.examId}/answers', body);
-    } catch (e) {
-      if (!mounted || submitted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Chưa lưu được câu ${index + 1}: $e'),
-          backgroundColor: Colors.red,
-          duration: const Duration(seconds: 3),
-        ),
-      );
-    }
+    await ApiService.post('/api/exams/${widget.examId}/answers', body);
   }
 
   Future<void> _saveAllAnswers() async {
     for (int i = 0; i < questions.length; i++) {
       saveTimers[i]?.cancel();
       if (_isAnswered(i)) {
-        await saveAnswer(i);
+        await saveAnswer(i, allowWhileSubmitting: true);
       }
     }
   }
@@ -352,10 +370,15 @@ class _LamBaiThiState extends State<LamBaiThi> {
       setState(() {
         submitting = false;
       });
+      if (remainingSeconds > 0) {
+        _startTimer();
+      }
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Nộp bài chưa thành công: $e'),
+          content: Text(
+            'Nộp bài chưa thành công: $e. Bài làm vẫn được giữ lại, hãy thử nộp lại.',
+          ),
           backgroundColor: Colors.red,
           duration: const Duration(seconds: 5),
         ),
@@ -530,9 +553,40 @@ class _LamBaiThiState extends State<LamBaiThi> {
         setState(() {});
         _scheduleSave(index);
       },
-      onSubmitted: (_) => saveAnswer(index),
+      onSubmitted: (_) => _saveAnswerSafely(index),
       decoration: InputDecoration(
         hintText: 'Nhập câu trả lời của bạn...',
+        filled: true,
+        fillColor: StudentTheme.surface(context),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Color(0xFFE2E7F0)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: pink, width: 1.5),
+        ),
+      ),
+    );
+  }
+
+  Widget _essayAnswer(int index) {
+    return TextField(
+      key: ValueKey('essay-answer-$index'),
+      controller: shortAnswerControllers[index],
+      keyboardType: TextInputType.multiline,
+      textInputAction: TextInputAction.newline,
+      textCapitalization: TextCapitalization.sentences,
+      minLines: 8,
+      maxLines: null,
+      onChanged: (_) {
+        setState(() {});
+        _scheduleSave(index);
+      },
+      decoration: InputDecoration(
+        hintText: 'Viết bài làm của bạn tại đây...',
+        alignLabelWithHint: true,
         filled: true,
         fillColor: StudentTheme.surface(context),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
@@ -561,6 +615,10 @@ class _LamBaiThiState extends State<LamBaiThi> {
 
     if (type == 'SHORT_ANSWER') {
       return _shortAnswer(index);
+    }
+
+    if (type == 'LITERATURE_READING' || type == 'LITERATURE_WRITING') {
+      return _essayAnswer(index);
     }
 
     return const Text(

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'package:ungdungonthi/giaodienhocsinh/ontap/TrangChonMonOnTap.dart';
@@ -28,9 +27,7 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
   void _openStudy() {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => const TrangChonMonOnTap(),
-      ),
+      MaterialPageRoute(builder: (_) => const TrangChonMonOnTap()),
     );
   }
 
@@ -40,7 +37,11 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
         .where((s) => _completed[s] == _showCompleted)
         .toList();
 
-    return Scaffold(backgroundColor: StudentTheme.background(context, light: const Color(0xFFF8FAFD)),
+    return Scaffold(
+      backgroundColor: StudentTheme.background(
+        context,
+        light: const Color(0xFFF8FAFD),
+      ),
       appBar: AppBar(
         title: const Text(
           'Môn học của tôi',
@@ -60,11 +61,7 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
             ),
             child: const Row(
               children: [
-                Icon(
-                  Icons.school_rounded,
-                  color: Color(0xFF5589B5),
-                  size: 43,
-                ),
+                Icon(Icons.school_rounded, color: Color(0xFF5589B5), size: 43),
                 SizedBox(width: 15),
                 Expanded(
                   child: Text(
@@ -82,13 +79,9 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
           const SizedBox(height: 22),
           Row(
             children: [
-              Expanded(
-                child: _filter('Đang học', false),
-              ),
+              Expanded(child: _filter('Đang học', false)),
               const SizedBox(width: 10),
-              Expanded(
-                child: _filter('Đã hoàn thành', true),
-              ),
+              Expanded(child: _filter('Đã hoàn thành', true)),
             ],
           ),
           const SizedBox(height: 22),
@@ -98,24 +91,11 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
               child: Center(
                 child: Text(
                   'Chưa có môn học trong danh sách này',
-                  style: TextStyle(
-                    color: Color(0xFF7E8999),
-                  ),
+                  style: TextStyle(color: Color(0xFF7E8999)),
                 ),
               ),
             ),
           ...subjects.map(_subjectCard),
-          const SizedBox(height: 15),
-          const Text(
-            'Tiến độ trên đây là dữ liệu minh họa. '
-            'Để lấy tiến độ thật, cần kết nối với kết quả '
-            'ôn tập và bài thi của ứng dụng.',
-            style: TextStyle(
-              fontSize: 12,
-              color: Color(0xFF7E8999),
-              height: 1.5,
-            ),
-          ),
         ],
       ),
     );
@@ -131,18 +111,14 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: selected
-              ? const Color(0xFF438E82)
-              : Colors.white,
+          color: selected ? const Color(0xFF438E82) : Colors.white,
           borderRadius: BorderRadius.circular(15),
         ),
         child: Text(
           label,
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: selected
-                ? Colors.white
-                : const Color(0xFF30394B),
+            color: selected ? Colors.white : const Color(0xFF30394B),
             fontWeight: FontWeight.w800,
           ),
         ),
@@ -168,8 +144,7 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
         icon = Icons.calculate_rounded;
     }
 
-    final progress =
-        _completed[subject]! ? 1.0 : _progress[subject]!;
+    final progress = _completed[subject]! ? 1.0 : _progress[subject]!;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 13),
@@ -177,9 +152,7 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(21),
-        border: Border.all(
-          color: const Color(0xFFEDF0F5),
-        ),
+        border: Border.all(color: const Color(0xFFEDF0F5)),
       ),
       child: Column(
         children: [
@@ -192,11 +165,7 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
                   color: tint,
                   borderRadius: BorderRadius.circular(17),
                 ),
-                child: Icon(
-                  icon,
-                  color: const Color(0xFF30394B),
-                  size: 28,
-                ),
+                child: Icon(icon, color: const Color(0xFF30394B), size: 28),
               ),
               const SizedBox(width: 13),
               Expanded(
@@ -239,19 +208,13 @@ class MonHocCuaToiState extends State<MonHocCuaToi> {
                 child: FilledButton(
                   onPressed: () {
                     setState(() {
-                      _completed[subject] =
-                          !_completed[subject]!;
+                      _completed[subject] = !_completed[subject]!;
                     });
                   },
                   style: FilledButton.styleFrom(
-                    backgroundColor:
-                        const Color(0xFF438E82),
+                    backgroundColor: const Color(0xFF438E82),
                   ),
-                  child: Text(
-                    _completed[subject]!
-                        ? 'Học lại'
-                        : 'Hoàn thành',
-                  ),
+                  child: Text(_completed[subject]! ? 'Học lại' : 'Hoàn thành'),
                 ),
               ),
             ],

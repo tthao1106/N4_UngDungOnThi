@@ -22,7 +22,7 @@ class TrangChuyenDeToanState extends State<TrangChuyenDeToan> {
     } else if (index == 1) {
       screen = const Chuong2Toan();
     } else {
-      screen = OnTapChapterPage(chapterIndex: index);
+      screen = OnTapChapterPage(chapter: mathChapters[index]);
     }
 
     Navigator.push(
@@ -151,22 +151,20 @@ class TrangChuyenDeToanState extends State<TrangChuyenDeToan> {
 }
 
 class OnTapChapterPage extends StatelessWidget {
-  final int chapterIndex;
+  final OnTapChapter chapter;
 
   const OnTapChapterPage({
     super.key,
-    required this.chapterIndex,
+    required this.chapter,
   });
 
   @override
   Widget build(BuildContext context) {
-    final chapter = mathChapters[chapterIndex];
-
     return Scaffold(backgroundColor: StudentTheme.background(context, light: OnTapTheme.background),
       appBar: AppBar(
         backgroundColor: StudentTheme.surface(context),
         title: Text(
-          'Chương ${chapterIndex + 1}',
+          'Ôn tập',
           style: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ),

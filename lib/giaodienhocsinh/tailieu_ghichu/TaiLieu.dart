@@ -1,10 +1,11 @@
-﻿
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
 import 'package:ungdungonthi/giaodienhocsinh/widgets/StudentBottomNav.dart';
 import 'package:ungdungonthi/giaodienhocsinh/tailieu_ghichu/GhiChu.dart';
 import 'package:ungdungonthi/giaodienhocsinh/tailieu_ghichu/TaiLieu1.dart';
+import 'package:ungdungonthi/giaodienhocsinh/tailieu_ghichu/StudentMaterialStore.dart';
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/TaiLieuDaLuu.dart';
 
 class TaiLieu extends StatefulWidget {
   const TaiLieu({super.key});
@@ -19,55 +20,22 @@ class TaiLieuState extends State<TaiLieu> {
   static const Color grey = Color(0xFF777777);
 
   String searchText = '';
-  String selectedSubject = 'Tất cả';
+  String selectedType = 'Tất cả';
+  int _selectedPersonalSection = 0;
+  late Future<void> _documentsLoad;
 
-  final TextEditingController searchController =
-      TextEditingController();
+  final TextEditingController searchController = TextEditingController();
 
-  final List<Map<String, dynamic>> documents = [
-    {
-      'title': 'Tổng hợp kiến thức Toán 12',
-      'subject': 'Toán',
-      'description': 'Công thức và kiến thức trọng tâm',
-      'icon': Icons.calculate_outlined,
-      'color': Color(0xFF4F7DD9),
-    },
-    {
-      'title': 'Chuyên đề Hàm số',
-      'subject': 'Toán',
-      'description': 'Lý thuyết và bài tập vận dụng',
-      'icon': Icons.functions,
-      'color': Color(0xFF4F7DD9),
-    },
-    {
-      'title': 'Ngữ pháp tiếng Anh THPT',
-      'subject': 'Tiếng Anh',
-      'description': 'Các cấu trúc ngữ pháp thường gặp',
-      'icon': Icons.translate,
-      'color': Color(0xFF8A66CC),
-    },
-    {
-      'title': 'Từ vựng tiếng Anh theo chủ đề',
-      'subject': 'Tiếng Anh',
-      'description': 'Từ vựng và ví dụ minh họa',
-      'icon': Icons.menu_book_outlined,
-      'color': Color(0xFF8A66CC),
-    },
-    {
-      'title': 'Tổng hợp công thức Vật lý',
-      'subject': 'Vật lý',
-      'description': 'Công thức Vật lý lớp 12',
-      'icon': Icons.science_outlined,
-      'color': Color(0xFFDE9454),
-    },
-    {
-      'title': 'Lý thuyết Hóa học 12',
-      'subject': 'Hóa học',
-      'description': 'Kiến thức ôn tập và bài tập',
-      'icon': Icons.biotech_outlined,
-      'color': Color(0xFF43A69A),
-    },
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _documentsLoad = StudentMaterialStore.loadDocuments();
+  }
+
+  Future<void> _reloadDocuments() async {
+    setState(() => _documentsLoad = StudentMaterialStore.loadDocuments());
+    await _documentsLoad;
+  }
 
   @override
   void dispose() {
@@ -76,67 +44,177 @@ class TaiLieuState extends State<TaiLieu> {
   }
 
   void _openPage(Widget page) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => page),
-    );
+    Navigator.push(context, MaterialPageRoute(builder: (_) => page));
   }
 
-  List<Map<String, dynamic>> get filteredDocuments {
-    return documents.where((document) {
-      final title =
-          (document['title'] as String).toLowerCase();
-      final subject =
-          (document['subject'] as String).toLowerCase();
-
+  List<StudentMaterial> get filteredDocuments {
+    return StudentMaterialStore.documents.value.where((document) {
       final keyword = searchText.toLowerCase().trim();
-
       final matchesSearch =
-          title.contains(keyword) ||
-          subject.contains(keyword);
-
-      final matchesSubject =
-          selectedSubject == 'Tất cả' ||
-          document['subject'] == selectedSubject;
-
-      return matchesSearch && matchesSubject;
+          document.name.toLowerCase().contains(keyword) ||
+          document.description.toLowerCase().contains(keyword);
+      final matchesType =
+          selectedType == 'Tất cả' || document.fileType == selectedType;
+      return matchesSearch && matchesType;
     }).toList();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: StudentTheme.background(context, light: const Color(0xFFFFFAFC)),
-
-      // THANH ĐIỀU HƯỚNG CỐ ĐỊNH
-      bottomNavigationBar: const StudentBottomNav(
-        selected: StudentSection.documents,
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        backgroundColor: StudentTheme.background(
+          context,
+          light: const Color(0xFFFFFAFC),
+        ),
+        appBar: AppBar(
+          backgroundColor: StudentTheme.surface(context),
+          surfaceTintColor: Colors.transparent,
+          title: const Text(
+            'Thư viện học tập',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: 'Tài liệu'),
+              Tab(text: 'Cá nhân'),
+            ],
+          ),
+        ),
+        bottomNavigationBar: const StudentBottomNav(
+          selected: StudentSection.documents,
+        ),
+        body: TabBarView(children: [_documentsTab(), _personalTab()]),
       ),
+    );
+  }
 
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _header(),
-                    const SizedBox(height: 20),
-                    _quickActions(),
-                    const SizedBox(height: 25),
-                    _sectionTitle('Danh mục tài liệu'),
-                    const SizedBox(height: 14),
-                    _subjectFilters(),
-                    const SizedBox(height: 25),
-                    _sectionTitle('Tài liệu học tập'),
-                    const SizedBox(height: 14),
-                    _documentList(),
-                  ],
-                ),
+  Widget _documentsTab() {
+    return FutureBuilder<void>(
+      future: _documentsLoad,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snapshot.hasError) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Không tải được danh sách tài liệu.'),
+                  const SizedBox(height: 8),
+                  Text('${snapshot.error}', textAlign: TextAlign.center),
+                  const SizedBox(height: 12),
+                  ElevatedButton(
+                    onPressed: _reloadDocuments,
+                    child: const Text('Thử lại'),
+                  ),
+                ],
               ),
             ),
-          ],
+          );
+        }
+        return RefreshIndicator(
+          onRefresh: _reloadDocuments,
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: 24),
+            children: [
+              _header(),
+              const SizedBox(height: 20),
+              _sectionTitle('Danh mục tài liệu'),
+              const SizedBox(height: 14),
+              _subjectFilters(),
+              const SizedBox(height: 25),
+              _sectionTitle('Tài liệu học tập'),
+              const SizedBox(height: 14),
+              _documentList(),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _personalTab() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Row(
+            children: [
+              _personalSectionButton(
+                index: 0,
+                label: 'Đã lưu',
+                icon: Icons.bookmark_outline,
+              ),
+              const SizedBox(width: 12),
+              _personalSectionButton(
+                index: 1,
+                label: 'Ghi chú',
+                icon: Icons.sticky_note_2_outlined,
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: IndexedStack(
+            index: _selectedPersonalSection,
+            children: const [
+              TaiLieuDaLuu(embedded: true),
+              GhiChu(embedded: true),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _personalSectionButton({
+    required int index,
+    required String label,
+    required IconData icon,
+  }) {
+    final selected = _selectedPersonalSection == index;
+
+    return Expanded(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: Material(
+          color: selected ? const Color(0xFFFFF1F6) : Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(
+              color: selected ? pink : const Color(0xFFE5E7EB),
+              width: selected ? 1.5 : 1,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () => setState(() => _selectedPersonalSection = index),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, size: 19, color: selected ? pink : grey),
+                  const SizedBox(width: 8),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      color: selected ? pink : dark,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -151,28 +229,11 @@ class TaiLieuState extends State<TaiLieu> {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            Colors.white,
-            Color(0xFFF3EBEB),
-          ],
+          colors: [Colors.white, Color(0xFFF3EBEB)],
         ),
       ),
       child: Column(
         children: [
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Tài liệu',
-                style: TextStyle(
-                  color: dark,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 22),
           TextField(
             controller: searchController,
             onChanged: (value) {
@@ -182,14 +243,8 @@ class TaiLieuState extends State<TaiLieu> {
             },
             decoration: InputDecoration(
               hintText: 'Tìm kiếm tài liệu...',
-              hintStyle: const TextStyle(
-                color: grey,
-                fontSize: 14,
-              ),
-              prefixIcon: const Icon(
-                Icons.search,
-                color: grey,
-              ),
+              hintStyle: const TextStyle(color: grey, fontSize: 14),
+              prefixIcon: const Icon(Icons.search, color: grey),
               suffixIcon: searchText.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.close),
@@ -203,121 +258,22 @@ class TaiLieuState extends State<TaiLieu> {
                   : null,
               filled: true,
               fillColor: StudentTheme.surface(context),
-              contentPadding:
-                  const EdgeInsets.symmetric(vertical: 15),
+              contentPadding: const EdgeInsets.symmetric(vertical: 15),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(
-                  color: Color(0xFFD6D6D6),
-                ),
+                borderSide: const BorderSide(color: Color(0xFFD6D6D6)),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(
-                  color: Color(0xFFD6D6D6),
-                ),
+                borderSide: const BorderSide(color: Color(0xFFD6D6D6)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(
-                  color: pink,
-                  width: 1.5,
-                ),
+                borderSide: const BorderSide(color: pink, width: 1.5),
               ),
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  // HAI CHỨC NĂNG NHANH
-  Widget _quickActions() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
-        children: [
-          Expanded(
-            child: _actionCard(
-              'Tài liệu của tôi',
-              'Xem tài liệu',
-              Icons.folder_copy_outlined,
-              const Color(0xFFE7EEFF),
-              const Color(0xFF4F7DD9),
-              () => _openPage(const TaiLieu1()),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: _actionCard(
-              'Ghi chú',
-              'Ghi chú học tập',
-              Icons.edit_note_outlined,
-              const Color(0xFFFFE6F0),
-              pink,
-              () => _openPage(const GhiChu()),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _actionCard(
-    String title,
-    String subtitle,
-    IconData icon,
-    Color background,
-    Color iconColor,
-    VoidCallback onTap,
-  ) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.all(15),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: const Color(0xFFF0EAF0),
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 47,
-              height: 47,
-              decoration: BoxDecoration(
-                color: background,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                icon,
-                color: iconColor,
-                size: 26,
-              ),
-            ),
-            const SizedBox(height: 13),
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: dark,
-              ),
-            ),
-            const SizedBox(height: 5),
-            Text(
-              subtitle,
-              style: const TextStyle(
-                fontSize: 12,
-                color: grey,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -338,57 +294,41 @@ class TaiLieuState extends State<TaiLieu> {
 
   // BỘ LỌC MÔN HỌC
   Widget _subjectFilters() {
-    const subjects = [
-      'Tất cả',
-      'Toán',
-      'Tiếng Anh',
-      'Vật lý',
-      'Hóa học',
-    ];
+    const types = ['Tất cả', 'PDF', 'Video', 'Tài liệu'];
 
     return SizedBox(
       height: 43,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: subjects.length,
-        separatorBuilder: (_, __) =>
-            const SizedBox(width: 8),
+        itemCount: types.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
-          final subject = subjects[index];
-          final selected = selectedSubject == subject;
+          final type = types[index];
+          final selected = selectedType == type;
 
           return InkWell(
             onTap: () {
               setState(() {
-                selectedSubject = subject;
+                selectedType = type;
               });
             },
             borderRadius: BorderRadius.circular(12),
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 10,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
-                color: selected
-                    ? const Color(0xFFFFE5F0)
-                    : Colors.white,
+                color: selected ? const Color(0xFFFFE5F0) : Colors.white,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: selected
-                      ? pink
-                      : const Color(0xFFE7E7E7),
+                  color: selected ? pink : const Color(0xFFE7E7E7),
                 ),
               ),
               child: Text(
-                subject,
+                type,
                 style: TextStyle(
                   color: selected ? pink : grey,
                   fontSize: 13,
-                  fontWeight: selected
-                      ? FontWeight.bold
-                      : FontWeight.normal,
+                  fontWeight: selected ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
             ),
@@ -400,55 +340,49 @@ class TaiLieuState extends State<TaiLieu> {
 
   // DANH SÁCH TÀI LIỆU
   Widget _documentList() {
-    final list = filteredDocuments;
-
-    if (list.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.all(35),
-        child: Center(
-          child: Column(
-            children: [
-              Icon(
-                Icons.search_off_outlined,
-                size: 48,
-                color: grey,
+    return ValueListenableBuilder<List<StudentMaterial>>(
+      valueListenable: StudentMaterialStore.documents,
+      builder: (context, _, _) {
+        final list = filteredDocuments;
+        if (list.isEmpty) {
+          return const Padding(
+            padding: EdgeInsets.all(35),
+            child: Center(
+              child: Column(
+                children: [
+                  Icon(Icons.search_off_outlined, size: 48, color: grey),
+                  SizedBox(height: 12),
+                  Text(
+                    'Không tìm thấy tài liệu phù hợp',
+                    style: TextStyle(color: grey, fontSize: 14),
+                  ),
+                ],
               ),
-              SizedBox(height: 12),
-              Text(
-                'Không tìm thấy tài liệu phù hợp',
-                style: TextStyle(
-                  color: grey,
-                  fontSize: 14,
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: list.map((document) {
-          return _documentCard(document);
-        }).toList(),
-      ),
+            ),
+          );
+        }
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(children: list.map(_documentCard).toList()),
+        );
+      },
     );
   }
 
-  Widget _documentCard(Map<String, dynamic> document) {
-    final color = document['color'] as Color;
-    final icon = document['icon'] as IconData;
+  Widget _documentCard(StudentMaterial document) {
+    final color = const Color(0xFF4F7DD9);
+    final icon = switch (document.fileType) {
+      'PDF' => Icons.picture_as_pdf_outlined,
+      'Video' => Icons.play_circle_outline,
+      _ => Icons.description_outlined,
+    };
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(
-          color: const Color(0xFFECECEC),
-        ),
+        border: Border.all(color: const Color(0xFFECECEC)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x07000000),
@@ -458,7 +392,7 @@ class TaiLieuState extends State<TaiLieu> {
         ],
       ),
       child: InkWell(
-        onTap: () => _openPage(const TaiLieu1()),
+        onTap: () => _openPage(TaiLieu1(openDocument: document)),
         borderRadius: BorderRadius.circular(15),
         child: Padding(
           padding: const EdgeInsets.all(14),
@@ -468,23 +402,18 @@ class TaiLieuState extends State<TaiLieu> {
                 width: 55,
                 height: 60,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.13),
+                  color: color.withValues(alpha: 0.13),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(
-                  icon,
-                  size: 30,
-                  color: color,
-                ),
+                child: Icon(icon, size: 30, color: color),
               ),
               const SizedBox(width: 13),
               Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      document['title'] as String,
+                      document.name,
                       style: const TextStyle(
                         color: dark,
                         fontSize: 14,
@@ -493,15 +422,18 @@ class TaiLieuState extends State<TaiLieu> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      document['description'] as String,
-                      style: const TextStyle(
-                        color: grey,
-                        fontSize: 12,
-                      ),
+                      document.description.isEmpty
+                          ? document.fileType
+                          : document.description,
+                      style: const TextStyle(color: grey, fontSize: 12),
                     ),
                     const SizedBox(height: 7),
                     Text(
-                      document['subject'] as String,
+                      document.scopeType.toUpperCase() == 'SCHOOL'
+                          ? (document.schoolName.isEmpty
+                                ? 'Tài liệu trường học'
+                                : document.schoolName)
+                          : 'Tài liệu hệ thống',
                       style: TextStyle(
                         color: color,
                         fontSize: 12,
@@ -511,9 +443,44 @@ class TaiLieuState extends State<TaiLieu> {
                   ],
                 ),
               ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: grey,
+              ValueListenableBuilder<List<StudentMaterial>>(
+                valueListenable: StudentMaterialStore.savedDocuments,
+                builder: (context, savedDocuments, _) {
+                  final isSaved = savedDocuments.any(
+                    (item) => item.id == document.id,
+                  );
+                  return IconButton(
+                    tooltip: isSaved ? 'Bỏ lưu' : 'Lưu tài liệu',
+                    onPressed: () async {
+                      try {
+                        final saved = await StudentMaterialStore.toggleSaved(
+                          document,
+                        );
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              saved
+                                  ? 'Đã lưu vào Tài liệu của tôi.'
+                                  : 'Đã bỏ lưu tài liệu.',
+                            ),
+                          ),
+                        );
+                      } catch (error) {
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Không lưu được tài liệu: $error'),
+                          ),
+                        );
+                      }
+                    },
+                    icon: Icon(
+                      isSaved ? Icons.bookmark : Icons.bookmark_border,
+                      color: isSaved ? pink : grey,
+                    ),
+                  );
+                },
               ),
             ],
           ),

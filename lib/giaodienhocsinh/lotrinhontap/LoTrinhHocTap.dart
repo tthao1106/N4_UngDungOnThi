@@ -1,393 +1,226 @@
-
 import 'package:flutter/material.dart';
-import 'package:ungdungonthi/giaodienhocsinh/ontap/TrangTracNghiem.dart';
+import 'package:ungdungonthi/giaodienhocsinh/lotrinhontap/DuLieuLoTrinh.dart';
+import 'package:ungdungonthi/giaodienhocsinh/lotrinhontap/ThiepLapMucTieu.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
-
-// DỮ LIỆU CHUNG CHO HAI MÀN HÌNH
-class MucTieuOnTap {
-  final double diem;
-  final List<String> monHoc;
-  final DateTime ngayThi;
-  final int gioMoiNgay;
-  final Set<String> daHoanThanh;
-
-  MucTieuOnTap({
-    required this.diem,
-    required this.monHoc,
-    required this.ngayThi,
-    required this.gioMoiNgay,
-    Set<String>? daHoanThanh,
-  }) : daHoanThanh = daHoanThanh ?? {};
-
-  int get soNgayConLai {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final exam = DateTime(ngayThi.year, ngayThi.month, ngayThi.day);
-    return exam.difference(today).inDays;
-  }
-}
-
-class DuLieuLoTrinh {
-  static final ValueNotifier<MucTieuOnTap?> mucTieu =
-      ValueNotifier<MucTieuOnTap?>(null);
-
-  static const Map<String, List<String>> chuyenDe = {
-    'Toán': [
-      'Hàm số và đồ thị',
-      'Tính đơn điệu của hàm số',
-      'Cực trị của hàm số',
-      'Giá trị lớn nhất và nhỏ nhất',
-      'Nguyên hàm và tích phân',
-      'Xác suất và thống kê',
-    ],
-    'Vật lý': [
-      'Dao động điều hòa',
-      'Sóng cơ',
-      'Điện trường',
-      'Từ trường',
-      'Dòng điện xoay chiều',
-      'Vật lý hạt nhân',
-    ],
-    'Hóa học': [
-      'Este và lipid',
-      'Carbohydrate',
-      'Hợp chất chứa nitrogen',
-      'Polymer',
-      'Điện hóa học',
-      'Kim loại',
-    ],
-    'Tiếng Anh': [
-      'Từ vựng',
-      'Các thì trong tiếng Anh',
-      'Câu bị động',
-      'Câu điều kiện',
-      'Mệnh đề quan hệ',
-      'Đọc hiểu',
-    ],
-    'Ngữ văn': [
-      'Đọc hiểu văn bản',
-      'Nghị luận xã hội',
-      'Nghị luận văn học',
-      'Phân tích thơ',
-      'Phân tích truyện',
-      'Luyện đề tổng hợp',
-    ],
-    'Sinh học': [
-      'Di truyền phân tử',
-      'Di truyền nhiễm sắc thể',
-      'Quy luật di truyền',
-      'Tiến hóa',
-      'Sinh thái học',
-      'Luyện đề tổng hợp',
-    ],
-  };
-
-  static String maChuyenDe(String mon, String ten) => '$mon::$ten';
-
-  static int tongSoChuyenDe(MucTieuOnTap data) {
-    return data.monHoc.fold(
-      0,
-      (tong, mon) => tong + (chuyenDe[mon]?.length ?? 0),
-    );
-  }
-
-  static double tienDo(MucTieuOnTap data, {String? mon}) {
-    final dsMon = mon == null ? data.monHoc : [mon];
-    var tong = 0;
-    var xong = 0;
-
-    for (final tenMon in dsMon) {
-      for (final ten in chuyenDe[tenMon] ?? <String>[]) {
-        tong++;
-        if (data.daHoanThanh.contains(maChuyenDe(tenMon, ten))) {
-          xong++;
-        }
-      }
-    }
-
-    return tong == 0 ? 0 : xong / tong;
-  }
-
-  static void luuMucTieu(MucTieuOnTap data) {
-    mucTieu.value = data;
-  }
-
-  static void danhDau(String mon, String ten) {
-    final data = mucTieu.value;
-    if (data == null) return;
-
-    final updated = Set<String>.from(data.daHoanThanh);
-    final key = maChuyenDe(mon, ten);
-
-    if (!updated.add(key)) {
-      updated.remove(key);
-    }
-
-    mucTieu.value = MucTieuOnTap(
-      diem: data.diem,
-      monHoc: data.monHoc,
-      ngayThi: data.ngayThi,
-      gioMoiNgay: data.gioMoiNgay,
-      daHoanThanh: updated,
-    );
-  }
-}
 
 class LoTrinhHocTap extends StatefulWidget {
   const LoTrinhHocTap({super.key});
 
   @override
-  State<LoTrinhHocTap> createState() => LoTrinhHocTapState();
+  State<LoTrinhHocTap> createState() => _LoTrinhHocTapState();
 }
 
-class LoTrinhHocTapState extends State<LoTrinhHocTap> {
-  static const Color blue = Color(0xFF0045D1);
+class _LoTrinhHocTapState extends State<LoTrinhHocTap> {
+  static const Color blue = Color(0xFF3159C9);
   static const Color background = Color(0xFFEEF1F7);
 
-  Widget _sectionTitle(String title) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 14, top: 8),
-      child: Text(
-        title,
-        style: const TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: Color(0xFF202124),
+  bool _isLoading = true;
+  Object? _loadError;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadGoals();
+  }
+
+  Future<void> _loadGoals() async {
+    setState(() {
+      _isLoading = true;
+      _loadError = null;
+    });
+
+    try {
+      await DuLieuLoTrinh.load();
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+        _loadError = error;
+      });
+    }
+  }
+
+  Future<void> _openForm([MucTieuOnTap? goal]) async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(builder: (_) => ThiepLapMucTieu(goal: goal)),
+    );
+  }
+
+  Future<void> _deleteGoal(MucTieuOnTap goal) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Xóa mục tiêu?'),
+        content: Text('Bạn có chắc muốn xóa "${goal.tenMucTieu}" không?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Hủy'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            child: const Text('Xóa'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !mounted) return;
+
+    try {
+      await DuLieuLoTrinh.xoa(goal.id);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Không xóa được mục tiêu: $error')),
+      );
+    }
+  }
+
+  String _countdownLabel(MucTieuOnTap goal) {
+    if (goal.soNgayConLai > 0) return 'D-${goal.soNgayConLai}';
+    if (goal.soNgayConLai == 0) return 'Hôm nay';
+    return 'Đã qua ${-goal.soNgayConLai} ngày';
+  }
+
+  Widget _goalCard(MucTieuOnTap goal) {
+    final isPast = goal.soNgayConLai < 0;
+    final color = isPast ? Colors.grey : blue;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: StudentTheme.surface(context),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: StudentTheme.border(context, light: const Color(0xFFE2E7F0)),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  goal.tenMucTieu,
+                  style: TextStyle(
+                    color: StudentTheme.textColor(const Color(0xFF202124)),
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 11,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  _countdownLabel(goal),
+                  style: TextStyle(color: color, fontWeight: FontWeight.w800),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Ngày mục tiêu: ${goal.ngayThiText}',
+            style: TextStyle(
+              color: StudentTheme.mutedTextColor(const Color(0xFF70758A)),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton.icon(
+                onPressed: () => _openForm(goal),
+                icon: const Icon(Icons.edit_outlined, size: 18),
+                label: const Text('Sửa'),
+              ),
+              const SizedBox(width: 8),
+              TextButton.icon(
+                onPressed: () => _deleteGoal(goal),
+                style: TextButton.styleFrom(foregroundColor: Colors.red),
+                icon: const Icon(Icons.delete_outline, size: 18),
+                label: const Text('Xóa'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _emptyState() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.flag_outlined,
+              size: 58,
+              color: blue.withValues(alpha: .7),
+            ),
+            const SizedBox(height: 14),
+            const Text(
+              'Bạn chưa có mục tiêu ôn tập',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Thêm mục tiêu và ngày cần hoàn thành để theo dõi thời gian còn lại.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              onPressed: _openForm,
+              icon: const Icon(Icons.add),
+              label: const Text('Tạo mục tiêu'),
+              style: FilledButton.styleFrom(backgroundColor: blue),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _progressBar(double progress, {Color color = blue}) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8),
-      child: LinearProgressIndicator(
-        value: progress.clamp(0.0, 1.0),
-        minHeight: 10,
-        backgroundColor: const Color(0xFFE8EAF2),
-        valueColor: AlwaysStoppedAnimation<Color>(color),
-      ),
-    );
-  }
-
-  Widget _summary(MucTieuOnTap data) {
-    final progress = DuLieuLoTrinh.tienDo(data);
-    final percent = (progress * 100).round();
-    final days = data.soNgayConLai;
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: const Color(0xFF0022AC),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Mục tiêu điểm số',
-                style: TextStyle(
-                  color: Color(0xFFBFD2F8),
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Text(
-                'D-DAY',
-                style: TextStyle(
-                  color: Color(0xFFBFD2F8),
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Text(
-                data.diem.toStringAsFixed(1),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 36,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const Text(
-                ' /30',
-                style: TextStyle(color: Colors.white, fontSize: 17),
-              ),
-              const Spacer(),
-              Flexible(
-                child: Text(
-                  days >= 0 ? 'D-$days' : 'Đã qua',
-                  textAlign: TextAlign.end,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            'Học ${data.gioMoiNgay} giờ/ngày • ${data.monHoc.length} môn',
-            style: const TextStyle(color: Color(0xFFDBE6FF)),
-          ),
-          const SizedBox(height: 25),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Tiến độ tổng thể',
-                style: TextStyle(color: Color(0xFFBFD2F8)),
-              ),
-              Text(
-                '$percent%',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          _progressBar(progress, color: Colors.white),
-        ],
-      ),
-    );
-  }
-
-  Widget _subjectCard(MucTieuOnTap data, String mon) {
-    final progress = DuLieuLoTrinh.tienDo(data, mon: mon);
-
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EF)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            mon,
-            style: const TextStyle(
-              color: Color(0xFF6155F5),
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
+  Widget _errorState() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Không tải được mục tiêu ôn tập.',
+              textAlign: TextAlign.center,
             ),
-          ),
-          const SizedBox(height: 14),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Tiến độ',
-                style: TextStyle(color: Color(0xFF70758A)),
-              ),
-              Text(
-                '${(progress * 100).round()}%',
-                style: const TextStyle(
-                  color: Color(0xFF5B67D9),
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          _progressBar(progress, color: const Color(0xFF5B67D9)),
-        ],
-      ),
-    );
-  }
-
-  void _hocTiep() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const TrangTracNghiem(),
-      ),
-    );
-  }
-
-  Widget _topicCard(
-    MucTieuOnTap data,
-    String mon,
-    String ten,
-  ) {
-    final completed = data.daHoanThanh.contains(
-      DuLieuLoTrinh.maChuyenDe(mon, ten),
-    );
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        children: [
-          Checkbox(
-            value: completed,
-            activeColor: blue,
-            onChanged: (_) {
-              DuLieuLoTrinh.danhDau(mon, ten);
-            },
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '$mon - $ten',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    decoration: completed
-                        ? TextDecoration.lineThrough
-                        : null,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  completed ? 'Hoàn thành' : 'Chưa hoàn thành',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: completed ? Colors.green : Colors.grey,
-                  ),
-                ),
-              ],
+            const SizedBox(height: 8),
+            Text(
+              _loadError.toString(),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.red),
             ),
-          ),
-          if (!completed)
-            TextButton(
-              onPressed: _hocTiep,
-              style: TextButton.styleFrom(
-                backgroundColor: blue,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              child: const Text(
-                'Học tiếp',
-                style: TextStyle(fontSize: 12),
-              ),
-            ),
-        ],
+            const SizedBox(height: 16),
+            OutlinedButton(onPressed: _loadGoals, child: const Text('Thử lại')),
+          ],
+        ),
       ),
     );
   }
@@ -400,53 +233,49 @@ class LoTrinhHocTapState extends State<LoTrinhHocTap> {
         backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         title: const Text(
-          'Lộ trình học tập',
+          'Lộ trình ôn tập',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Thêm mục tiêu',
+            onPressed: _isLoading || _loadError != null ? null : _openForm,
+            icon: const Icon(Icons.add_circle_outline),
+          ),
+        ],
       ),
-      body: ValueListenableBuilder<MucTieuOnTap?>(
-        valueListenable: DuLieuLoTrinh.mucTieu,
-        builder: (context, data, child) {
-          if (data == null) {
-            return const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text(
-                  'Bạn chưa thiết lập mục tiêu ôn thi.',
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            );
-          }
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : _loadError != null
+          ? _errorState()
+          : ValueListenableBuilder<List<MucTieuOnTap>>(
+              valueListenable: DuLieuLoTrinh.mucTieu,
+              builder: (context, goals, _) {
+                if (goals.isEmpty) return _emptyState();
 
-          final total = DuLieuLoTrinh.tongSoChuyenDe(data);
-          final completed = data.daHoanThanh.length;
-
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              _summary(data),
-              const SizedBox(height: 20),
-              _sectionTitle('Tiến độ theo môn'),
-              ...data.monHoc.map(
-                (mon) => _subjectCard(data, mon),
-              ),
-              const SizedBox(height: 12),
-              _sectionTitle('Các chuyên đề cần ôn tập'),
-              Text(
-                'Đã hoàn thành $completed/$total chuyên đề',
-                style: const TextStyle(color: Colors.grey),
-              ),
-              const SizedBox(height: 14),
-              for (final mon in data.monHoc)
-                for (final ten in DuLieuLoTrinh.chuyenDe[mon] ??
-                    <String>[])
-                  _topicCard(data, mon, ten),
-              const SizedBox(height: 20),
-            ],
-          );
-        },
-      ),
+                return ListView(
+                  padding: const EdgeInsets.all(18),
+                  children: [
+                    Text(
+                      '${goals.length} mục tiêu ôn tập',
+                      style: TextStyle(
+                        color: StudentTheme.textColor(const Color(0xFF202124)),
+                        fontSize: 19,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    for (final goal in goals) _goalCard(goal),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      onPressed: _openForm,
+                      icon: const Icon(Icons.add),
+                      label: const Text('Thêm mục tiêu'),
+                    ),
+                  ],
+                );
+              },
+            ),
     );
   }
 }

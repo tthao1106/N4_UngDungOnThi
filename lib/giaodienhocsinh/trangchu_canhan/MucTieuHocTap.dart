@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
@@ -27,87 +26,10 @@ class MucTieuHocTapState extends State<MucTieuHocTap> {
   ];
 
   Future<void> _addGoal() async {
-    final titleController = TextEditingController();
-    final descriptionController = TextEditingController();
-    final formKey = GlobalKey<FormState>();
-
     final result = await showDialog<Map<String, String>>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        title: const Text(
-          'Thêm mục tiêu mới',
-          style: TextStyle(
-            color: ink,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        content: Form(
-          key: formKey,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextFormField(
-                controller: titleController,
-                autofocus: true,
-                decoration: InputDecoration(
-                  labelText: 'Tên mục tiêu',
-                  hintText: 'Ví dụ: Đạt 9 điểm môn Toán',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'Vui lòng nhập tên mục tiêu';
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 15),
-              TextFormField(
-                controller: descriptionController,
-                maxLines: 3,
-                decoration: InputDecoration(
-                  labelText: 'Mô tả',
-                  hintText: 'Nhập kế hoạch thực hiện',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Hủy'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              if (formKey.currentState!.validate()) {
-                Navigator.pop(dialogContext, {
-                  'title': titleController.text.trim(),
-                  'description':
-                      descriptionController.text.trim(),
-                });
-              }
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: pink,
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('Lưu mục tiêu'),
-          ),
-        ],
-      ),
+      builder: (_) => const _AddGoalDialog(),
     );
-
-    titleController.dispose();
-    descriptionController.dispose();
 
     if (!mounted || result == null) return;
 
@@ -135,19 +57,19 @@ class MucTieuHocTapState extends State<MucTieuHocTap> {
 
   @override
   Widget build(BuildContext context) {
-    final completed =
-        _goals.where((goal) => goal['completed'] == true).length;
+    final completed = _goals.where((goal) => goal['completed'] == true).length;
 
-    return Scaffold(backgroundColor: StudentTheme.background(context, light: const Color(0xFFFFF9FC)),
+    return Scaffold(
+      backgroundColor: StudentTheme.background(
+        context,
+        light: const Color(0xFFFFF9FC),
+      ),
       appBar: AppBar(
         backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Mục tiêu học tập',
-          style: TextStyle(
-            color: ink,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: ink, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
       ),
@@ -166,10 +88,7 @@ class MucTieuHocTapState extends State<MucTieuHocTap> {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [
-                    Color(0xFFFFDCEB),
-                    Color(0xFFF3E9FF),
-                  ],
+                  colors: [Color(0xFFFFDCEB), Color(0xFFF3E9FF)],
                 ),
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -187,21 +106,15 @@ class MucTieuHocTapState extends State<MucTieuHocTap> {
                   const SizedBox(height: 10),
                   Text(
                     'Đã hoàn thành $completed/${_goals.length} mục tiêu',
-                    style: const TextStyle(
-                      color: ink,
-                      fontSize: 14,
-                    ),
+                    style: const TextStyle(color: ink, fontSize: 14),
                   ),
                   const SizedBox(height: 16),
                   LinearProgressIndicator(
-                    value: _goals.isEmpty
-                        ? 0
-                        : completed / _goals.length,
+                    value: _goals.isEmpty ? 0 : completed / _goals.length,
                     minHeight: 9,
                     borderRadius: BorderRadius.circular(8),
                     backgroundColor: StudentTheme.surface(context),
-                    valueColor:
-                        const AlwaysStoppedAnimation<Color>(pink),
+                    valueColor: const AlwaysStoppedAnimation<Color>(pink),
                   ),
                 ],
               ),
@@ -237,9 +150,7 @@ class MucTieuHocTapState extends State<MucTieuHocTap> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(15),
-                  border: Border.all(
-                    color: const Color(0xFFF5E2EC),
-                  ),
+                  border: Border.all(color: const Color(0xFFF5E2EC)),
                 ),
                 child: Row(
                   children: [
@@ -254,8 +165,7 @@ class MucTieuHocTapState extends State<MucTieuHocTap> {
                     ),
                     Expanded(
                       child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             goal['title'] as String,
@@ -268,8 +178,7 @@ class MucTieuHocTapState extends State<MucTieuHocTap> {
                                   : null,
                             ),
                           ),
-                          if ((goal['description'] as String)
-                              .isNotEmpty) ...[
+                          if ((goal['description'] as String).isNotEmpty) ...[
                             const SizedBox(height: 5),
                             Text(
                               goal['description'] as String,
@@ -296,6 +205,104 @@ class MucTieuHocTapState extends State<MucTieuHocTap> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _AddGoalDialog extends StatefulWidget {
+  const _AddGoalDialog();
+
+  @override
+  State<_AddGoalDialog> createState() => _AddGoalDialogState();
+}
+
+class _AddGoalDialogState extends State<_AddGoalDialog> {
+  static const Color ink = Color(0xFF17233C);
+
+  final _formKey = GlobalKey<FormState>();
+  final _titleController = TextEditingController();
+  final _descriptionController = TextEditingController();
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _descriptionController.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    if (!_formKey.currentState!.validate()) return;
+
+    Navigator.pop(context, {
+      'title': _titleController.text.trim(),
+      'description': _descriptionController.text.trim(),
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      title: const Text(
+        'Thêm mục tiêu mới',
+        style: TextStyle(color: ink, fontWeight: FontWeight.bold),
+      ),
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              controller: _titleController,
+              autofocus: true,
+              decoration: InputDecoration(
+                labelText: 'Tên mục tiêu',
+                hintText: 'Ví dụ: Đạt 9 điểm môn Toán',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return 'Vui lòng nhập tên mục tiêu';
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 15),
+            TextFormField(
+              controller: _descriptionController,
+              maxLines: 3,
+              decoration: InputDecoration(
+                labelText: 'Mô tả',
+                hintText: 'Nhập kế hoạch thực hiện',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          style: TextButton.styleFrom(foregroundColor: const Color(0xFF667085)),
+          child: const Text('Hủy'),
+        ),
+        ElevatedButton(
+          onPressed: _save,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF4587E0),
+            foregroundColor: Colors.white,
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+          child: const Text('Lưu mục tiêu'),
+        ),
+      ],
     );
   }
 }

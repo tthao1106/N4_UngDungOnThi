@@ -6,12 +6,14 @@ class GhiChu extends StatefulWidget {
   final int? noteId;
   final String? initialTitle;
   final String? initialSubject;
+  final bool embedded;
 
   const GhiChu({
     super.key,
     this.noteId,
     this.initialTitle,
     this.initialSubject,
+    this.embedded = false,
   });
 
   @override
@@ -146,18 +148,20 @@ class GhiChuState extends State<GhiChu> {
         context,
         light: TLColors.background,
       ),
-      appBar: AppBar(
-        backgroundColor: StudentTheme.surface(context),
-        surfaceTintColor: Colors.transparent,
-        title: const Text(
-          'Ghi chú của tôi',
-          style: TextStyle(fontWeight: FontWeight.w800),
-        ),
-        leading: IconButton(
-          onPressed: () => Navigator.maybePop(context),
-          icon: const Icon(Icons.arrow_back_ios_new_rounded),
-        ),
-      ),
+      appBar: widget.embedded
+          ? null
+          : AppBar(
+              backgroundColor: StudentTheme.surface(context),
+              surfaceTintColor: Colors.transparent,
+              title: const Text(
+                'Ghi chú của tôi',
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+              leading: IconButton(
+                onPressed: () => Navigator.maybePop(context),
+                icon: const Icon(Icons.arrow_back_ios_new_rounded),
+              ),
+            ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _loading || _loadError != null
             ? null

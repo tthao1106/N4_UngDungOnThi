@@ -1,8 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'PhienHoc.dart';
-import 'TaoPhienHoc.dart';
 import 'TapTrungMon.dart';
 
 class ChonMonHoc extends StatefulWidget {
@@ -16,33 +14,23 @@ class ChonMonHocState extends State<ChonMonHoc> {
   void _openSubject(String subject) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => TapTrungMon(subject: subject),
-      ),
-    );
-  }
-
-  void _createSession() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const TaoPhienHoc(),
-      ),
+      MaterialPageRoute(builder: (_) => TapTrungMon(subject: subject)),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: StudentTheme.background(context, light: FocusTheme.background),
+    return Scaffold(
+      backgroundColor: StudentTheme.background(
+        context,
+        light: FocusTheme.background,
+      ),
       appBar: AppBar(
         backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Chế độ tập trung',
-          style: TextStyle(
-            color: FocusTheme.text,
-            fontWeight: FontWeight.w800,
-          ),
+          style: TextStyle(color: FocusTheme.text, fontWeight: FontWeight.w800),
         ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded),
@@ -65,10 +53,7 @@ class ChonMonHocState extends State<ChonMonHoc> {
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [
-                        Color(0xFFBCE8DA),
-                        Color(0xFFDDEBF9),
-                      ],
+                      colors: [Color(0xFFBCE8DA), Color(0xFFDDEBF9)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
@@ -106,10 +91,7 @@ class ChonMonHocState extends State<ChonMonHoc> {
                       const Text(
                         'Bắt đầu một phiên học và dành '
                         'thời gian cho mục tiêu của bạn.',
-                        style: TextStyle(
-                          color: FocusTheme.text,
-                          height: 1.5,
-                        ),
+                        style: TextStyle(color: FocusTheme.text, height: 1.5),
                       ),
                       const SizedBox(height: 20),
                       Container(
@@ -180,27 +162,6 @@ class ChonMonHocState extends State<ChonMonHoc> {
                   iconColor: const Color(0xFFB9774D),
                   seconds: totals['Tiếng Anh'] ?? 0,
                 ),
-                const SizedBox(height: 22),
-                SizedBox(
-                  height: 58,
-                  child: FilledButton.icon(
-                    onPressed: _createSession,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: FocusTheme.green,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18),
-                      ),
-                    ),
-                    icon: const Icon(Icons.add_circle_outline_rounded),
-                    label: const Text(
-                      'Tạo phiên học',
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ),
               ],
             );
           },
@@ -234,11 +195,7 @@ class ChonMonHocState extends State<ChonMonHoc> {
                   color: background,
                   borderRadius: BorderRadius.circular(18),
                 ),
-                child: Icon(
-                  icon,
-                  size: 30,
-                  color: iconColor,
-                ),
+                child: Icon(icon, size: 30, color: iconColor),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -273,10 +230,7 @@ class ChonMonHocState extends State<ChonMonHoc> {
                   ],
                 ),
               ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: FocusTheme.muted,
-              ),
+              const Icon(Icons.chevron_right_rounded, color: FocusTheme.muted),
             ],
           ),
         ),

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'PhienHoc.dart';
@@ -6,32 +5,23 @@ import 'PhienHoc.dart';
 class TaoPhienHoc extends StatefulWidget {
   final String initialSubject;
 
-  const TaoPhienHoc({
-    super.key,
-    this.initialSubject = 'Toán',
-  });
+  const TaoPhienHoc({super.key, this.initialSubject = 'Toán'});
 
   @override
   TaoPhienHocState createState() => TaoPhienHocState();
 }
 
 class TaoPhienHocState extends State<TaoPhienHoc> {
-  late String _subject;
+  late final String _subject;
   int _duration = 25;
   bool _isCountdown = true;
-
-  final List<String> _subjects = [
-    'Toán',
-    'Ngữ văn',
-    'Tiếng Anh',
-  ];
 
   @override
   void initState() {
     super.initState();
-    _subject = _subjects.contains(widget.initialSubject)
-        ? widget.initialSubject
-        : 'Toán';
+    _subject = widget.initialSubject.trim().isEmpty
+        ? 'Toán'
+        : widget.initialSubject;
   }
 
   void _start() {
@@ -49,7 +39,11 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: StudentTheme.background(context, light: FocusTheme.background),
+    return Scaffold(
+      backgroundColor: StudentTheme.background(
+        context,
+        light: FocusTheme.background,
+      ),
       appBar: AppBar(
         backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
@@ -59,10 +53,7 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
         ),
         title: const Text(
           'Tạo phiên học',
-          style: TextStyle(
-            color: FocusTheme.text,
-            fontWeight: FontWeight.w800,
-          ),
+          style: TextStyle(color: FocusTheme.text, fontWeight: FontWeight.w800),
         ),
       ),
       body: SafeArea(
@@ -78,20 +69,19 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
                       color: FocusTheme.lavender,
                       borderRadius: BorderRadius.circular(24),
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.timer_rounded,
                           size: 44,
                           color: FocusTheme.purple,
                         ),
-                        SizedBox(width: 16),
+                        const SizedBox(width: 16),
                         Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                              const Text(
                                 'Sẵn sàng tập trung?',
                                 style: TextStyle(
                                   fontSize: 20,
@@ -99,11 +89,11 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
                                   color: FocusTheme.text,
                                 ),
                               ),
-                              SizedBox(height: 6),
+                              const SizedBox(height: 6),
                               Text(
-                                'Chọn môn học và thời gian '
-                                'phù hợp với bạn nhé.',
-                                style: TextStyle(
+                                'Môn $_subject đã được chọn. '
+                                'Hãy cài đặt thời gian học nhé.',
+                                style: const TextStyle(
                                   color: FocusTheme.text,
                                   height: 1.4,
                                 ),
@@ -115,41 +105,38 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
                     ),
                   ),
                   const SizedBox(height: 28),
-                  _label('Môn học'),
+                  _label('Môn học đã chọn'),
                   const SizedBox(height: 12),
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 17,
-                      vertical: 5,
-                    ),
+                    padding: const EdgeInsets.all(17),
                     decoration: FocusTheme.card(),
-                    child: DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                        value: _subject,
-                        isExpanded: true,
-                        icon: const Icon(
-                          Icons.keyboard_arrow_down_rounded,
+                    child: Row(
+                      children: [
+                        Icon(
+                          _subject == 'Ngữ văn'
+                              ? Icons.menu_book_rounded
+                              : _subject == 'Tiếng Anh'
+                              ? Icons.translate_rounded
+                              : Icons.calculate_rounded,
                           color: FocusTheme.green,
                         ),
-                        items: _subjects.map((subject) {
-                          return DropdownMenuItem(
-                            value: subject,
-                            child: Text(
-                              subject,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: FocusTheme.text,
-                              ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            _subject,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: FocusTheme.text,
                             ),
-                          );
-                        }).toList(),
-                        onChanged: (value) {
-                          if (value != null) {
-                            setState(() => _subject = value);
-                          }
-                        },
-                      ),
+                          ),
+                        ),
+                        const Icon(
+                          Icons.lock_outline_rounded,
+                          size: 18,
+                          color: FocusTheme.muted,
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 28),
@@ -201,9 +188,9 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
                     child: Text(
                       _isCountdown
                           ? 'Đồng hồ sẽ đếm từ $_duration phút '
-                            'về 00:00 và thông báo khi hoàn thành.'
+                                'về 00:00 và thông báo khi hoàn thành.'
                           : 'Đồng hồ sẽ đếm từ 00:00 đến '
-                            '$_duration phút và thông báo khi hoàn thành.',
+                                '$_duration phút và thông báo khi hoàn thành.',
                       style: const TextStyle(
                         color: FocusTheme.text,
                         height: 1.5,
@@ -230,10 +217,7 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
                   icon: const Icon(Icons.play_arrow_rounded),
                   label: const Text(
                     'BẮT ĐẦU HỌC',
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w900,
-                    ),
+                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
                   ),
                 ),
               ),
@@ -266,9 +250,7 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
           color: selected ? color : Colors.white,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: selected
-                ? FocusTheme.green
-                : const Color(0xFFE9EBF1),
+            color: selected ? FocusTheme.green : const Color(0xFFE9EBF1),
             width: selected ? 2 : 1,
           ),
         ),
@@ -299,28 +281,19 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
     );
   }
 
-  Widget _modeTile(
-    String title,
-    IconData icon,
-    bool countdown,
-  ) {
+  Widget _modeTile(String title, IconData icon, bool countdown) {
     final selected = _isCountdown == countdown;
 
     return InkWell(
       onTap: () => setState(() => _isCountdown = countdown),
       borderRadius: BorderRadius.circular(18),
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          vertical: 20,
-          horizontal: 8,
-        ),
+        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
         decoration: BoxDecoration(
           color: selected ? FocusTheme.blue : Colors.white,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: selected
-                ? const Color(0xFF6AA5CF)
-                : const Color(0xFFE9EBF1),
+            color: selected ? const Color(0xFF6AA5CF) : const Color(0xFFE9EBF1),
             width: selected ? 2 : 1,
           ),
         ),
@@ -328,9 +301,7 @@ class TaoPhienHocState extends State<TaoPhienHoc> {
           children: [
             Icon(
               icon,
-              color: selected
-                  ? const Color(0xFF477EA8)
-                  : FocusTheme.muted,
+              color: selected ? const Color(0xFF477EA8) : FocusTheme.muted,
               size: 28,
             ),
             const SizedBox(height: 9),

@@ -7,6 +7,7 @@ class StudentProfile {
     'name': '',
     'studentId': '',
     'email': '',
+    'schoolId': '',
     'phone': '',
     'school': '',
     'class': '12A1',
@@ -45,6 +46,7 @@ class StudentProfile {
       'name': name,
       'studentId': profile['accountId']?.toString() ?? '',
       'email': profile['email']?.toString() ?? '',
+      'schoolId': profile['schoolId']?.toString() ?? '',
       'school': profile['schoolName']?.toString() ?? '',
     });
   }

@@ -1,10 +1,12 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:ungdungonthi/api/api_config.dart';
 
 class AuthService {
-  static String baseUrl = 'https://bjn18zg9-5270.asse.devtunnels.ms';
+  static String get baseUrl => ApiConfig.host;
 
   static const _tokenKey = 'jwt_token';
   static const FlutterSecureStorage _storage = FlutterSecureStorage();
@@ -28,8 +30,15 @@ class AuthService {
             body: jsonEncode(body),
           )
           .timeout(const Duration(seconds: 15));
-    } catch (e) {
-      throw Exception('Không kết nối được máy chủ: $e');
+    } on TimeoutException {
+      throw Exception(
+        'Máy chủ API không phản hồi sau 15 giây. '
+        'Kiểm tra API đang chạy và API_BASE_URL có thể truy cập từ trình duyệt.',
+      );
+    } on http.ClientException catch (error) {
+      throw Exception(
+        'Không kết nối được API. Kiểm tra địa chỉ máy chủ và cấu hình CORS: $error',
+      );
     }
 
     debugPrint('$endpoint ${response.statusCode}: ${response.body}');

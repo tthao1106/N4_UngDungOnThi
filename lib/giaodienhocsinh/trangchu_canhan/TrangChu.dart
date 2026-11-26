@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
+import 'package:ungdungonthi/giaodienhocsinh/lotrinhontap/DuLieuLoTrinh.dart';
 import 'package:ungdungonthi/giaodienhocsinh/lotrinhontap/LoTrinhHocTap.dart';
 import 'package:ungdungonthi/giaodienhocsinh/ontap/TrangChonMonOnTap.dart';
 import 'package:ungdungonthi/giaodienhocsinh/ontap/TrangTracNghiem.dart';
@@ -48,6 +49,7 @@ class _TrangChuState extends State<TrangChu> {
   Future<void> _loadStudentProfile() async {
     try {
       await StudentProfile.load();
+      await DuLieuLoTrinh.load();
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -273,38 +275,50 @@ class _TrangChuState extends State<TrangChu> {
             fit: BoxFit.fill,
           ),
         ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '230 ngày',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+        child: ValueListenableBuilder<List<MucTieuOnTap>>(
+          valueListenable: DuLieuLoTrinh.mucTieu,
+          builder: (context, _, _) {
+            final goal = DuLieuLoTrinh.mucTieuSapToi;
+            return Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        goal?.demNguocText ?? 'Chưa đặt mục tiêu',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 7),
+                      Text(
+                        goal == null
+                            ? 'Chạm để thêm mục tiêu ôn tập'
+                            : '${goal.tenMucTieu} • ${goal.ngayThiText}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                   ),
-
-                  SizedBox(height: 7),
-
-                  Text(
-                    'Kiểm tra lộ trình học',
-                    style: TextStyle(color: Colors.white, fontSize: 13),
-                  ),
-                ],
-              ),
-            ),
-
-            _image(
-              countdownImage,
-              width: 45,
-              height: 45,
-              fallback: Icons.calendar_month_rounded,
-            ),
-          ],
+                ),
+                _image(
+                  countdownImage,
+                  width: 45,
+                  height: 45,
+                  fallback: Icons.calendar_month_rounded,
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
