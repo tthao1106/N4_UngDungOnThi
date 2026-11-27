@@ -208,6 +208,7 @@ class _TaiKhoanIPhone13149State extends State<TaiKhoanIPhone13149> {
       ),
 
       floatingActionButton: FloatingActionButton(
+        child: Icon(Icons.add, color: Colors.white),
         backgroundColor: _blue,
         onPressed: () async {
           final result = await Navigator.push(

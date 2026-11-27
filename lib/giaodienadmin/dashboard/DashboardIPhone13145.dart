@@ -3,7 +3,7 @@ import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi01DanhSachMonHoc.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlytailieu/TaiLieu01DanhSachMon.dart';
-import 'package:ungdungonthi/giaodienhocsinh/thongbao/ThongBao.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT01DanhSachDaGui.dart';
 import 'package:ungdungonthi/models/dashboard_summary.dart';
 import 'package:ungdungonthi/shared/profile_avatar.dart';
 import 'package:ungdungonthi/services/dashboard_service.dart';
@@ -333,12 +333,12 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                           ),
                         ),
                       ),
-                      InkWell(
-                        key: const ValueKey('admin-home-notifications'),
-                        borderRadius: BorderRadius.circular(20),
-                        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => ThongBao())),
-                        child: _img(38, 'assets/images/bell1.png', radius: 20),
-                      ),
+                      // InkWell(
+                      //   key: const ValueKey('admin-home-notifications'),
+                      //   borderRadius: BorderRadius.circular(20),
+                      //   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => ())),
+                      //   child: _img(38, 'assets/images/bell1.png', radius: 20),
+                      // ),
                     ],
                   ),
                 ),
@@ -449,7 +449,7 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => ThongBao(),
+                              builder: (context) => ThongBaoHT01DanhSachDaGui(),
                             ),
                           );
                         },

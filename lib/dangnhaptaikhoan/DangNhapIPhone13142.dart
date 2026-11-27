@@ -138,7 +138,7 @@ class _AuthButton extends StatelessWidget {
   }
 }
 
-// ===== Màn hình =====
+
 class DangNhapIPhone13142 extends StatefulWidget {
   const DangNhapIPhone13142({super.key});
 
@@ -159,30 +159,25 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
     });
 
     try {
-      // Bước 1: Đăng nhập Google và lấy ID Token
       final idToken = await GoogleAuthService.signInAndGetIdToken();
 
-      // Bước 2: Gửi ID Token đến API Backend
       final result = await AuthService.googleSignIn(idToken: idToken);
 
       final pushWarning = await _registerPushToken();
       if (!mounted) return;
 
-      // Bước 3: Lấy vai trò tài khoản
       final roleId = result['roleId'];
 
       if (roleId == null) {
         throw Exception('Không tìm thấy thông tin vai trò tài khoản');
       }
 
-      // Bước 4: Chào người dùng
       _showSnack(
         pushWarning ??
             'Đăng nhập thành công! Xin chào ${result['fullName'] ?? ''}',
         color: pushWarning == null ? Colors.green : Colors.orange,
       );
 
-      // Bước 5: Chuyển đến Dashboard theo vai trò
       _navigateByRole(
         result['roleId'].toString(),
         result['fullName']?.toString() ?? '',
