@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart';
-import 'package:ungdungonthi/giaodienadmin/quanlyde/De02BoLocDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De04TaoDeBuoc1ThongTin.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De19XemDeToan%20.dart';
 
@@ -274,7 +272,7 @@ class _De01DanhSachDeThiState extends State<De01DanhSachDeThi> {
           key: const ValueKey('admin-exam-back'),
           tooltip: 'Quay lại',
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context)
+          onPressed: () => Navigator.pop(context),
         ),
 
         title: const Text(
@@ -484,10 +482,14 @@ class _De01DanhSachDeThiState extends State<De01DanhSachDeThi> {
             subjectBackground: _getSubjectBackground(exams[index].subjectId),
             subjectForeground: _getSubjectForeground(exams[index].subjectId),
             onDelete: () => _confirmDelete(exams[index]),
-            onTap: ()
-            {
-              Navigator.push(context, MaterialPageRoute(builder: (_)=>De19XemDeToan(exam: exams[index])));
-            }
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => De19XemDeToan(exam: exams[index]),
+                ),
+              );
+            },
           );
         },
       ),
@@ -554,7 +556,7 @@ class _ExamCard extends StatelessWidget {
     required this.subjectBackground,
     required this.subjectForeground,
     required this.onDelete,
-    required this.onTap
+    required this.onTap,
   });
 
   final AdminExam exam;
@@ -583,132 +585,133 @@ class _ExamCard extends StatelessWidget {
 
       child: InkWell(
         onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(15),
+        child: Padding(
+          padding: const EdgeInsets.all(15),
 
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Wrap(
-              spacing: 7,
-              runSpacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                _Tag(
-                  label: subject,
-                  background: subjectBackground,
-                  foreground: subjectForeground,
-                ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: 7,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  _Tag(
+                    label: subject,
+                    background: subjectBackground,
+                    foreground: subjectForeground,
+                  ),
 
-                _Tag(
-                  label: type,
-                  background: const Color(0xFFEAF0FA),
-                  foreground: _blue,
-                ),
+                  _Tag(
+                    label: type,
+                    background: const Color(0xFFEAF0FA),
+                    foreground: _blue,
+                  ),
 
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.circle,
-                      size: 8,
-                      color: isDraft ? _grey : _green,
-                    ),
-
-                    const SizedBox(width: 5),
-
-                    Text(
-                      status,
-                      style: TextStyle(
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.circle,
+                        size: 8,
                         color: isDraft ? _grey : _green,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
                       ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
 
-            const SizedBox(height: 11),
+                      const SizedBox(width: 5),
 
-            Text(
-              exam.examName,
-              style: const TextStyle(
-                color: _navy,
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
+                      Text(
+                        status,
+                        style: TextStyle(
+                          color: isDraft ? _grey : _green,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-            ),
 
-            const SizedBox(height: 7),
-
-            Text(
-              '${exam.totalQuestion} câu · '
-              '${exam.duration} phút',
-
-              style: const TextStyle(color: _navy, fontSize: 12),
-            ),
-
-            if (exam.description != null && exam.description!.isNotEmpty) ...[
-              const SizedBox(height: 5),
+              const SizedBox(height: 11),
 
               Text(
-                exam.description!,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: _grey, fontSize: 11),
+                exam.examName,
+                style: const TextStyle(
+                  color: _navy,
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ],
 
-            const SizedBox(height: 10),
+              const SizedBox(height: 7),
 
-            Row(
-              children: [
-                const Icon(Icons.schedule, size: 14, color: _grey),
+              Text(
+                '${exam.totalQuestion} câu · '
+                '${exam.duration} phút',
 
-                const SizedBox(width: 5),
+                style: const TextStyle(color: _navy, fontSize: 12),
+              ),
+
+              if (exam.description != null && exam.description!.isNotEmpty) ...[
+                const SizedBox(height: 5),
 
                 Text(
-                  'Cập nhật $date',
+                  exam.description!,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(color: _grey, fontSize: 11),
                 ),
-
-                const Spacer(),
-
-                PopupMenuButton<String>(
-                  tooltip: 'Tùy chọn đề thi',
-                  onSelected: (value) {
-                    if (value == 'delete') {
-                      onDelete();
-                    }
-                  },
-                  itemBuilder: (context) => [
-                    const PopupMenuItem<String>(
-                      value: 'delete',
-                      child: Row(
-                        children: [
-                          Icon(Icons.delete_outline, color: Colors.red),
-                          SizedBox(width: 10),
-                          Text(
-                            'Xóa đề thi',
-                            style: TextStyle(color: Colors.red),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                  child: Icon(
-                    Icons.more_horiz,
-                    size: 20,
-                    color: Colors.blueGrey.shade600,
-                  ),
-                ),
               ],
-            ),
-          ],
+
+              const SizedBox(height: 10),
+
+              Row(
+                children: [
+                  const Icon(Icons.schedule, size: 14, color: _grey),
+
+                  const SizedBox(width: 5),
+
+                  Text(
+                    'Cập nhật $date',
+                    style: const TextStyle(color: _grey, fontSize: 11),
+                  ),
+
+                  const Spacer(),
+
+                  PopupMenuButton<String>(
+                    tooltip: 'Tùy chọn đề thi',
+                    onSelected: (value) {
+                      if (value == 'delete') {
+                        onDelete();
+                      }
+                    },
+                    itemBuilder: (context) => [
+                      const PopupMenuItem<String>(
+                        value: 'delete',
+                        child: Row(
+                          children: [
+                            Icon(Icons.delete_outline, color: Colors.red),
+                            SizedBox(width: 10),
+                            Text(
+                              'Xóa đề thi',
+                              style: TextStyle(color: Colors.red),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                    child: Icon(
+                      Icons.more_horiz,
+                      size: 20,
+                      color: Colors.blueGrey.shade600,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-      ),)
+      ),
     );
   }
 }
