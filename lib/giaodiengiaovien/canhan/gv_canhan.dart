@@ -1,6 +1,9 @@
+import 'package:ungdungonthi/api/api_service.dart';
+import 'package:ungdungonthi/dangnhaptaikhoan/DangNhap.dart';
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/main/QuanLyData.dart';
 import 'package:ungdungonthi/main/ui_kit.dart';
+import 'package:ungdungonthi/main/sua_thong_tin.dart';
 import 'package:ungdungonthi/giaodiengiaovien/gv_chung.dart';
 import 'package:ungdungonthi/giaodiengiaovien/thongke/gv_tk.dart';
 
@@ -46,22 +49,10 @@ class GvCNhN extends StatelessWidget {
         ])),
         const SizedBox(height: 12),
         AppCard(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Môn dùng để demo (dữ liệu tải từ API theo môn)', style: tsBody(13, FontWeight.w700)),
-            const SizedBox(height: 8),
-            ValueListenableBuilder<int>(
-              valueListenable: QuanLyStore.revision,
-              builder: (_, __, ___) => Wrap(spacing: 8, children: [
-                for (final e in QuanLyStore.tenMon.entries)
-                  ChoiceChip(
-                    label: Text(e.value),
-                    selected: QuanLyStore.monId == e.key,
-                    selectedColor: kBlue,
-                    labelStyle: tsBody(12, FontWeight.w600, QuanLyStore.monId == e.key ? Colors.white : kMuted),
-                    onSelected: (_) => QuanLyStore.doiMon(e.key),
-                  ),
-              ]),
-            ),
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SuaThongTinScreen())),
+          child: Row(children: [
+            Expanded(child: Text('Chỉnh sửa thông tin cá nhân', style: tsBody(13))),
+            const Text('›'),
           ]),
         ),
         const SizedBox(height: 12),
@@ -74,7 +65,13 @@ class GvCNhN extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         PrimaryButton('Đăng xuất', color: kRed, outlined: true, onTap: () {
-          Navigator.popUntil(context, (r) => r.isFirst); // về màn đầu tiên (Đăng nhập / chọn vai trò)
+          ApiService.logout(); // xoá token + thông tin tài khoản
+          QuanLyStore.reset(); // xoá dữ liệu đã tải
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(builder: (_) => const DangNhap()),
+            (r) => false,
+          );
         }),
       ]),
         );

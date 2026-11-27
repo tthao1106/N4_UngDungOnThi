@@ -1,26 +1,24 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone131424.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone131426.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone131427.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone13143.dart';
 import 'package:ungdungonthi/services/auth_service.dart';
-import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/TrangChu.dart'
-    as HS;
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/TrangChu.dart' as HS;
 import 'package:ungdungonthi/giaodiengiaovien/trangchu/gv_dashboard.dart' as GV;
-import 'package:ungdungonthi/giaodientruongbomon/trangchu/tbm_dashboard.dart'
-    as TBM;
-import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart'
-    as QTV;
+import 'package:ungdungonthi/giaodientruongbomon/trangchu/tbm_dashboard.dart' as TBM;
+import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart' as QTV;
+import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/services/google_auth_service.dart';
+import 'package:ungdungonthi/services/push_notification_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-// ===== Định dạng dùng chung (khai báo trước) =====
 const _bgColor = Color(0xFFF6F3F0);
 const _blue = Color(0xFF17449E);
 const _navy = Color(0xFF0D4973);
 const _googleBlue = Color(0xFF0E4974);
 
-/// Viền đen + bo góc, dùng cho ô nhập và các nút
 ShapeBorder _outline(double radius) => RoundedRectangleBorder(
   side: const BorderSide(color: Colors.black, width: 1),
   borderRadius: BorderRadius.circular(radius),
@@ -86,7 +84,6 @@ class _AuthFieldState extends State<_AuthField> {
   }
 }
 
-/// Nút bấm tái sử dụng (nút Đăng nhập và nút Google)
 class _AuthButton extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
@@ -160,6 +157,7 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
 
       final result = await AuthService.googleSignIn(idToken: idToken);
 
+      final pushWarning = await _registerPushToken();
       if (!mounted) return;
 
       final roleId = result['roleId'];
@@ -169,8 +167,9 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
       }
 
       _showSnack(
-        'Đăng nhập thành công! Xin chào ${result['fullName'] ?? ''}',
-        color: Colors.green,
+        pushWarning ??
+            'Đăng nhập thành công! Xin chào ${result['fullName'] ?? ''}',
+        color: pushWarning == null ? Colors.green : Colors.orange,
       );
 
       _navigateByRole(
@@ -202,91 +201,110 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
   }
 
   Future<void> _login() async {
-  final email = _accountCtrl.text.trim();
-  final password = _passwordCtrl.text;
+    final email = _accountCtrl.text.trim();
+    final password = _passwordCtrl.text;
 
-  if (email.isEmpty || password.isEmpty) {
-    _showSnack('Vui lòng nhập Email và mật khẩu');
-    return;
-  }
-
-  setState(() => _isLoading = true);
-
-  try {
-    final credential = await FirebaseAuth.instance
-        .signInWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
-
-    final idToken = await credential.user?.getIdToken();
-
-    if (idToken == null) {
-      throw Exception('Không lấy được Firebase ID Token');
+    if (email.isEmpty || password.isEmpty) {
+      _showSnack('Vui lòng nhập Email và mật khẩu');
+      return;
     }
 
-    final result = await AuthService.login(idToken: idToken);
+    setState(() => _isLoading = true);
 
-    debugPrint('Account: ${result['accountId']}');
-    debugPrint('Name: ${result['fullName']}');
-    debugPrint('Role: ${result['roleId']}');
-    debugPrint('Role name: ${result['roleName']}');
-    debugPrint('FIREBASE TOKEN: $idToken');
-    if (!mounted) return;
-
-    final roleId = result['roleId'];
-
-    if (roleId == null) {
-      throw Exception('Không tìm thấy thông tin vai trò tài khoản');
-    }
-
-    _showSnack(
-      'Đăng nhập thành công! Xin chào ${result['fullName'] ?? ''}',
-      color: Colors.green,
-    );
-
-    _navigateByRole(
-      roleId.toString(),
-      result['fullName']?.toString() ?? '',
-      result['avatar']?.toString(),
-    );
-  } on FirebaseAuthException catch (e) {
-    String message;
-
-    switch (e.code) {
-      case 'user-not-found':
-      case 'invalid-credential':
-        message = 'Email hoặc mật khẩu không chính xác';
-        break;
-      case 'wrong-password':
-        message = 'Mật khẩu không chính xác';
-        break;
-      case 'invalid-email':
-        message = 'Email không hợp lệ';
-        break;
-      case 'too-many-requests':
-        message = 'Bạn đã thử đăng nhập quá nhiều lần';
-        break;
-      default:
-        message = e.message ?? 'Đăng nhập Firebase thất bại';
-    }
-
-    if (mounted) {
-      _showSnack(message, color: Colors.red);
-    }
-  } catch (e) {
-    if (mounted) {
-      _showSnack(
-        e.toString().replaceFirst('Exception: ', ''),
-        color: Colors.red,
+    try {
+      // Bước 1: Đăng nhập bằng Firebase Authentication
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
       );
-    }
-  } finally {
-    if (mounted) {
-      setState(() => _isLoading = false);
+
+      // Bước 2: Lấy Firebase ID Token
+      final idToken = await credential.user?.getIdToken();
+
+      if (idToken == null) {
+        throw Exception('Không lấy được Firebase ID Token');
+      }
+
+      // Bước 3: Gửi ID Token đến Backend
+      final result = await AuthService.login(idToken: idToken);
+
+      final pushWarning = await _registerPushToken();
+      if (!mounted) return;
+
+      // Bước 4: Lấy vai trò tài khoản
+      final roleId = result['roleId'];
+
+      if (roleId == null) {
+        throw Exception('Không tìm thấy thông tin vai trò tài khoản');
+      }
+
+      // Bước 5: Thông báo đăng nhập thành công
+      _showSnack(
+        pushWarning ??
+            'Đăng nhập thành công! Xin chào ${result['fullName'] ?? ''}',
+        color: pushWarning == null ? Colors.green : Colors.orange,
+      );
+
+      // Bước 6: Điều hướng theo vai trò
+      _navigateByRole(
+        roleId.toString(),
+        result['fullName']?.toString() ?? '',
+        result['avatar']?.toString(),
+      );
+    } on FirebaseAuthException catch (e) {
+      String message;
+
+      switch (e.code) {
+        case 'user-not-found':
+        case 'invalid-credential':
+          message = 'Email hoặc mật khẩu không chính xác';
+          break;
+        case 'wrong-password':
+          message = 'Mật khẩu không chính xác';
+          break;
+        case 'invalid-email':
+          message = 'Email không hợp lệ';
+          break;
+        case 'too-many-requests':
+          message = 'Bạn đã thử đăng nhập quá nhiều lần';
+          break;
+        default:
+          message = e.message ?? 'Đăng nhập Firebase thất bại';
+      }
+
+      if (mounted) {
+        _showSnack(message, color: Colors.red);
+      }
+    } catch (e) {
+      if (mounted) {
+        _showSnack(
+          e.toString().replaceFirst('Exception: ', ''),
+          color: Colors.red,
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
   }
-}
+
+  Future<String?> _registerPushToken() async {
+    final accessToken = await AuthService.getToken();
+    if (accessToken == null || accessToken.isEmpty) return null;
+
+    try {
+      final registered = await PushNotificationService.instance.registerDevice(
+        accessToken,
+      );
+      if (!registered) {
+        return 'Đăng nhập được nhưng quyền thông báo đang tắt.';
+      }
+      return null;
+    } catch (error) {
+      return 'Đăng nhập được nhưng chưa đăng ký được thông báo đẩy: $error';
+    }
+  }
 
   void _navigateByRole(String roleId, String fullName, String? avatar) {
     final Widget page;
@@ -311,8 +329,17 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
         );
         return;
     }
-    // pushReplacement để bấm Back không quay lại màn đăng nhập
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => page));
+    // Remove the welcome and login screens from the authenticated route stack.
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        settings: roleId == 'R04'
+            ? const RouteSettings(name: AdminRouteNames.dashboard)
+            : null,
+        builder: (_) => page,
+      ),
+      (route) => false,
+    );
   }
 
   @override
@@ -441,12 +468,15 @@ class DangNhapIPhone13142State extends State<DangNhapIPhone13142> {
                             onTap: () => handleGoogleLogin(),
                           ),
                           const SizedBox(height: 32),
-                          const Text(
-                            "Bạn chưa có tài khoản? Liên hệ quản trị viên",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
+                          TextButton(
+                            onPressed: () => _go(const DangNhapIPhone131424()),
+                            child: const Text(
+                              "Bạn chưa có tài khoản?",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ],

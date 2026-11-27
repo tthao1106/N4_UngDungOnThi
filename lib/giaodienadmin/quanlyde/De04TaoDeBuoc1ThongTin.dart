@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De05TaoDeBuoc2CauTrucToan.dart';
 import 'package:ungdungonthi/models/admin/exam_draft.dart';
@@ -101,12 +102,7 @@ class _De04TaoDeBuoc1ThongTinState
   }
 
   void _goBack() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const De01DanhSachDeThi(),
-      ),
-    );
+    openAdminMenuItem(context, const De01DanhSachDeThi());
   }
 
   void _continue() {

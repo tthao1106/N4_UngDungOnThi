@@ -8,7 +8,7 @@ import 'package:ungdungonthi/models/admin/topic_model.dart';
 
 class AdminTopicService {
   static const String baseUrl =
-      'https://bjn18zg9-5270.asse.devtunnels.ms';
+      'https://9pvnn53h-5270.asse.devtunnels.ms';
 
   static const FlutterSecureStorage _storage =
       FlutterSecureStorage();

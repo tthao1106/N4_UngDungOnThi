@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:ungdungonthi/giaodiengiaovien/canhan/gv_canhan.dart';
 import 'package:ungdungonthi/giaodiengiaovien/chambaivan/gv_dscham.dart';
 import 'package:ungdungonthi/giaodiengiaovien/quanlycauhoi/gv_nganhangcauhoi.dart';
@@ -48,7 +49,21 @@ class GvBottomNav extends StatelessWidget {
       _MucNav('Cá nhân', Icons.person_outline, Icons.person, () => GvCNhN()),
     ];
 
-    return Container(
+    // Back ở tab gốc: về Trang chủ; ở Trang chủ thì thoát app (không quay lại màn Đăng nhập).
+    return PopScope(
+      canPop: Navigator.of(context).canPop(),
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (chiSo != 0) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => cacMuc[0].trang()),
+          );
+        } else {
+          SystemNavigator.pop();
+        }
+      },
+      child: Container(
       width: double.infinity,
       decoration: const BoxDecoration(
         color: Colors.white,
@@ -101,7 +116,7 @@ class GvBottomNav extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 

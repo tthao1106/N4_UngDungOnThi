@@ -71,7 +71,8 @@ class CaNhan04XacNhanDangXuatState extends State<CaNhan04XacNhanDangXuat> {
 																					),
 																					InkWell(
 																						onTap: () async {
-                                              await AuthService.logout();
+                                              final messenger = ScaffoldMessenger.of(context);
+                                              final warning = await AuthService.logout();
                                               if (!mounted) return;
                                               ApiService.token = null;
                                               ApiService.fullName = null;
@@ -82,6 +83,11 @@ class CaNhan04XacNhanDangXuatState extends State<CaNhan04XacNhanDangXuat> {
                                                 MaterialPageRoute(builder: (context) => const DangNhap()),
                                                 (_) => false,
                                               );
+                                              if (warning != null) {
+                                                messenger.showSnackBar(
+                                                  SnackBar(content: Text(warning)),
+                                                );
+                                              }
                                              },
 																						child: IntrinsicHeight(
 																							child: Container(

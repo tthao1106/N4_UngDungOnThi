@@ -324,7 +324,7 @@ class AdminActivity {
       id: _string(json, 'logId', 'LogId'),
       action: _string(json, 'action', 'Action'),
       table: _string(json, 'affectedTable', 'AffectedTable'),
-      time: time == null ? null : DateTime.tryParse('$time'),
+      time: _parseApiDateTime(time),
     );
   }
 }
@@ -470,8 +470,18 @@ class AdminContentRepository {
     await ApiService.post('/api/Admin/profile/password', body);
   }
 
-  static Future<List<AdminActivity>> activity() async =>
-      _list('/api/Admin/profile/activity', AdminActivity.fromJson);
+  static Future<List<AdminActivity>> activity() async {
+    final activities = await _list(
+      '/api/Admin/profile/activity',
+      AdminActivity.fromJson,
+    );
+    activities.sort((a, b) {
+      if (a.time == null) return b.time == null ? 0 : 1;
+      if (b.time == null) return -1;
+      return b.time!.compareTo(a.time!);
+    });
+    return activities;
+  }
 
   static Future<List<T>> _list<T>(
     String path,
@@ -516,6 +526,28 @@ class AdminContentDraft {
 
 Object? _value(Map<String, dynamic> json, String camel, String pascal) =>
     json[camel] ?? json[pascal];
+
+DateTime? _parseApiDateTime(Object? value) {
+  if (value == null) return null;
+  final raw = value.toString().trim();
+  final parsed = DateTime.tryParse(raw);
+  if (parsed == null) return null;
+
+  final hasTimeZone = RegExp(r'(?:[zZ]|[+-]\d{2}:?\d{2})$').hasMatch(raw);
+  if (hasTimeZone) return parsed;
+
+  // API timestamps without an offset are UTC; DateTime.parse treats them as local.
+  return DateTime.utc(
+    parsed.year,
+    parsed.month,
+    parsed.day,
+    parsed.hour,
+    parsed.minute,
+    parsed.second,
+    parsed.millisecond,
+    parsed.microsecond,
+  );
+}
 
 String _string(Map<String, dynamic> json, String camel, String pascal) {
   final value = _value(json, camel, pascal);

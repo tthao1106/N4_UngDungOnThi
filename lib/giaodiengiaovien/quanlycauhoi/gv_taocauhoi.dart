@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:ungdungonthi/main/QuanLyData.dart';
 import 'package:ungdungonthi/main/ui_kit.dart';
 import 'package:ungdungonthi/giaodiengiaovien/gv_chung.dart';
-import 'package:ungdungonthi/giaodiengiaovien/quanlycauhoi/gv_importexcel.dart';
 
 /// Tạo / sửa câu hỏi trắc nghiệm (Lưu nháp hoặc Gửi duyệt).
 class GvTOCUHI extends StatefulWidget {
@@ -57,9 +56,13 @@ class _GvTOCUHIState extends State<GvTOCUHI> {
     super.dispose();
   }
 
-  void _save(bool submit) {
+  bool _busy = false;
+
+  Future<void> _save(bool submit) async {
+    if (_busy) return; // chống bấm 2 lần
+    _busy = true;
     try {
-      QuanLyStore.luuCauHoi(
+      await QuanLyStore.luuCauHoi(
         QuanLyStore.gv,
         id: widget.questionId,
         content: _content.text,
@@ -72,10 +75,13 @@ class _GvTOCUHIState extends State<GvTOCUHI> {
             ? [DapAn('T', _goiY.text, true)]
             : [for (var i = 0; i < 4; i++) DapAn(_letters[i], _answers[i].text, i == _correct)],
       );
+      if (!mounted) return;
       toast(context, submit ? 'Đã gửi Trưởng bộ môn duyệt.' : 'Đã lưu nháp.');
       gvKetThucLuong(context);
     } on LoiNghiepVu catch (e) {
-      toast(context, e.message, error: true);
+      if (mounted) toast(context, e.message, error: true);
+    } finally {
+      _busy = false;
     }
   }
 
@@ -96,13 +102,6 @@ class _GvTOCUHIState extends State<GvTOCUHI> {
     return ScreenShell(
       title: widget.questionId == null ? 'Tạo câu hỏi' : 'Sửa câu hỏi',
       showBack: true,
-      actions: [
-        if (widget.questionId == null)
-          InkWell(
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => GvImportExcel())),
-            child: Text('Import Excel', style: tsBody(12, FontWeight.w600, kBlue)),
-          ),
-      ],
       body: ListView(padding: const EdgeInsets.all(16), children: [
         _label('Môn học'),
         AppCard(child: Text(QuanLyStore.gv.mon, style: tsBody(14))),

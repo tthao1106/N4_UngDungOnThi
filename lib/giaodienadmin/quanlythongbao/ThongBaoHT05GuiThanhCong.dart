@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT01DanhSachDaGui.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT06ChiTietThongBao.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/thongbao_draft.dart';
@@ -20,12 +21,7 @@ class ThongBaoHT05GuiThanhCongState extends State<ThongBaoHT05GuiThanhCong> {
 
   void _openDetail() {
     ThongBaoDraft.selectedId = ThongBaoDraft.lastSent?['notificationId'];
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const ThongBaoHT06ChiTietThongBao(),
-      ),
-    );
+    openAdminMenuItem(context, const ThongBaoHT06ChiTietThongBao());
   }
 
   @override
@@ -91,11 +87,9 @@ class ThongBaoHT05GuiThanhCongState extends State<ThongBaoHT05GuiThanhCong> {
                 text: 'Về danh sách',
                 outlined: true,
                 margin: const EdgeInsets.symmetric(horizontal: 30),
-                onTap: () => Navigator.push(
+                onTap: () => openAdminMenuItem(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const ThongBaoHT01DanhSachDaGui(),
-                  ),
+                  const ThongBaoHT01DanhSachDaGui(),
                 ),
               ),
             ],

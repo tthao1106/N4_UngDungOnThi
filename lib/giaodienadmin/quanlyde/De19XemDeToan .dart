@@ -1,556 +1,855 @@
-
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
+import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 import 'package:ungdungonthi/models/admin/admin_exam.dart';
-import 'package:ungdungonthi/models/admin/exam_detail.dart';
-import 'package:ungdungonthi/services/admin_exam_service.dart';
 
 class De19XemDeToan extends StatefulWidget {
-  final AdminExam exam;
+  const De19XemDeToan({super.key, this.exam});
 
-  const De19XemDeToan({
-    super.key,
-    required this.exam,
-  });
+  final AdminExam? exam;
 
   @override
-  State<De19XemDeToan> createState() => _De19XemDeToanState();
+  De19XemDeToanState createState() => De19XemDeToanState();
 }
 
-class _De19XemDeToanState extends State<De19XemDeToan> {
-  static const _navy = Color(0xFF072C56);
-  static const _grey = Color(0xFF6B7280);
-  static const _border = Color(0xFFCBD5E1);
-  static const _bg = Color(0xFFF6F4F0);
-
-  final AdminExamService _examService = AdminExamService();
-
-  ExamDetail? _examDetail;
-  bool _isLoading = true;
-  String? _errorMessage;
-  int _selectedTab = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadExam();
-  }
-
-  Future<void> _loadExam() async {
-    setState(() {
-      _isLoading = true;
-      _errorMessage = null;
-    });
-
-    try {
-      final result = await _examService.getExamById(widget.exam.examId);
-
-      if (!mounted) return;
-
-      setState(() {
-        _examDetail = result;
-        _isLoading = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-
-      setState(() {
-        _errorMessage = e.toString();
-        _isLoading = false;
-      });
-    }
-  }
-
+class De19XemDeToanState extends State<De19XemDeToan> {
   @override
   Widget build(BuildContext context) {
+    final exam = widget.exam;
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: Container(
-          width: double.infinity,
-          color: _bg,
-          child: Column(
-            children: [
-              _buildHeader(),
-              Expanded(
-                child: _buildBody(),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Padding(
-      padding: const EdgeInsets.only(
-        top: 25,
-        left: 20,
-        right: 20,
-        bottom: 15,
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 35,
-            child: InkWell(
-              onTap: () => Navigator.pop(context),
-              child: const Icon(
-                Icons.arrow_back,
-                size: 22,
-                color: _navy,
-              ),
-            ),
-          ),
-          const Expanded(
-            child: Text(
-              'Xem đề',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: _navy,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-          
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBody() {
-    if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: _navy),
-      );
-    }
-
-    if (_errorMessage != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(25),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.error_outline,
-                color: Colors.red,
-                size: 45,
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'Không thể tải chi tiết đề thi',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                _errorMessage!,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: _grey,
-                  fontSize: 12,
-                ),
-              ),
-              const SizedBox(height: 15),
-              ElevatedButton(
-                onPressed: _loadExam,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _navy,
-                  foregroundColor: Colors.white,
-                ),
-                child: const Text('Thử lại'),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    if (_examDetail == null) {
-      return const Center(
-        child: Text('Không có dữ liệu đề thi'),
-      );
-    }
-
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 5, 20, 0),
-            child: Column(
-              children: [
-                _buildTabBar(),
-                const SizedBox(height: 10),
-                _buildExamCard(),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTabBar() {
-    return Row(
-      children: [
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(
-              color: const Color(0xFFE5E7EB),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Row(
-              children: [
-                _tab('Đề thi', 0),
-                _tab('Đáp án', 1),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Flexible(
-          child: Container(
-            padding: const EdgeInsets.symmetric(
-              vertical: 10,
-              horizontal: 12,
-            ),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: Colors.black),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              _examDetail!.examName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: _navy,
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _tab(String label, int index) {
-    final selected = _selectedTab == index;
-
-    return Expanded(
-      child: InkWell(
-        onTap: () {
-          setState(() {
-            _selectedTab = index;
-          });
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          decoration: BoxDecoration(
-            color: selected ? Colors.white : null,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: selected ? _navy : _grey,
-              fontSize: 13,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildExamCard() {
-    final questions = [..._examDetail!.questions]
-      ..sort((a, b) => a.questionOrder.compareTo(b.questionOrder));
-
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 25),
-      padding: const EdgeInsets.symmetric(
-        vertical: 17,
-        horizontal: 17,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: _border),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _examInfo(),
-          const SizedBox(height: 8),
-          const Divider(
-            height: 1,
-            thickness: 1,
-            color: _border,
-          ),
-          const SizedBox(height: 12),
-
-          if (questions.isEmpty)
-            const Center(
-              child: Padding(
-                padding: EdgeInsets.all(20),
-                child: Text(
-                  'Đề thi chưa có câu hỏi.',
-                  style: TextStyle(color: _grey),
-                ),
-              ),
-            )
-          else
-            ..._buildQuestionList(questions),
-        ],
-      ),
-    );
-  }
-
-  Widget _examInfo() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            children: [
-              _InfoText(
-                _examDetail!.examName,
-                bold: true,
-                center: true,
-              ),
-              const SizedBox(height: 4),
-              _InfoText(
-                _getSubjectName(_examDetail!.subjectId),
-                bold: true,
-                center: true,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
+          constraints: const BoxConstraints.expand(),
+          color: Color(0xFFFFFFFF),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _InfoText(
-                'Bài thi: ${_getSubjectName(_examDetail!.subjectId)}',
-                bold: true,
-              ),
-              const SizedBox(height: 4),
-              _InfoText(
-                'Thời gian: ${_examDetail!.duration} phút',
-              ),
-              const SizedBox(height: 4),
-              _InfoText(
-                'Số câu hỏi: ${_examDetail!.totalQuestion}',
+              Expanded(
+                child: IntrinsicHeight(
+                  child: Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          IntrinsicHeight(
+                            child: Container(
+                              color: Color(0xFFF6F4F0),
+                              width: double.infinity,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  IntrinsicHeight(
+                                    child: Container(
+                                      width: double.infinity,
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          InkWell(
+                                            onTap: () {
+                                              openAdminMenuItem(
+                                                context,
+                                                const De01DanhSachDeThi(),
+                                              );
+                                            },
+                                            child: Container(
+                                              margin: const EdgeInsets.only(
+                                                top: 36,
+                                                left: 27,
+                                              ),
+                                              width: 35,
+                                              height: 35,
+                                              child: Image.network(
+                                                "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/4zgc3mre_expires_30_days.png",
+                                                fit: BoxFit.fill,
+                                              ),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Container(
+                                              width: double.infinity,
+                                              child: SizedBox(),
+                                            ),
+                                          ),
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                              top: 41,
+                                            ),
+                                            child: Text(
+                                              "Xem đề",
+                                              style: TextStyle(
+                                                color: Color(0xFF072C56),
+                                                fontSize: 20,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Container(
+                                              width: double.infinity,
+                                              child: SizedBox(),
+                                            ),
+                                          ),
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                              top: 53,
+                                            ),
+                                            width: 157,
+                                            height: 1,
+                                            child: SizedBox(),
+                                          ),
+                                          Expanded(
+                                            child: Container(
+                                              width: double.infinity,
+                                              child: SizedBox(),
+                                            ),
+                                          ),
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                              top: 41,
+                                            ),
+                                            width: 24,
+                                            height: 24,
+                                            child: Image.network(
+                                              "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/exjy5d59_expires_30_days.png",
+                                              fit: BoxFit.fill,
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Container(
+                                              width: double.infinity,
+                                              child: SizedBox(),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  IntrinsicHeight(
+                                    child: Container(
+                                      padding: const EdgeInsets.only(
+                                        top: 18,
+                                        left: 20,
+                                        right: 20,
+                                      ),
+                                      width: double.infinity,
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          IntrinsicHeight(
+                                            child: Container(
+                                              margin: const EdgeInsets.only(
+                                                bottom: 10,
+                                              ),
+                                              width: double.infinity,
+                                              child: Row(
+                                                children: [
+                                                  Expanded(
+                                                    child: IntrinsicHeight(
+                                                      child: Container(
+                                                        decoration: BoxDecoration(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                10,
+                                                              ),
+                                                          color: Color(
+                                                            0xFFE5E7EB,
+                                                          ),
+                                                        ),
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              3,
+                                                            ),
+                                                        margin:
+                                                            const EdgeInsets.only(
+                                                              right: 10,
+                                                            ),
+                                                        width: double.infinity,
+                                                        child: Row(
+                                                          children: [
+                                                            Expanded(
+                                                              child: InkWell(
+                                                                onTap: () {
+                                                                  print(
+                                                                    'Pressed',
+                                                                  );
+                                                                },
+                                                                child: IntrinsicHeight(
+                                                                  child: Container(
+                                                                    decoration: BoxDecoration(
+                                                                      borderRadius:
+                                                                          BorderRadius.circular(
+                                                                            8,
+                                                                          ),
+                                                                      color: Color(
+                                                                        0xFFFFFFFF,
+                                                                      ),
+                                                                    ),
+                                                                    padding:
+                                                                        const EdgeInsets.symmetric(
+                                                                          vertical:
+                                                                              8,
+                                                                        ),
+                                                                    margin:
+                                                                        const EdgeInsets.only(
+                                                                          right:
+                                                                              2,
+                                                                        ),
+                                                                    width: double
+                                                                        .infinity,
+                                                                    child: Column(
+                                                                      children: [
+                                                                        Text(
+                                                                          "Đề thi",
+                                                                          style: TextStyle(
+                                                                            color: Color(
+                                                                              0xFF072C56,
+                                                                            ),
+                                                                            fontSize:
+                                                                                13,
+                                                                            fontWeight:
+                                                                                FontWeight.bold,
+                                                                          ),
+                                                                        ),
+                                                                      ],
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            Expanded(
+                                                              child: IntrinsicHeight(
+                                                                child: Container(
+                                                                  decoration: BoxDecoration(
+                                                                    borderRadius:
+                                                                        BorderRadius.circular(
+                                                                          8,
+                                                                        ),
+                                                                  ),
+                                                                  padding:
+                                                                      const EdgeInsets.symmetric(
+                                                                        vertical:
+                                                                            8,
+                                                                      ),
+                                                                  width: double
+                                                                      .infinity,
+                                                                  child: Column(
+                                                                    children: [
+                                                                      Text(
+                                                                        "Đáp án",
+                                                                        style: TextStyle(
+                                                                          color: Color(
+                                                                            0xFF6B7280,
+                                                                          ),
+                                                                          fontSize:
+                                                                              13,
+                                                                          fontWeight:
+                                                                              FontWeight.bold,
+                                                                        ),
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  InkWell(
+                                                    onTap: () {
+                                                      print('Pressed');
+                                                    },
+                                                    child: IntrinsicWidth(
+                                                      child: IntrinsicHeight(
+                                                        child: Container(
+                                                          decoration: BoxDecoration(
+                                                            border: Border.all(
+                                                              color: Color(
+                                                                0xFF000000,
+                                                              ),
+                                                              width: 1,
+                                                            ),
+                                                            borderRadius:
+                                                                BorderRadius.circular(
+                                                                  10,
+                                                                ),
+                                                            color: Color(
+                                                              0xFFFFFFFF,
+                                                            ),
+                                                          ),
+                                                          padding:
+                                                              const EdgeInsets.only(
+                                                                top: 10,
+                                                                bottom: 10,
+                                                                left: 13,
+                                                                right: 13,
+                                                              ),
+                                                          child: Row(
+                                                            children: [
+                                                              Container(
+                                                                margin:
+                                                                    const EdgeInsets.only(
+                                                                      right: 7,
+                                                                    ),
+                                                                child: Text(
+                                                                  "Mã đề ${exam?.examId ?? '101'}",
+                                                                  style: TextStyle(
+                                                                    color: Color(
+                                                                      0xFF072C56,
+                                                                    ),
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              Container(
+                                                                decoration:
+                                                                    BoxDecoration(
+                                                                      borderRadius:
+                                                                          BorderRadius.circular(
+                                                                            10,
+                                                                          ),
+                                                                    ),
+                                                                width: 16,
+                                                                height: 16,
+                                                                child: ClipRRect(
+                                                                  borderRadius:
+                                                                      BorderRadius.circular(
+                                                                        10,
+                                                                      ),
+                                                                  child: Image.network(
+                                                                    "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/nhwcc3l5_expires_30_days.png",
+                                                                    fit: BoxFit
+                                                                        .fill,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                          IntrinsicHeight(
+                                            child: Container(
+                                              decoration: BoxDecoration(
+                                                border: Border.all(
+                                                  color: Color(0xFFCBD5E1),
+                                                  width: 1,
+                                                ),
+                                                borderRadius:
+                                                    BorderRadius.circular(4),
+                                                color: Color(0xFFFFFFFF),
+                                              ),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    vertical: 17,
+                                                  ),
+                                              margin: const EdgeInsets.only(
+                                                bottom: 186,
+                                              ),
+                                              width: double.infinity,
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  IntrinsicHeight(
+                                                    child: Container(
+                                                      margin:
+                                                          const EdgeInsets.only(
+                                                            bottom: 8,
+                                                            left: 17,
+                                                            right: 17,
+                                                          ),
+                                                      width: double.infinity,
+                                                      child: Row(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Expanded(
+                                                            child: IntrinsicHeight(
+                                                              child: Container(
+                                                                margin:
+                                                                    const EdgeInsets.only(
+                                                                      right: 10,
+                                                                    ),
+                                                                width: double
+                                                                    .infinity,
+                                                                child: Column(
+                                                                  children: [
+                                                                    Container(
+                                                                      margin: const EdgeInsets.only(
+                                                                        bottom:
+                                                                            2,
+                                                                      ),
+                                                                      child: Text(
+                                                                        "ĐỀ THI THỬ",
+                                                                        style: TextStyle(
+                                                                          color: Color(
+                                                                            0xFF000000,
+                                                                          ),
+                                                                          fontSize:
+                                                                              11,
+                                                                          fontWeight:
+                                                                              FontWeight.bold,
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                    Text(
+                                                                      exam?.examName
+                                                                              .toUpperCase() ??
+                                                                          "TỐT NGHIỆP THPT 2026",
+                                                                      style: TextStyle(
+                                                                        color: Color(
+                                                                          0xFF000000,
+                                                                        ),
+                                                                        fontSize:
+                                                                            11,
+                                                                        fontWeight:
+                                                                            FontWeight.bold,
+                                                                      ),
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                          Expanded(
+                                                            child: IntrinsicHeight(
+                                                              child: Container(
+                                                                width: double
+                                                                    .infinity,
+                                                                child: Column(
+                                                                  crossAxisAlignment:
+                                                                      CrossAxisAlignment
+                                                                          .start,
+                                                                  children: [
+                                                                    Container(
+                                                                      margin: const EdgeInsets.only(
+                                                                        bottom:
+                                                                            2,
+                                                                      ),
+                                                                      child: Text(
+                                                                        "Bài thi: ${exam?.subjectId ?? 'TOÁN'}",
+                                                                        style: TextStyle(
+                                                                          color: Color(
+                                                                            0xFF000000,
+                                                                          ),
+                                                                          fontSize:
+                                                                              11,
+                                                                          fontWeight:
+                                                                              FontWeight.bold,
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                    Container(
+                                                                      margin: const EdgeInsets.only(
+                                                                        bottom:
+                                                                            2,
+                                                                      ),
+                                                                      child: Text(
+                                                                        "Thời gian làm bài: ${exam?.duration ?? 90} phút",
+                                                                        style: TextStyle(
+                                                                          color: Color(
+                                                                            0xFF000000,
+                                                                          ),
+                                                                          fontSize:
+                                                                              11,
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                    Text(
+                                                                      "Mã đề: ${exam?.examId ?? '101'}",
+                                                                      style: TextStyle(
+                                                                        color: Color(
+                                                                          0xFF000000,
+                                                                        ),
+                                                                        fontSize:
+                                                                            11,
+                                                                      ),
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    color: Color(0xFFCBD5E1),
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 8,
+                                                          left: 17,
+                                                          right: 17,
+                                                        ),
+                                                    height: 1,
+                                                    width: double.infinity,
+                                                    child: SizedBox(),
+                                                  ),
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 8,
+                                                          left: 17,
+                                                          right: 37,
+                                                        ),
+                                                    width: double.infinity,
+                                                    child: Text(
+                                                      "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF000000,
+                                                        ),
+                                                        fontSize: 11,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 8,
+                                                          left: 17,
+                                                          right: 30,
+                                                        ),
+                                                    width: double.infinity,
+                                                    child: Text(
+                                                      "Câu 1. Cho hàm số y = x³ − 3x² + 2. Hàm số đồng biến trên khoảng nào dưới đây?",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF000000,
+                                                        ),
+                                                        fontSize: 11,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 8,
+                                                          left: 17,
+                                                        ),
+                                                    child: Text(
+                                                      "A. (0; 2)     B. (−∞; 2)     C. (−1; 1)     D. (2; +∞)",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF000000,
+                                                        ),
+                                                        fontSize: 11,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 8,
+                                                          left: 17,
+                                                          right: 38,
+                                                        ),
+                                                    width: double.infinity,
+                                                    child: Text(
+                                                      "Câu 2. Tập nghiệm của bất phương trình log₂(x − 1) < 3 là",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF000000,
+                                                        ),
+                                                        fontSize: 11,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 8,
+                                                          left: 17,
+                                                        ),
+                                                    child: Text(
+                                                      "A. (1; 9)     B. (−∞; 9)     C. (1; 10)     D. (9; +∞)",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF000000,
+                                                        ),
+                                                        fontSize: 11,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  IntrinsicHeight(
+                                                    child: Container(
+                                                      margin:
+                                                          const EdgeInsets.only(
+                                                            bottom: 8,
+                                                          ),
+                                                      width: double.infinity,
+                                                      child: Column(
+                                                        children: [
+                                                          Text(
+                                                            "… (các câu 3 – 12)",
+                                                            style: TextStyle(
+                                                              color: Color(
+                                                                0xFF6B7280,
+                                                              ),
+                                                              fontSize: 11,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 8,
+                                                          left: 17,
+                                                          right: 17,
+                                                        ),
+                                                    width: double.infinity,
+                                                    child: Text(
+                                                      "PHẦN II. Câu trắc nghiệm đúng sai. Thí sinh trả lời từ câu 13 đến câu 16. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF000000,
+                                                        ),
+                                                        fontSize: 11,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 8,
+                                                          left: 17,
+                                                          right: 17,
+                                                        ),
+                                                    width: double.infinity,
+                                                    child: Text(
+                                                      "Câu 13. Cho hàm số f(x) = x³ − 3x. Xét tính đúng sai của các mệnh đề sau:",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF000000,
+                                                        ),
+                                                        fontSize: 11,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 8,
+                                                          left: 17,
+                                                        ),
+                                                    child: Text(
+                                                      "a) Hàm số có đạo hàm f′(x) = 3x² − 3.",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF000000,
+                                                        ),
+                                                        fontSize: 11,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 8,
+                                                          left: 17,
+                                                        ),
+                                                    child: Text(
+                                                      "b) Hàm số đồng biến trên khoảng (−1; 1).",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF000000,
+                                                        ),
+                                                        fontSize: 11,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  IntrinsicHeight(
+                                                    child: Container(
+                                                      margin:
+                                                          const EdgeInsets.only(
+                                                            bottom: 8,
+                                                          ),
+                                                      width: double.infinity,
+                                                      child: Column(
+                                                        children: [
+                                                          Text(
+                                                            "… (các ý c, d và câu 14 – 16)",
+                                                            style: TextStyle(
+                                                              color: Color(
+                                                                0xFF6B7280,
+                                                              ),
+                                                              fontSize: 11,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 8,
+                                                          left: 17,
+                                                          right: 38,
+                                                        ),
+                                                    width: double.infinity,
+                                                    child: Text(
+                                                      "PHẦN III. Câu trắc nghiệm trả lời ngắn. Thí sinh trả lời từ câu 17 đến câu 22.",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF000000,
+                                                        ),
+                                                        fontSize: 11,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 17,
+                                                        ),
+                                                    width: double.infinity,
+                                                    child: Text(
+                                                      "Câu 17. Tìm giá trị lớn nhất của hàm số y = −x² + 4x + 1 trên đoạn [0; 3].",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF000000,
+                                                        ),
+                                                        fontSize: 11,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  IntrinsicHeight(
+                                    child: Container(
+                                      color: Color(0xFFF6F4F0),
+                                      padding: const EdgeInsets.only(
+                                        top: 12,
+                                        bottom: 28,
+                                        left: 20,
+                                        right: 20,
+                                      ),
+                                      width: double.infinity,
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          IntrinsicWidth(
+                                            child: IntrinsicHeight(
+                                              child: Row(
+                                                children: [
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          right: 6,
+                                                        ),
+                                                    width: 18,
+                                                    height: 18,
+                                                    child: Image.network(
+                                                      "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/2qg5256a_expires_30_days.png",
+                                                      fit: BoxFit.fill,
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    "Trước",
+                                                    style: TextStyle(
+                                                      color: Color(0xFF072C56),
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                          Text(
+                                            "Trang 1 / 3",
+                                            style: TextStyle(
+                                              color: Color(0xFF6B7280),
+                                              fontSize: 13,
+                                            ),
+                                          ),
+                                          IntrinsicWidth(
+                                            child: IntrinsicHeight(
+                                              child: Row(
+                                                children: [
+                                                  Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          right: 8,
+                                                        ),
+                                                    child: Text(
+                                                      "Sau",
+                                                      style: TextStyle(
+                                                        color: Color(
+                                                          0xFF072C56,
+                                                        ),
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    width: 18,
+                                                    height: 18,
+                                                    child: Image.network(
+                                                      "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/xHFKX53ZpT/orosogzu_expires_30_days.png",
+                                                      fit: BoxFit.fill,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
         ),
-      ],
-    );
-  }
-
-  List<Widget> _buildQuestionList(
-    List<ExamQuestionDetail> questions,
-  ) {
-    final widgets = <Widget>[];
-    int? currentPart;
-
-    for (final question in questions) {
-      if (question.partNumber != null &&
-          question.partNumber != currentPart) {
-        currentPart = question.partNumber;
-
-        widgets.add(
-          _buildPartTitle(currentPart!),
-        );
-      }
-
-      widgets.add(
-        _buildQuestion(question),
-      );
-    }
-
-    return widgets;
-  }
-
-  Widget _buildPartTitle(int partNumber) {
-    return Padding(
-      padding: const EdgeInsets.only(
-        top: 12,
-        bottom: 10,
-      ),
-      child: Text(
-        'PHẦN $partNumber',
-        style: const TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-          color: Colors.black,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildQuestion(ExamQuestionDetail question) {
-    final isAnswerTab = _selectedTab == 1;
-
-    final correctAnswers = question.answers
-        .where((answer) => answer.isCorrect == 1)
-        .toList();
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 15),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Câu ${question.questionOrder}. ${question.questionContent}',
-            style: const TextStyle(
-              fontSize: 12,
-              color: Colors.black,
-              height: 1.5,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-
-          if (question.answers.isNotEmpty) ...[
-            const SizedBox(height: 7),
-            ...question.answers.map(
-              (answer) => _buildAnswer(answer, isAnswerTab),
-            ),
-          ],
-
-          if (isAnswerTab &&
-              (question.explanation?.trim().isNotEmpty ?? false)) ...[
-            const SizedBox(height: 5),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(9),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Text(
-                'Giải thích: ${question.explanation}',
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: _navy,
-                  height: 1.5,
-                ),
-              ),
-            ),
-          ],
-
-          if (isAnswerTab && correctAnswers.isEmpty)
-            const Padding(
-              padding: EdgeInsets.only(top: 5),
-              child: Text(
-                'Chưa có đáp án đúng được cập nhật.',
-                style: TextStyle(
-                  color: _grey,
-                  fontSize: 10,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAnswer(AnswerDetail answer, bool showCorrect) {
-    final isCorrect = answer.isCorrect == 1;
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 5),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (showCorrect && isCorrect)
-            const Padding(
-              padding: EdgeInsets.only(right: 5),
-              child: Icon(
-                Icons.check_circle,
-                color: Colors.green,
-                size: 14,
-              ),
-            ),
-          if (!showCorrect || !isCorrect)
-            const SizedBox(width: 19),
-          Expanded(
-            child: Text(
-              '${answer.answerLetter}. ${answer.answerContent}',
-              style: TextStyle(
-                fontSize: 11,
-                height: 1.4,
-                color: showCorrect && isCorrect
-                    ? Colors.green.shade800
-                    : Colors.black,
-                fontWeight: showCorrect && isCorrect
-                    ? FontWeight.bold
-                    : FontWeight.normal,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _getSubjectName(String? subjectId) {
-    switch (subjectId) {
-      case 'SUB_MATH':
-        return 'Toán';
-      case 'SUB_LITERATURE':
-        return 'Ngữ văn';
-      case 'SUB_ENGLISH':
-        return 'Tiếng Anh';
-      case 'SUB_PHYSICS':
-        return 'Vật lí';
-      case 'SUB_CHEMISTRY':
-        return 'Hóa học';
-      case 'SUB_BIOLOGY':
-        return 'Sinh học';
-      case 'SUB_HISTORY':
-        return 'Lịch sử';
-      case 'SUB_GEOGRAPHY':
-        return 'Địa lí';
-      default:
-        return 'Chưa xác định';
-    }
-  }
-}
-
-class _InfoText extends StatelessWidget {
-  const _InfoText(
-    this.text, {
-    this.bold = false,
-    this.center = false,
-  });
-
-  final String text;
-  final bool bold;
-  final bool center;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      textAlign: center ? TextAlign.center : TextAlign.start,
-      style: TextStyle(
-        color: Colors.black,
-        fontSize: 11,
-        fontWeight: bold ? FontWeight.bold : FontWeight.normal,
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
+import 'package:ungdungonthi/shared/profile_avatar.dart';
 import 'package:ungdungonthi/services/auth_service.dart';
 
 class StudentProfile {
@@ -7,6 +8,7 @@ class StudentProfile {
     'name': '',
     'studentId': '',
     'email': '',
+    'avatar': '',
     'schoolId': '',
     'phone': '',
     'school': '',
@@ -46,6 +48,7 @@ class StudentProfile {
       'name': name,
       'studentId': profile['accountId']?.toString() ?? '',
       'email': profile['email']?.toString() ?? '',
+      'avatar': profile['avatar']?.toString() ?? '',
       'schoolId': profile['schoolId']?.toString() ?? '',
       'school': profile['schoolName']?.toString() ?? '',
     });
@@ -68,6 +71,7 @@ class ChinhSuaThongTinCaNhanState extends State<ChinhSuaThongTinCaNhan> {
   late final TextEditingController _phone;
   late final TextEditingController _school;
   late final TextEditingController _className;
+  String _avatar = '';
 
   @override
   void initState() {
@@ -80,6 +84,7 @@ class ChinhSuaThongTinCaNhanState extends State<ChinhSuaThongTinCaNhan> {
     _phone = TextEditingController(text: data['phone']);
     _school = TextEditingController(text: data['school']);
     _className = TextEditingController(text: data['class']);
+    _avatar = data['avatar'] ?? '';
   }
 
   @override
@@ -103,6 +108,7 @@ class ChinhSuaThongTinCaNhanState extends State<ChinhSuaThongTinCaNhan> {
       'phone': _phone.text.trim(),
       'school': _school.text.trim(),
       'class': _className.text.trim(),
+      'avatar': _avatar,
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -133,22 +139,14 @@ class ChinhSuaThongTinCaNhanState extends State<ChinhSuaThongTinCaNhan> {
           child: ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              Center(
-                child: Container(
-                  width: 100,
-                  height: 100,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFDCECFB),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.person_rounded,
-                    size: 55,
-                    color: Color(0xFF5B91B9),
-                  ),
-                ),
+              ProfileAvatarPicker(
+                avatarUrl: _avatar,
+                onUploaded: (avatar) {
+                  setState(() => _avatar = avatar);
+                  StudentProfile.update({'avatar': avatar});
+                },
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               const Center(
                 child: Text(
                   'Hồ sơ học sinh',

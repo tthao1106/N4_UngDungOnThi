@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De16TaoDeThanhCong.dart';
 import 'package:ungdungonthi/models/admin/exam_draft.dart';
@@ -26,11 +27,7 @@ class _De15TaoDeBuoc4XemLaiState extends State<De15TaoDeBuoc4XemLai> {
   bool _createCodes = true;
 
   void _saveDraft() {
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (_) => const De01DanhSachDeThi()),
-      (route) => route.isFirst,
-    );
+    openAdminMenuItem(context, const De01DanhSachDeThi());
   }
 
   Future<void> _publish() async {

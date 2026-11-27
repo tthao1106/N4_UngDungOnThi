@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:ungdungonthi/main/QuanLyData.dart';
 import 'package:ungdungonthi/main/ui_kit.dart';
 
-/// Màn hình Thông báo dùng chung cho Giáo viên và Trưởng bộ môn 
 class NotificationScreen extends StatelessWidget {
   final NguoiDung nguoi;
   const NotificationScreen({super.key, required this.nguoi});

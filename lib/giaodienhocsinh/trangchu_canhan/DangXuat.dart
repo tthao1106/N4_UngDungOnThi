@@ -1,9 +1,10 @@
 
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/dangnhaptaikhoan/DangNhap.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 
 class DangXuat extends StatefulWidget {
-  final Future<void> Function()? onLogout;
+  final Future<String?> Function()? onLogout;
 
   const DangXuat({super.key, this.onLogout});
 
@@ -32,13 +33,20 @@ class DangXuatState extends State<DangXuat> {
     setState(() => _loading = true);
 
     try {
-      await widget.onLogout!();
+      final messenger = ScaffoldMessenger.of(context);
+      final warning = await widget.onLogout!();
 
       if (!mounted) return;
 
-      Navigator.of(context).popUntil(
-        (route) => route.isFirst,
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute<void>(
+          builder: (_) => const DangNhap(),
+        ),
+        (_) => false,
       );
+      if (warning != null) {
+        messenger.showSnackBar(SnackBar(content: Text(warning)));
+      }
     } catch (e) {
       if (!mounted) return;
 

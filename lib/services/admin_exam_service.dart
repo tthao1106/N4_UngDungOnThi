@@ -7,7 +7,7 @@ import 'package:ungdungonthi/services/auth_service.dart';
 import 'package:ungdungonthi/models/admin/exam_detail.dart';
 
 class AdminExamService {
-  final String baseUrl = "https://bjn18zg9-5270.asse.devtunnels.ms";
+  final String baseUrl = "https://9pvnn53h-5270.asse.devtunnels.ms";
 
   Future<List<AdminExam>> getAllExams() async {
     final token = await AuthService.getToken();

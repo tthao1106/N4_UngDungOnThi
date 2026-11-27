@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:ungdungonthi/api/api_config.dart';
+import 'package:ungdungonthi/services/google_auth_service.dart';
+import 'package:ungdungonthi/services/push_notification_service.dart';
 
 class AuthService {
   static String get baseUrl => ApiConfig.host;
@@ -41,8 +42,6 @@ class AuthService {
       );
     }
 
-    debugPrint('$endpoint ${response.statusCode}: ${response.body}');
-
     dynamic data;
 
     if (response.body.trim().isNotEmpty) {
@@ -67,6 +66,16 @@ class AuthService {
       }
 
       return result;
+    }
+
+    final tunnelChallenge = response.headers['www-authenticate'];
+    if (response.statusCode == 401 &&
+        tunnelChallenge?.toLowerCase().contains('tunnel') == true) {
+      throw Exception(
+        'Dev Tunnel của API đang yêu cầu xác thực tunnel nên ứng dụng '
+        'không thể đăng nhập. Hãy bật quyền truy cập Anonymous/Public cho '
+        'tunnel hoặc dùng địa chỉ API đã triển khai công khai.',
+      );
     }
 
     final message = data is Map ? data['message']?.toString() : null;
@@ -147,7 +156,22 @@ class AuthService {
     );
   }
 
-  static Future<void> logout() async {
+  static Future<String?> logout() async {
+    final warnings = <String>[];
+    final token = await getToken();
+    if (token != null && token.isNotEmpty) {
+      try {
+        await PushNotificationService.instance.unregisterDevice(token);
+      } catch (error) {
+        warnings.add('Không thể hủy đăng ký thông báo trên thiết bị: $error');
+      }
+    }
+    try {
+      await GoogleAuthService.signOut();
+    } catch (error) {
+      warnings.add('Không thể kết thúc phiên Firebase: $error');
+    }
     await _storage.delete(key: _tokenKey);
+    return warnings.isEmpty ? null : warnings.join(' ');
   }
 }

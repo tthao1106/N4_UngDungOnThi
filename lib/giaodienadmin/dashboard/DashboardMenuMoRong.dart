@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
-import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlycauhoi/CauHoi01DanhSachMonHoc.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlytailieu/TaiLieu01DanhSachMon.dart';
@@ -15,16 +14,12 @@ class DashboardMenuMoRong extends StatefulWidget {
 }
 
 class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
-  Future<void> _open(Widget page) async {
-    await Navigator.push<void>(
-      context,
-      MaterialPageRoute(builder: (_) => page),
-    );
-  }
+  void _open(Widget page) => openAdminMenuItem(context, page);
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AdminDashboardBack(
+      child: Scaffold(
       body: SafeArea(
         bottom: false,
         child: Container(
@@ -55,7 +50,7 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
                                   children: [
                                     InkWell(
                                       onTap: () =>
-                                          _open(const DashboardIPhone13145()),
+                                          returnToAdminDashboard(context),
                                       child: Container(
                                         margin: const EdgeInsets.only(
                                           right: 18,
@@ -502,6 +497,7 @@ class DashboardMenuMoRongState extends State<DashboardMenuMoRong> {
       bottomNavigationBar: SafeArea(
         top: false,
         child: const AdminBottomNavigation(currentIndex: 1),
+      ),
       ),
     );
   }

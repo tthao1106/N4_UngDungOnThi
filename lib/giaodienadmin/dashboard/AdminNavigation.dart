@@ -18,6 +18,67 @@ class AdminRouteNames {
   static const systemNotifications = '/admin/system-notifications';
 }
 
+void _returnToAdminRoute(BuildContext context, String routeName) {
+  final navigator = Navigator.of(context);
+  var targetFound = false;
+
+  navigator.popUntil((route) {
+    if (route.settings.name == routeName) {
+      targetFound = true;
+      return true;
+    }
+
+    return route.isFirst;
+  });
+
+  if (!targetFound) {
+    navigator.pushNamedAndRemoveUntil(routeName, (route) => false);
+  }
+}
+
+void returnToAdminDashboard(BuildContext context) =>
+    _returnToAdminRoute(context, AdminRouteNames.dashboard);
+
+void returnToAdminMenu(BuildContext context) =>
+    _returnToAdminRoute(context, AdminRouteNames.menu);
+
+void openAdminMenuItem(BuildContext context, Widget page) {
+  Navigator.of(context).pushAndRemoveUntil(
+    MaterialPageRoute(builder: (_) => AdminMenuBack(child: page)),
+    (route) => route.settings.name == AdminRouteNames.menu,
+  );
+}
+
+class AdminDashboardBack extends StatelessWidget {
+  const AdminDashboardBack({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => PopScope<void>(
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) returnToAdminDashboard(context);
+    },
+    child: child,
+  );
+}
+
+class AdminMenuBack extends StatelessWidget {
+  const AdminMenuBack({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => PopScope<void>(
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) returnToAdminMenu(context);
+    },
+    child: child,
+  );
+}
+
 class AdminBottomNavigation extends StatelessWidget {
   const AdminBottomNavigation({
     super.key,
@@ -37,68 +98,80 @@ class AdminBottomNavigation extends StatelessWidget {
       child: Row(
         children: [
           _AdminImageNavItem(
-            imageUrl:'',
+            imageUrl: '',
             width: 30,
             height: 30,
             margin: const EdgeInsets.only(right: 23),
             icon: Icons.home_outlined,
             label: 'Trang chủ',
             keyValue: AdminRouteNames.dashboard,
-            onTap: () => Navigator.of(
-              context,
-            ).pushReplacementNamed(AdminRouteNames.dashboard),
+            onTap: () => returnToAdminDashboard(context),
             isActive: currentIndex == 0,
             allowActiveTap: allowActiveTap,
           ),
           _AdminImageNavItem(
-            imageUrl:'',
+            imageUrl: '',
             width: 25,
             height: 25,
             icon: Icons.grid_view_outlined,
             label: 'Menu',
             keyValue: AdminRouteNames.menu,
-            onTap: () => Navigator.of(
-              context,
-            ).pushReplacementNamed(AdminRouteNames.menu),
+            onTap: () {
+              if (currentIndex != 1) {
+                Navigator.of(context).pushNamed(AdminRouteNames.menu);
+              }
+            },
             isActive: currentIndex == 1,
             allowActiveTap: allowActiveTap,
           ),
           const Expanded(child: SizedBox()),
           _AdminImageNavItem(
-            imageUrl:'',
+            imageUrl: '',
             width: 30,
             height: 30,
             icon: Icons.checklist_outlined,
             label: 'Cần xử lý',
             keyValue: AdminRouteNames.pending,
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const DanhMuc01TongQuan())),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const DanhMuc01TongQuan(),
+              ),
+            ),
             isActive: currentIndex == 3,
             allowActiveTap: allowActiveTap,
           ),
           const Expanded(child: SizedBox()),
           _AdminImageNavItem(
-            imageUrl:'',
+            imageUrl: '',
             width: 30,
             height: 30,
             icon: Icons.bar_chart,
             label: 'Thống kê',
             keyValue: AdminRouteNames.notifications,
-                        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const ThongKe01TongQuan())),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ThongKe01TongQuan(),
+              ),
+            ),
 
             isActive: currentIndex == 2,
             allowActiveTap: allowActiveTap,
           ),
           const Expanded(child: SizedBox()),
           _AdminImageNavItem(
-            imageUrl:'',
+            imageUrl: '',
             width: 30,
             height: 30,
             icon: Icons.person_outline,
             label: 'Cá nhân',
             keyValue: AdminRouteNames.profile,
-            onTap: () => Navigator.of(
-              context,
-            ).pushReplacementNamed(AdminRouteNames.profile),
+            onTap: () {
+              if (currentIndex != 4) {
+                Navigator.of(context).pushNamed(AdminRouteNames.profile);
+              }
+            },
             isActive: currentIndex == 4,
             allowActiveTap: allowActiveTap,
           ),

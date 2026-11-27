@@ -5,7 +5,7 @@ import 'package:ungdungonthi/services/auth_service.dart';
 
 class AdminSubjectService {
   static const String baseUrl =
-      "https://bjn18zg9-5270.asse.devtunnels.ms";
+      "https://9pvnn53h-5270.asse.devtunnels.ms";
 
   static Future<List<SubjectModel>> getSubjects() async {
     final token = await AuthService.getToken();

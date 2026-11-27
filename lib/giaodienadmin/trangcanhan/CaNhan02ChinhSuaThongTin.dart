@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ungdungonthi/api/api_service.dart';
 import 'package:ungdungonthi/giaodienadmin/admin_content_data.dart';
 import 'package:ungdungonthi/giaodienadmin/admin_content_widgets.dart';
+import 'package:ungdungonthi/shared/profile_avatar.dart';
 
 class CaNhan02ChinhSuaThongTin extends StatefulWidget {
   const CaNhan02ChinhSuaThongTin({super.key});
@@ -17,6 +18,7 @@ class _CaNhan02ChinhSuaThongTinState extends State<CaNhan02ChinhSuaThongTin> {
   final _name = TextEditingController();
   final _email = TextEditingController();
   AdminProfile? _loaded;
+  String _avatar = '';
   bool _saving = false;
 
   @override
@@ -39,7 +41,7 @@ class _CaNhan02ChinhSuaThongTinState extends State<CaNhan02ChinhSuaThongTin> {
       final updated = await AdminContentRepository.updateProfile({
         'fullName': _name.text.trim(),
         'email': _email.text.trim(),
-        'avatar': _loaded?.avatar,
+        'avatar': _avatar,
       });
       ApiService.fullName = updated.fullName;
       ApiService.email = updated.email;
@@ -80,12 +82,18 @@ class _CaNhan02ChinhSuaThongTinState extends State<CaNhan02ChinhSuaThongTin> {
           _loaded = profile;
           _name.text = profile.fullName;
           _email.text = profile.email;
+          _avatar = profile.avatar;
         }
         return Form(
           key: _form,
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              ProfileAvatarPicker(
+                avatarUrl: _avatar,
+                onUploaded: (avatar) => setState(() => _avatar = avatar),
+              ),
+              const SizedBox(height: 8),
               TextFormField(
                 controller: _name,
                 decoration: const InputDecoration(

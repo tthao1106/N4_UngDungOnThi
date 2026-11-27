@@ -19,6 +19,35 @@ class ThongBaoDraft {
 
   /// Thông báo đang xem ở màn hình chi tiết (null = mới nhất).
   static String? selectedId;
+  static String? editingId;
+  static bool editingDraft = false;
+
+  static void beginEdit(Map<String, dynamic> notification) {
+    title = (notification['title'] ?? '').toString();
+    content = (notification['content'] ?? '').toString();
+
+    final rawSchoolIds = notification['schoolIds'];
+    schoolIds = rawSchoolIds is List
+        ? rawSchoolIds.map((id) => '$id').toList()
+        : null;
+    schoolName = schoolIds == null
+        ? 'Tất cả trường'
+        : schoolIds!.length == 1
+        ? 'Đã chọn 1 trường'
+        : 'Đã chọn ${schoolIds!.length} trường';
+
+    final rawRoleNames = notification['roleNames'];
+    recipientRoleNames = rawRoleNames is List
+        ? rawRoleNames.map((role) => '$role').toList()
+        : null;
+
+    final rawSentDate = notification['sentDate'];
+    scheduledAt = rawSentDate is String
+        ? DateTime.tryParse(rawSentDate)?.toLocal()
+        : null;
+    editingId = notification['notificationId']?.toString();
+    editingDraft = notification['isDraft'] == true;
+  }
 
   static void resetForm() {
     title = '';
@@ -27,5 +56,7 @@ class ThongBaoDraft {
     schoolName = 'Tất cả trường';
     recipientRoleNames = null;
     scheduledAt = null;
+    editingId = null;
+    editingDraft = false;
   }
 }

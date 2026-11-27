@@ -26,7 +26,8 @@ class DanhMuc01TongQuanState extends State<DanhMuc01TongQuan> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AdminDashboardBack(
+      child: Scaffold(
       backgroundColor: _background,
       body: SafeArea(
         child: Column(
@@ -107,7 +108,7 @@ class DanhMuc01TongQuanState extends State<DanhMuc01TongQuan> {
             AdminBottomNavigation(currentIndex: 3),
           ],
         ),
-        
+      ),
       ),
     );
   }
@@ -120,7 +121,7 @@ class DanhMuc01TongQuanState extends State<DanhMuc01TongQuan> {
       child: Row(
         children: [
           IconButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => returnToAdminDashboard(context),
             icon: const Icon(
               Icons.arrow_back_ios_new_rounded,
               color: _navy,

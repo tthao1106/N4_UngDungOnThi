@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:ungdungonthi/main/ApiService.dart';
+import 'package:ungdungonthi/api/api_service.dart';
 
-// DỮ LIỆU DÙNG CHUNG CHO GIAO DIỆN GIÁO VIÊN + TRƯỞNG BỘ MÔN
-
-// Trạng thái / mức độ
+// Trạng thái
 class TT {
   static const nhap = 'DRAFT';
   static const choDuyet = 'PENDING';
@@ -18,6 +16,14 @@ const List<String> kMucDo = [
   'Vận dụng',
   'Vận dụng cao',
 ];
+
+DateTime? parseUtc(dynamic v) {
+  if (v == null) return null;
+  final s = '$v'.trim();
+  if (s.isEmpty) return null;
+  final coMuiGio = s.endsWith('Z') || RegExp(r'[+-]\d{2}:\d{2}$').hasMatch(s);
+  return DateTime.tryParse(coMuiGio ? s : '${s}Z')?.toLocal();
+}
 
 class LoiNghiepVu implements Exception {
   final String message;
@@ -79,7 +85,8 @@ class CauHoi {
   String? imageUrl; // ảnh minh hoạ trong đề
   String? imageAnswerUrl;
   String? deNguon; // tên đề mà câu hỏi thuộc về (từ dataset)
-  bool tuApi; // true = dữ liệu tải từ API
+  String? questionType; // MULTIPLE_CHOICE | TRUE_FALSE | SHORT_ANSWER | LITERATURE_*
+  bool tuApi; // true = câu hỏi hệ thống (do Admin / dataset), false = câu của trường
   int thuTu = 0; // thứ tự hiển thị (câu tự soạn < 0 nên nằm trên cùng)
 
   CauHoi({
@@ -100,31 +107,55 @@ class CauHoi {
     this.imageUrl,
     this.imageAnswerUrl,
     this.deNguon,
+    this.questionType,
     this.tuApi = false,
   }) : createdDate = createdDate ?? DateTime.now();
 
-  /// Câu tự luận (Ngữ văn): chỉ có 1 "đáp án" ký hiệu T = gợi ý trả lời
+  String get loaiText {
+    if (isEssay) return 'Tự luận';
+    switch (questionType) {
+      case 'TRUE_FALSE':
+        return 'Đúng/Sai';
+      case 'SHORT_ANSWER':
+        return 'Trả lời ngắn';
+      default:
+        return 'Trắc nghiệm';
+    }
+  }
+
   bool get isEssay => answers.length == 1 && answers.first.letter == 'T';
 
   factory CauHoi.fromJson(Map<String, dynamic> j) {
     final scope = '${j['scope'] ?? 'SYSTEM'}';
+    final explanation = '${j['explanation'] ?? ''}';
+    var answers = [
+      for (final a in (j['answers'] as List? ?? []))
+        DapAn.fromJson(Map<String, dynamic>.from(a as Map)),
+    ];
+
+    if (j['isEssay'] == true && answers.isEmpty) {
+      answers = [DapAn('T', explanation, true)];
+    }
     return CauHoi(
       id: '${j['id']}',
       content: '${j['content'] ?? ''}',
       difficulty: j['difficulty'] as String?,
       topicName: (j['topicName'] as String?) ?? 'Tổng hợp đề thi',
-      explanation: '${j['explanation'] ?? ''}',
-      answers: [
-        for (final a in (j['answers'] as List? ?? []))
-          DapAn.fromJson(Map<String, dynamic>.from(a as Map)),
-      ],
-      status: TT.daDuyet,
+      subjectName: ApiService.subjectName ?? 'Toán',
+      explanation: explanation,
+      answers: answers,
+      status: '${j['status'] ?? TT.daDuyet}',
+      rejectReason: j['rejectReason'] as String?,
       authorId: '${j['authorId'] ?? 'ADMIN'}',
-      authorName: scope == 'SYSTEM' ? 'Hệ thống' : 'Giáo viên',
+      authorName:
+          '${j['authorName'] ?? (scope == 'SYSTEM' ? 'Hệ thống' : 'Giáo viên')}',
+      createdDate: parseUtc(j['createdDate']),
       scope: scope,
+      correctRate: (j['correctRate'] as num?)?.toInt(),
       imageUrl: j['imageUrl'] as String?,
       imageAnswerUrl: j['imageAnswerUrl'] as String?,
-      tuApi: true,
+      questionType: j['questionType'] as String?,
+      tuApi: scope == 'SYSTEM',
     );
   }
 }
@@ -160,7 +191,6 @@ class DeThi {
     this.tuApi = false,
   }) : createdDate = createdDate ?? DateTime.now();
 
-  /// Tên đề trong dataset (Math_1, Eng_2, MET_Lit_OE_2022...)
   static String tenDep(String raw) {
     final m = RegExp(r'^Math_(\d+)$').firstMatch(raw);
     if (m != null) return 'Toán – Đề ${m[1]}';
@@ -182,12 +212,14 @@ class DeThi {
           ? 'Đề dataset'
           : '${j['examType'] ?? 'Luyện tập'}',
       questionIds: [for (final q in (j['questionIds'] as List? ?? [])) '$q'],
-      status: TT.daDuyet,
+      status: '${j['status'] ?? TT.daDuyet}',
+      rejectReason: j['rejectReason'] as String?,
       authorId: '${j['authorId'] ?? 'ADMIN'}',
-      authorName: scope == 'SYSTEM' ? 'Hệ thống' : 'Giáo viên',
-      createdDate: DateTime.tryParse('${j['createdDate'] ?? ''}'),
+      authorName:
+          '${j['authorName'] ?? (scope == 'SYSTEM' ? 'Hệ thống' : 'Giáo viên')}',
+      createdDate: parseUtc(j['createdDate']),
       scope: scope,
-      tuApi: true,
+      tuApi: scope == 'SYSTEM',
     );
   }
 }
@@ -211,7 +243,6 @@ class ThongBaoQL {
   }) : time = time ?? DateTime.now();
 }
 
-// Kho dữ liệu
 enum TrangThaiTai { chuaTai, dangTai, xong, loi }
 
 class QuanLyStore {
@@ -220,71 +251,60 @@ class QuanLyStore {
   static final ValueNotifier<int> revision = ValueNotifier<int>(0);
   static void _changed() => revision.value++;
 
-  // ---- Môn đang dùng để demo
-  static const Map<String, String> tenMon = {
-    'SUB_MATH': 'Toán',
-    'SUB_ENG': 'Tiếng Anh',
-    'SUB_LIT': 'Ngữ văn',
-  };
-  static String monId = 'SUB_MATH';
-  static const String _truong = 'Trường THPT Mẫu A';
-  static const String _schoolId = 'SC01';
-
-  // Demo (chưa có đăng nhập thật). Giáo viên = tài khoản AC002 trong DB.
-  // Trưởng bộ môn chưa có tài khoản môn Toán/Anh/Văn trong DB nên dùng tài khoản demo.
-  static NguoiDung get gv => NguoiDung(
-    'AC002',
-    'Nguyễn Thị Lan',
-    'lannt@gmail.com',
-    _truong,
-    _schoolId,
-    monId,
-    tenMon[monId]!,
-    'GV',
+  static NguoiDung _nguoi(String vaiTro) => NguoiDung(
+    ApiService.accountId ?? '',
+    ApiService.fullName ?? '',
+    ApiService.email ?? '',
+    ApiService.schoolName ?? ApiService.schoolId ?? '',
+    ApiService.schoolId ?? '',
+    ApiService.subjectId ?? '',
+    ApiService.subjectName ?? '',
+    vaiTro,
   );
-  static NguoiDung get tbm => NguoiDung(
-    'TBM_DEMO',
-    'Nguyễn Văn Hùng',
-    'hung@gmail.com',
-    _truong,
-    _schoolId,
-    monId,
-    tenMon[monId]!,
-    'TBM',
-  );
+  static NguoiDung get gv => _nguoi('GV');
+  static NguoiDung get tbm => _nguoi('TBM');
+  static String get monId => ApiService.subjectId ?? '';
 
   static List<NguoiDung> giaoVien = [];
   static List<String> chuyenDe = [];
 
-  //Dữ liệu
   static final List<CauHoi> _cauHoi = [];
   static final List<DeThi> _deThi = [];
   static final List<ThongBaoQL> _thongBao = [];
 
-  static int _seq = 100;
-  static String _newId(String p) => '$p${++_seq}';
-
-  // ---- Trạng thái tải
   static TrangThaiTai trangThaiTai = TrangThaiTai.chuaTai;
   static String? loiTai;
-  static String? _monDaTai;
+  static String? _nguoiDaTai;
 
-  /// Tải đề + câu hỏi + đáp án của môn hiện tại
-  static Future<void> taiDuLieu({bool ep = false}) async {
-    if (trangThaiTai == TrangThaiTai.dangTai) return;
-    if (!ep && trangThaiTai == TrangThaiTai.xong && _monDaTai == monId) return;
-    trangThaiTai = TrangThaiTai.dangTai;
+  static void lamMoi() => _changed();
+
+  static void reset() {
+    _cauHoi.clear();
+    _deThi.clear();
+    _thongBao.clear();
+    giaoVien = [];
+    chuyenDe = [];
+    trangThaiTai = TrangThaiTai.chuaTai;
     loiTai = null;
+    _nguoiDaTai = null;
     _changed();
+  }
+
+  static Future<void> taiDuLieu({bool ep = false, bool imLang = false}) async {
+    if (trangThaiTai == TrangThaiTai.dangTai) return;
+    final nguoi = ApiService.accountId;
+    if (!ep && trangThaiTai == TrangThaiTai.xong && _nguoiDaTai == nguoi) return;
+    if (!imLang) {
+      trangThaiTai = TrangThaiTai.dangTai;
+      loiTai = null;
+      _changed();
+    }
     try {
       final j = Map<String, dynamic>.from(
-        await ApiService.get('/api/content/$monId?schoolId=$_schoolId') as Map,
+        await ApiService.get('/api/content/mine') as Map,
       );
-      final gvJson =
-          await ApiService.get(
-                '/api/content/$monId/teachers?schoolId=$_schoolId',
-              )
-              as List;
+      final gvJson = await ApiService.get('/api/content/mine/teachers') as List;
+      final tbJson = await ApiService.get('/api/notifications') as List;
 
       final cauMoi = [
         for (final q in (j['questions'] as List))
@@ -298,25 +318,24 @@ class QuanLyStore {
       var n = 0;
       final thuTuMap = <String, int>{};
       for (final d in deMoi) {
+        if (d.scope != 'SYSTEM') continue; 
         for (final qid in d.questionIds) {
           theoId[qid]?.deNguon ??= d.name;
           thuTuMap.putIfAbsent(qid, () => n++);
         }
       }
       for (final q in cauMoi) {
-        q.thuTu = thuTuMap[q.id] ?? n++;
+        q.thuTu = q.scope == 'SYSTEM'
+            ? (thuTuMap[q.id] ?? n++)
+            : -(q.createdDate.millisecondsSinceEpoch ~/ 1000);
       }
 
-      if (_monDaTai != monId) {
-        _cauHoi.clear();
-        _deThi.clear();
-        _thongBao.clear();
-      } else {
-        _cauHoi.removeWhere((q) => q.tuApi);
-        _deThi.removeWhere((d) => d.tuApi);
-      }
-      _cauHoi.addAll(cauMoi);
-      _deThi.addAll(deMoi);
+      _cauHoi
+        ..clear()
+        ..addAll(cauMoi);
+      _deThi
+        ..clear()
+        ..addAll(deMoi);
       chuyenDe = [for (final t in (j['topics'] as List)) '$t'];
       giaoVien = [
         for (final t in gvJson)
@@ -324,32 +343,43 @@ class QuanLyStore {
             '${t['id']}',
             '${t['name']}',
             '${t['email']}',
-            _truong,
-            _schoolId,
+            ApiService.schoolName ?? '',
+            ApiService.schoolId ?? '',
             monId,
-            tenMon[monId]!,
+            ApiService.subjectName ?? '',
             'GV',
           ),
       ];
-      _monDaTai = monId;
+      _thongBao
+        ..clear()
+        ..addAll([
+          for (final t in tbJson)
+            () {
+              final m = Map<String, dynamic>.from(t as Map);
+              return ThongBaoQL(
+                id: '${m['notificationId']}',
+                toId: nguoi ?? '',
+                title: '${m['title'] ?? ''}',
+                content: '${m['content'] ?? ''}',
+                type: '${m['notificationType'] ?? 'OTHER'}',
+                time: parseUtc(m['receivedDate'] ?? m['sentDate']),
+                isRead: m['isRead'] == true,
+              );
+            }(),
+        ]);
+      _nguoiDaTai = nguoi;
       trangThaiTai = TrangThaiTai.xong;
     } catch (e) {
-      loiTai = e.toString().replaceFirst('Exception: ', '');
-      trangThaiTai = TrangThaiTai.loi;
+      if (!imLang) {
+        loiTai = e.toString().replaceFirst('Exception: ', '');
+        trangThaiTai = TrangThaiTai.loi;
+      }
     }
     _changed();
   }
 
-  static void doiMon(String id) {
-    if (id == monId) return;
-    monId = id;
-    trangThaiTai = TrangThaiTai.chuaTai;
-    taiDuLieu();
-  }
-
-  /// Giáo viên của môn (gồm cả tài khoản demo nếu chưa có trong danh sách API)
-  static List<NguoiDung> get dsGiaoVien =>
-      giaoVien.any((g) => g.id == gv.id) ? giaoVien : [gv, ...giaoVien];
+  /// Giáo viên của môn (cùng trường, cùng môn)
+  static List<NguoiDung> get dsGiaoVien => giaoVien;
 
   static bool get coMucDo => _cauHoi.any((q) => q.difficulty != null);
   static bool get coNhieuChuyenDe =>
@@ -445,8 +475,16 @@ class QuanLyStore {
     return null;
   }
 
-  /// Tạo mới (id == null) hoặc sửa. guiDuyet=true -> Chờ duyệt, false -> Nháp.
-  static CauHoi luuCauHoi(
+  static Future<void> _ghi(Future<dynamic> Function() f) async {
+    try {
+      await f();
+    } on ApiException catch (e) {
+      throw LoiNghiepVu(e.message);
+    }
+    await taiDuLieu(ep: true, imLang: true); 
+  }
+
+  static Future<void> luuCauHoi(
     NguoiDung me, {
     String? id,
     required String content,
@@ -456,7 +494,7 @@ class QuanLyStore {
     required List<DapAn> answers,
     required bool guiDuyet,
     bool tuLuan = false,
-  }) {
+  }) async {
     final loi = _kiemTraCauHoi(content, topic, answers, tuLuan);
     if (loi != null) throw LoiNghiepVu(loi);
     final dapAn = tuLuan
@@ -471,115 +509,89 @@ class QuanLyStore {
             ),
           ]
         : answers.where((a) => a.content.trim().isNotEmpty).toList();
-    CauHoi q;
+    final body = <String, dynamic>{
+      'content': content.trim(),
+      'difficulty': difficulty,
+      'topicName': topic,
+      'explanation': explanation,
+      'isEssay': tuLuan,
+      'submit': guiDuyet,
+      'answers': [
+        for (final a in dapAn)
+          {'letter': a.letter, 'content': a.content, 'isCorrect': a.isCorrect},
+      ],
+    };
     if (id == null) {
-      q = CauHoi(
-        id: _newId('CH'),
-        content: content.trim(),
-        difficulty: difficulty,
-        topicName: topic,
-        explanation: explanation,
-        answers: dapAn,
-        authorId: me.id,
-        authorName: me.ten,
-      );
-      q.thuTu = -(++_seq);
-      _cauHoi.add(q);
+      await _ghi(() => ApiService.post('/api/content/questions', body));
     } else {
-      q = layCauHoi(id)!;
-      if (q.authorId != me.id)
+      final q = layCauHoi(id);
+      if (q == null || q.authorId != me.id) {
         throw LoiNghiepVu('Bạn không sửa được câu hỏi của người khác.');
-      if (q.status != TT.nhap && q.status != TT.tuChoi)
+      }
+      if (q.status != TT.nhap && q.status != TT.tuChoi) {
         throw LoiNghiepVu(
           'Chỉ sửa được câu hỏi ở trạng thái Nháp hoặc Từ chối.',
         );
-      q
-        ..content = content.trim()
-        ..difficulty = difficulty
-        ..topicName = topic
-        ..explanation = explanation
-        ..answers = dapAn;
+      }
+      await _ghi(() => ApiService.put('/api/content/questions/$id', body));
     }
-    q.status = guiDuyet ? TT.choDuyet : TT.nhap;
-    q.rejectReason = null;
-    if (guiDuyet)
-      _baoTBM(
-        '${me.ten} gửi câu hỏi mới',
-        '"${_ngan(q.content)}" đang chờ kiểm duyệt.',
-      );
-    _changed();
-    return q;
   }
 
-  static void guiDuyetCauHoi(NguoiDung me, String id) {
+  static Future<void> guiDuyetCauHoi(NguoiDung me, String id) async {
     final q = layCauHoi(id);
-    if (q == null || q.authorId != me.id)
+    if (q == null || q.authorId != me.id) {
       throw LoiNghiepVu('Không tìm thấy câu hỏi của bạn.');
-    if (q.status != TT.nhap && q.status != TT.tuChoi)
+    }
+    if (q.status != TT.nhap && q.status != TT.tuChoi) {
       throw LoiNghiepVu('Câu hỏi không ở trạng thái có thể gửi duyệt.');
-    q.status = TT.choDuyet;
-    q.rejectReason = null;
-    _baoTBM(
-      '${me.ten} gửi câu hỏi mới',
-      '"${_ngan(q.content)}" đang chờ kiểm duyệt.',
-    );
-    _changed();
+    }
+    await _ghi(() => ApiService.post('/api/content/questions/$id/submit', {}));
   }
 
-  static void xoaCauHoi(NguoiDung me, String id) {
+  static Future<void> xoaCauHoi(NguoiDung me, String id) async {
     final q = layCauHoi(id);
-    if (q == null || q.authorId != me.id)
+    if (q == null || q.authorId != me.id) {
       throw LoiNghiepVu('Không tìm thấy câu hỏi của bạn.');
-    if (_deThi.any((d) => d.questionIds.contains(id)))
+    }
+    if (_deThi.any((d) => d.questionIds.contains(id))) {
       throw LoiNghiepVu('Câu hỏi đang nằm trong đề thi, không thể xoá.');
-    _cauHoi.remove(q);
-    _changed();
+    }
+    await _ghi(() => ApiService.delete('/api/content/questions/$id'));
   }
 
-  //Trưởng bộ môn
-  static void duyetCauHoi(String id) {
+  static Future<void> duyetCauHoi(String id) async {
     final q = layCauHoi(id);
-    if (q == null || q.status != TT.choDuyet)
+    if (q == null || q.status != TT.choDuyet) {
       throw LoiNghiepVu('Câu hỏi không ở trạng thái chờ duyệt.');
-    q.status = TT.daDuyet;
-    q.rejectReason = null;
-    _baoGV(
-      q.authorId,
-      'Câu hỏi được duyệt',
-      '"${_ngan(q.content)}" đã được duyệt.',
-      'UPDATE',
-    );
-    _changed();
+    }
+    await _ghi(() => ApiService.post('/api/content/questions/$id/approve', {}));
   }
 
-  static void tuChoiCauHoi(String id, String lyDo) {
+  static Future<void> tuChoiCauHoi(String id, String lyDo) async {
     if (lyDo.trim().isEmpty) throw LoiNghiepVu('Cần nhập lý do từ chối.');
     final q = layCauHoi(id);
-    if (q == null || q.status != TT.choDuyet)
+    if (q == null || q.status != TT.choDuyet) {
       throw LoiNghiepVu('Câu hỏi không ở trạng thái chờ duyệt.');
-    q.status = TT.tuChoi;
-    q.rejectReason = lyDo.trim();
-    _baoGV(
-      q.authorId,
-      'Câu hỏi bị từ chối',
-      '"${_ngan(q.content)}" - ${q.rejectReason}',
-      'CORRECTION',
+    }
+    await _ghi(
+      () => ApiService.post('/api/content/questions/$id/reject', {
+        'reason': lyDo.trim(),
+      }),
     );
-    _changed();
   }
 
-  static void goCauHoi(String id) {
+  static Future<void> goCauHoi(String id) async {
     final q = layCauHoi(id);
     if (q == null) throw LoiNghiepVu('Không tìm thấy câu hỏi.');
-    if (q.scope != 'SCHOOL')
+    if (q.scope != 'SCHOOL') {
       throw LoiNghiepVu('Câu hỏi hệ thống do Admin quản lý, không gỡ được.');
+    }
     if (_deThi.any(
       (d) => d.status == TT.daDuyet && d.questionIds.contains(id),
     )) {
       throw LoiNghiepVu('Câu hỏi đang nằm trong đề đã duyệt, không thể gỡ.');
     }
-    q.status = TT.daGo;
-    _changed();
+    await _ghi(() => ApiService.post('/api/content/questions/$id/hide', {}));
   }
 
   static List<CauHoi> nganHangBoMon({
@@ -602,7 +614,6 @@ class QuanLyStore {
       ..sort((a, b) => a.thuTu.compareTo(b.thuTu));
   }
 
-  //ĐỀ THI
   static DeThi? layDe(String id) {
     for (final d in _deThi) {
       if (d.id == id) return d;
@@ -614,11 +625,9 @@ class QuanLyStore {
       _deThi.where((d) => d.authorId == me.id && d.status == status).toList()
         ..sort((a, b) => b.createdDate.compareTo(a.createdDate));
 
-  /// Đề hệ thống + đề đã duyệt của trường (tham khảo).
   static List<DeThi> thuVienDe() =>
       _deThi.where((d) => d.status == TT.daDuyet).toList();
 
-  /// Đề theo trạng thái (Trưởng bộ môn).
   static List<DeThi> deTheoTrangThai(String status) =>
       _deThi.where((d) => d.scope == 'SCHOOL' && d.status == status).toList()
         ..sort((a, b) => b.createdDate.compareTo(a.createdDate));
@@ -631,7 +640,7 @@ class QuanLyStore {
       if (layCauHoi(id) != null) layCauHoi(id)!,
   ];
 
-  static DeThi luuDe(
+  static Future<void> luuDe(
     NguoiDung me, {
     String? id,
     required String name,
@@ -640,98 +649,82 @@ class QuanLyStore {
     required String examType,
     required List<String> questionIds,
     required bool guiDuyet,
-  }) {
+  }) async {
     if (name.trim().isEmpty) throw LoiNghiepVu('Tên đề không được để trống.');
     if (duration <= 0) throw LoiNghiepVu('Thời gian làm bài không hợp lệ.');
     if (questionIds.isEmpty) throw LoiNghiepVu('Đề cần ít nhất 1 câu hỏi.');
     for (final qid in questionIds) {
       final q = layCauHoi(qid);
-      if (q == null || q.status != TT.daDuyet)
+      if (q == null || q.status != TT.daDuyet) {
         throw LoiNghiepVu('Chỉ được đưa câu hỏi đã duyệt vào đề.');
+      }
     }
-    DeThi d;
+    final body = <String, dynamic>{
+      'name': name.trim(),
+      'description': description,
+      'duration': duration,
+      'examType': examType,
+      'submit': guiDuyet,
+      'questionIds': List<String>.of(questionIds),
+    };
     if (id == null) {
-      d = DeThi(
-        id: _newId('DE'),
-        name: name.trim(),
-        description: description,
-        duration: duration,
-        examType: examType,
-        questionIds: List.of(questionIds),
-        authorId: me.id,
-        authorName: me.ten,
-      );
-      _deThi.add(d);
+      await _ghi(() => ApiService.post('/api/content/exams', body));
     } else {
-      d = layDe(id)!;
-      if (d.authorId != me.id)
+      final d = layDe(id);
+      if (d == null || d.authorId != me.id) {
         throw LoiNghiepVu('Bạn không sửa được đề của người khác.');
-      if (d.status != TT.nhap && d.status != TT.tuChoi)
+      }
+      if (d.status != TT.nhap && d.status != TT.tuChoi) {
         throw LoiNghiepVu('Chỉ sửa được đề ở trạng thái Nháp hoặc Từ chối.');
-      d
-        ..name = name.trim()
-        ..description = description
-        ..duration = duration
-        ..examType = examType
-        ..questionIds = List.of(questionIds);
+      }
+      await _ghi(() => ApiService.put('/api/content/exams/$id', body));
     }
-    d.status = guiDuyet ? TT.choDuyet : TT.nhap;
-    d.rejectReason = null;
-    if (guiDuyet)
-      _baoTBM('${me.ten} gửi đề ${d.name}', 'Đề thi đang chờ duyệt.');
-    _changed();
-    return d;
   }
 
-  static void guiDuyetDe(NguoiDung me, String id) {
+  static Future<void> guiDuyetDe(NguoiDung me, String id) async {
     final d = layDe(id);
-    if (d == null || d.authorId != me.id)
+    if (d == null || d.authorId != me.id) {
       throw LoiNghiepVu('Không tìm thấy đề của bạn.');
-    if (d.status != TT.nhap && d.status != TT.tuChoi)
+    }
+    if (d.status != TT.nhap && d.status != TT.tuChoi) {
       throw LoiNghiepVu('Đề không ở trạng thái có thể gửi duyệt.');
-    d.status = TT.choDuyet;
-    d.rejectReason = null;
-    _baoTBM('${me.ten} gửi đề ${d.name}', 'Đề thi đang chờ duyệt.');
-    _changed();
+    }
+    await _ghi(() => ApiService.post('/api/content/exams/$id/submit', {}));
   }
 
-  static void xoaDe(NguoiDung me, String id) {
+  static Future<void> xoaDe(NguoiDung me, String id) async {
     final d = layDe(id);
-    if (d == null || d.authorId != me.id)
+    if (d == null || d.authorId != me.id) {
       throw LoiNghiepVu('Không tìm thấy đề của bạn.');
-    _deThi.remove(d);
-    _changed();
+    }
+    await _ghi(() => ApiService.delete('/api/content/exams/$id'));
   }
 
-  static void duyetDe(String id) {
+  static Future<void> duyetDe(String id) async {
     final d = layDe(id);
-    if (d == null || d.status != TT.choDuyet)
+    if (d == null || d.status != TT.choDuyet) {
       throw LoiNghiepVu('Đề không ở trạng thái chờ duyệt.');
+    }
     final chuaDuyet = cauHoiCuaDe(
       d,
     ).where((q) => q.status != TT.daDuyet).length;
-    if (chuaDuyet > 0)
+    if (chuaDuyet > 0) {
       throw LoiNghiepVu('Đề còn $chuaDuyet câu hỏi chưa được duyệt.');
-    d.status = TT.daDuyet;
-    d.rejectReason = null;
-    _baoGV(d.authorId, 'Đề được duyệt', '${d.name} đã được duyệt.', 'UPDATE');
-    _changed();
+    }
+    await _ghi(() => ApiService.post('/api/content/exams/$id/approve', {}));
   }
 
-  static void tuChoiDe(String id, String lyDo) {
+  static Future<void> tuChoiDe(String id, String lyDo) async {
     if (lyDo.trim().isEmpty) throw LoiNghiepVu('Cần nhập lý do từ chối.');
     final d = layDe(id);
-    if (d == null || d.status != TT.choDuyet)
+    if (d == null || d.status != TT.choDuyet) {
       throw LoiNghiepVu('Đề không ở trạng thái chờ duyệt.');
-    d.status = TT.tuChoi;
-    d.rejectReason = lyDo.trim();
-    _baoGV(
-      d.authorId,
-      'Đề bị từ chối',
-      '${d.name} - ${d.rejectReason}',
-      'CORRECTION',
+    }
+    await _ghi(
+      () => ApiService.post('/api/content/exams/$id/reject', {
+        'reason': lyDo.trim(),
+      }),
     );
-    _changed();
   }
 
   //Chọn tự động
@@ -744,7 +737,6 @@ class QuanLyStore {
     return m;
   }
 
-  /// Trả về (danh sách câu chọn, thiếu bao nhiêu theo mục). byDifficulty == null -> lấy ngẫu nhiên `total` câu.
   static (List<CauHoi>, Map<String, int>) tuDongChon({
     int total = 10,
     Map<String, int>? byDifficulty,
@@ -767,7 +759,6 @@ class QuanLyStore {
     return (chon, thieu);
   }
 
-  //THỐNG KÊ
   static List<({NguoiDung gv, int soCau, int? tyLeDuyet})> thongKeGiaoVien({
     String? tuKhoa,
   }) {
@@ -828,7 +819,7 @@ class QuanLyStore {
       )
       .length;
 
-  //THÔNG BÁO
+  //THÔNG BÁO (lưu trong bảng NOTIFICATION / USER_NOTIFICATION, do API tạo khi duyệt/từ chối/gửi duyệt)
   static List<ThongBaoQL> thongBao(String toId) =>
       _thongBao.where((t) => t.toId == toId).toList()
         ..sort((a, b) => b.time.compareTo(a.time));
@@ -836,37 +827,24 @@ class QuanLyStore {
   static int chuaDoc(String toId) =>
       _thongBao.where((t) => t.toId == toId && !t.isRead).length;
 
-  static void danhDauDaDoc(String id) {
+  static Future<void> danhDauDaDoc(String id) async {
     for (final t in _thongBao) {
       if (t.id == id) t.isRead = true;
     }
     _changed();
+    try {
+      await ApiService.post('/api/notifications/$id/read', {});
+    } catch (_) {
+    }
   }
 
-  static void docTatCa(String toId) {
+  static Future<void> docTatCa(String toId) async {
     for (final t in _thongBao.where((t) => t.toId == toId)) {
       t.isRead = true;
     }
     _changed();
-  }
-
-  static void _baoTBM(String title, String content) => _thongBao.add(
-    ThongBaoQL(id: _newId('TB'), toId: tbm.id, title: title, content: content),
-  );
-
-  static void _baoGV(String toId, String title, String content, String type) =>
-      _thongBao.add(
-        ThongBaoQL(
-          id: _newId('TB'),
-          toId: toId,
-          title: title,
-          content: content,
-          type: type,
-        ),
-      );
-
-  static String _ngan(String s) {
-    final t = s.replaceAll('\n', ' ');
-    return t.length <= 60 ? t : '${t.substring(0, 60)}...';
+    try {
+      await ApiService.post('/api/notifications/read-all', {});
+    } catch (_) {}
   }
 }

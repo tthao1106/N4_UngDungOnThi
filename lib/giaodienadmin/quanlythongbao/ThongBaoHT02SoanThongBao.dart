@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/api/api_service.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT03ChonTruongNhan.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/thongbao_draft.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/thongbao_widgets.dart';
@@ -20,6 +21,7 @@ class ThongBaoHT02SoanThongBaoState extends State<ThongBaoHT02SoanThongBao> {
 
   final _titleCtl = TextEditingController(text: ThongBaoDraft.title);
   final _contentCtl = TextEditingController(text: ThongBaoDraft.content);
+  bool _savingDraft = false;
 
   @override
   void dispose() {
@@ -192,10 +194,54 @@ class ThongBaoHT02SoanThongBaoState extends State<ThongBaoHT02SoanThongBao> {
     _openSchoolSelection();
   }
 
+  Future<void> _saveDraft() async {
+    if (ThongBaoDraft.title.trim().isEmpty ||
+        ThongBaoDraft.content.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Vui lòng nhập tiêu đề và nội dung')),
+      );
+      return;
+    }
+
+    setState(() => _savingDraft = true);
+    try {
+      final body = {
+        'title': ThongBaoDraft.title.trim(),
+        'content': ThongBaoDraft.content.trim(),
+        'notificationType': 'OTHER',
+        'schoolIds': ThongBaoDraft.schoolIds,
+        'roleNames': ThongBaoDraft.recipientRoleNames,
+        'isDraft': true,
+      };
+      final editingId = ThongBaoDraft.editingId;
+      if (editingId == null) {
+        await ApiService.post('/api/Admin/notifications/drafts', body);
+      } else {
+        await ApiService.put(
+          '/api/Admin/notifications/${Uri.encodeComponent(editingId)}',
+          body,
+        );
+      }
+
+      if (!mounted) return;
+      ThongBaoDraft.resetForm();
+      Navigator.pop(context);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Không thể lưu nháp: $error')));
+    } finally {
+      if (mounted) setState(() => _savingDraft = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ThongBaoPage(
-      title: 'Soạn thông báo',
+      title: ThongBaoDraft.editingId == null
+          ? 'Soạn thông báo'
+          : 'Chỉnh sửa thông báo',
       child: Padding(
         padding: const EdgeInsets.fromLTRB(15, 0, 15, 48),
         child: Column(
@@ -283,7 +329,23 @@ class ThongBaoHT02SoanThongBaoState extends State<ThongBaoHT02SoanThongBao> {
                 ),
               ),
             ),
-            ThongBaoButton(text: 'Xem lại và gửi', onTap: _review),
+            ThongBaoButton(
+              text: ThongBaoDraft.editingId == null
+                  ? 'Xem lại và gửi'
+                  : 'Xem lại và cập nhật',
+              onTap: _review,
+            ),
+            if (ThongBaoDraft.editingId == null || ThongBaoDraft.editingDraft)
+              ThongBaoButton(
+                text: _savingDraft
+                    ? 'Đang lưu...'
+                    : ThongBaoDraft.editingId == null
+                    ? 'Lưu nháp'
+                    : 'Cập nhật nháp',
+                outlined: true,
+                margin: const EdgeInsets.only(top: 10),
+                onTap: _savingDraft ? null : _saveDraft,
+              ),
           ],
         ),
       ),

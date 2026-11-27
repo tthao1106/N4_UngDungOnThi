@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/api/api_service.dart';
 import 'package:ungdungonthi/giaodienhocsinh/StudentNavigation.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
 import 'package:ungdungonthi/services/auth_service.dart';
+import 'package:ungdungonthi/shared/profile_avatar.dart';
 
 import 'CaiDat.dart';
 import 'ChinhSuaThongTinCaNhan.dart';
@@ -150,7 +152,12 @@ class CaNhanState extends State<CaNhan> {
                       MaterialPageRoute(
                         builder: (_) => DangXuat(
                           onLogout: () async {
-                            await AuthService.logout();
+                            final warning = await AuthService.logout();
+                            ApiService.token = null;
+                            ApiService.fullName = null;
+                            ApiService.email = null;
+                            ApiService.roleName = null;
+                            return warning;
                           },
                         ),
                       ),
@@ -211,6 +218,7 @@ class CaNhanState extends State<CaNhan> {
       child: ValueListenableBuilder<Map<String, String>>(
         valueListenable: StudentProfile.data,
         builder: (context, profile, _) {
+          final avatarUrl = resolveProfileAvatarUrl(profile['avatar']);
           return Column(
             children: [
               Row(
@@ -227,12 +235,25 @@ class CaNhanState extends State<CaNhan> {
                       borderRadius: BorderRadius.circular(38),
                     ),
                     child: ClipOval(
-                      child: Image.network(
-                        '${imageBase}g3lms3yc_expires_30_days.png',
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) =>
-                            const Icon(Icons.person, size: 44, color: pink),
-                      ),
+                      child: avatarUrl == null
+                          ? Image.network(
+                              '${imageBase}g3lms3yc_expires_30_days.png',
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => const Icon(
+                                Icons.person,
+                                size: 44,
+                                color: pink,
+                              ),
+                            )
+                          : Image.network(
+                              avatarUrl,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => const Icon(
+                                Icons.person,
+                                size: 44,
+                                color: pink,
+                              ),
+                            ),
                     ),
                   ),
 

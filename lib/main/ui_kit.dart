@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
-import 'package:ungdungonthi/main/ApiService.dart';
+import 'package:ungdungonthi/api/api_service.dart';
 import 'package:ungdungonthi/main/QuanLyData.dart';
 
 // Bộ widget dùng chung cho giao diện Giáo viên + Trưởng bộ môn.
@@ -372,7 +372,7 @@ class NetImage extends StatelessWidget {
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10), border: Border.all(color: kBorder)),
         child: Image.network(
-          ApiService.anh(path),
+          ApiService.resolveUri(path).toString(),
           height: 200,
           fit: BoxFit.contain,
           loadingBuilder: (c, child, p) => p == null ? child : const SizedBox(height: 200, child: Center(child: CircularProgressIndicator())),

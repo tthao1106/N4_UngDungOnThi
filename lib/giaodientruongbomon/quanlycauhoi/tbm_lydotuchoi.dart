@@ -21,14 +21,15 @@ class _TbmNhPLDoTChIState extends State<TbmNhPLDoTChI> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     final text = [if (_reason != null) _reason!, if (_detail.text.trim().isNotEmpty) _detail.text.trim()].join(': ');
     if (text.isEmpty) return toast(context, 'Chọn hoặc nhập lý do từ chối.', error: true);
     try {
-      QuanLyStore.tuChoiCauHoi(widget.questionId, text);
+      await QuanLyStore.tuChoiCauHoi(widget.questionId, text);
+      if (!mounted) return;
       Navigator.pop(context, true);
     } on LoiNghiepVu catch (e) {
-      toast(context, e.message, error: true);
+      if (mounted) toast(context, e.message, error: true);
     }
   }
 

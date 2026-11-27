@@ -7,8 +7,8 @@ class ApiService {
   static String get baseUrl {
     const override = String.fromEnvironment('API_BASE_URL');
     if (override.isNotEmpty) return override;
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) return 'https://bjn18zg9-5270.asse.devtunnels.ms';
-    return 'https://bjn18zg9-5270.asse.devtunnels.ms';
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) return 'https://9pvnn53h-5270.asse.devtunnels.ms';
+    return 'https://9pvnn53h-5270.asse.devtunnels.ms';
   }
 
   static Future<dynamic> get(String path) async {
@@ -25,6 +25,5 @@ class ApiService {
     }
   }
 
-  /// Đường dẫn ảnh API trả về (vd /dataset/Mathematics/Math_1/image001.png) -> URL đầy đủ
   static String anh(String path) => path.startsWith('http') ? path : '$baseUrl$path';
 }
