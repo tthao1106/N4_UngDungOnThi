@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/api/api_service.dart';
 
 class TBColors {
   static const bg = Color(0xFFF7F9FC);
@@ -14,7 +14,7 @@ class TBColors {
 }
 
 class TBItem {
-  final int id;
+  final String id;
   final String type;
   final String title;
   final String message;
@@ -37,12 +37,43 @@ class TBItem {
     this.important = false,
     this.read = false,
   });
+
+  factory TBItem.fromApiJson(Map<String, dynamic> json) {
+    final id = json['notificationId'];
+    if (id == null) {
+      throw const FormatException('Thông báo thiếu mã định danh.');
+    }
+
+    final rawDate = json['receivedDate'] ?? json['sentDate'];
+    final date = rawDate is String
+        ? DateTime.tryParse(rawDate)?.toLocal()
+        : null;
+    String twoDigits(int value) => value.toString().padLeft(2, '0');
+    final content = (json['content'] ?? '').toString();
+
+    return TBItem(
+      id: id.toString(),
+      type: 'Thông báo hệ thống',
+      title: (json['title'] ?? '').toString(),
+      message: content,
+      detail: content,
+      time: date == null
+          ? ''
+          : '${twoDigits(date.hour)}:${twoDigits(date.minute)}',
+      date: date == null
+          ? ''
+          : '${twoDigits(date.day)}/${twoDigits(date.month)}/${date.year}',
+      read: json['isRead'] == true,
+    );
+  }
 }
 
 class TBStore {
   static final ValueNotifier<int> revision = ValueNotifier(0);
 
   static bool enabled = true;
+  static bool loading = false;
+  static String? error;
 
   static final Map<String, bool> categories = {
     'Nhắc lịch học': true,
@@ -53,100 +84,89 @@ class TBStore {
     'Tập trung học': true,
   };
 
-  static final List<TBItem> items = [
-    TBItem(
-      id: 1,
-      type: 'Nhắc lịch học',
-      title: 'Sắp đến giờ học Toán',
-      message: 'Bạn có lịch học Toán sau 30 phút.',
-      time: '10:00',
-      date: '24/10/2026',
-      subject: 'Toán',
-      detail: 'Thời gian: 10:30 - 12:00\n'
-          'Nội dung: Ôn tập đạo hàm và làm bài tập.',
-      important: true,
-    ),
-    TBItem(
-      id: 2,
-      type: 'Bài tập mới',
-      title: 'Bài tập Hàm số',
-      message:
-          'Giáo viên đã đăng bài tập “Hàm số” cho môn Toán.',
-      time: '08:30',
-      date: '24/10/2026',
-      subject: 'Toán',
-      detail: 'Hãy vào mục Ôn tập để xem nội dung bài tập mới.',
-    ),
-    TBItem(
-      id: 3,
-      type: 'Kết quả làm bài',
-      title: 'Kết quả bài kiểm tra',
-      message:
-          'Bạn đã hoàn thành bài kiểm tra Tiếng Anh. '
-          'Điểm: 8.5/10.',
-      time: '07:15',
-      date: '24/10/2026',
-      subject: 'Tiếng Anh',
-      detail: 'Tiếp tục luyện tập để cải thiện kết quả.',
-      read: true,
-    ),
-    TBItem(
-      id: 4,
-      type: 'Nhắc ôn tập',
-      title: 'Ôn lại câu trả lời sai',
-      message: 'Bạn có một số câu hỏi cần ôn tập lại.',
-      time: '19:00',
-      date: '23/10/2026',
-      subject: 'Toán',
-      detail: 'Xem lại lời giải và ghi chú các câu đã làm sai.',
-      important: true,
-    ),
-    TBItem(
-      id: 5,
-      type: 'Tài liệu mới',
-      title: 'Tài liệu ôn tập mới',
-      message: 'Có tài liệu mới trong thư viện ôn tập.',
-      time: '15:20',
-      date: '23/10/2026',
-      detail: 'Mở mục Tài liệu ghi chú để xem tài liệu mới.',
-      read: true,
-    ),
-    TBItem(
-      id: 6,
-      type: 'Tập trung học',
-      title: 'Duy trì thói quen học tập',
-      message:
-          'Đừng quên hoàn thành phiên tập trung hôm nay nhé!',
-      time: '09:00',
-      date: '22/10/2026',
-      detail:
-          'Bạn có thể tạo phiên tập trung 25 phút để bắt đầu.',
-    ),
-  ];
+  static final List<TBItem> items = [];
 
   static void notify() {
     revision.value++;
   }
 
-  static void markRead(TBItem item) {
-    item.read = true;
+  static Future<void> refresh() async {
+    loading = true;
+    error = null;
     notify();
+    try {
+      final response = await ApiService.get('/api/Notifications');
+      if (response is! List) {
+        throw const FormatException('Danh sách thông báo trả về không hợp lệ.');
+      }
+      final loadedItems = response.map((value) {
+        if (value is! Map) {
+          throw const FormatException('Dữ liệu thông báo không hợp lệ.');
+        }
+        return TBItem.fromApiJson(Map<String, dynamic>.from(value));
+      }).toList();
+      items
+        ..clear()
+        ..addAll(loadedItems);
+    } catch (exception) {
+      error = '$exception';
+    } finally {
+      loading = false;
+      notify();
+    }
   }
 
-  static void markAllRead() {
+  static Future<void> markRead(TBItem item) async {
+    if (item.read) return;
+    item.read = true;
+    notify();
+    try {
+      await ApiService.post(
+        '/api/Notifications/${Uri.encodeComponent(item.id)}/read',
+        const {},
+      );
+    } catch (_) {
+      item.read = false;
+      notify();
+      rethrow;
+    }
+  }
+
+  static Future<void> markAllRead() async {
+    final unreadItems = items.where((item) => !item.read).toList();
+    if (unreadItems.isEmpty) return;
     for (final item in items) {
       item.read = true;
     }
     notify();
+    try {
+      await ApiService.post('/api/Notifications/read-all', const {});
+    } catch (_) {
+      for (final item in unreadItems) {
+        item.read = false;
+      }
+      notify();
+      rethrow;
+    }
   }
 
-  static void delete(TBItem item) {
+  static Future<void> delete(TBItem item) async {
+    final index = items.indexOf(item);
+    if (index < 0) return;
     items.remove(item);
     notify();
+    try {
+      await ApiService.delete(
+        '/api/Notifications/${Uri.encodeComponent(item.id)}',
+      );
+    } catch (_) {
+      items.insert(index, item);
+      notify();
+      rethrow;
+    }
   }
 
-  static int get unread =>
-      items.where((item) => !item.read).length;
+  static int get unread => items.where((item) => !item.read).length;
 
   static bool visible(TBItem item) {
     return enabled && (categories[item.type] ?? true);

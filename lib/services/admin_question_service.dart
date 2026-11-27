@@ -7,7 +7,7 @@ import 'package:ungdungonthi/models/admin/question_model.dart';
 
 class AdminQuestionService {
   // Dùng cùng địa chỉ backend với AuthService
-  static const String baseUrl = 'https://bjn18zg9-5270.asse.devtunnels.ms';
+  static const String baseUrl = 'https://9pvnn53h-5270.asse.devtunnels.ms';
 
   static const FlutterSecureStorage _storage = FlutterSecureStorage();
 

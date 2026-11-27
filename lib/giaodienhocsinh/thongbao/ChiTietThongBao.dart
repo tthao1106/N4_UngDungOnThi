@@ -1,3 +1,4 @@
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
@@ -7,31 +8,27 @@ import 'ThongBaoData.dart';
 class ChiTietThongBao extends StatefulWidget {
   final TBItem? item;
 
-  const ChiTietThongBao({
-    super.key,
-    this.item,
-  });
+  const ChiTietThongBao({super.key, this.item});
 
   @override
-  ChiTietThongBaoState createState() =>
-      ChiTietThongBaoState();
+  ChiTietThongBaoState createState() => ChiTietThongBaoState();
 }
 
-class ChiTietThongBaoState
-    extends State<ChiTietThongBao> {
+class ChiTietThongBaoState extends State<ChiTietThongBao> {
   TBItem get item =>
       widget.item ??
       TBStore.items.firstWhere(
-        (e) => e.id == 1,
+        (e) => e.id == '1',
         orElse: () => TBItem(
-          id: -1,
+          id: '-1',
           type: 'Nhắc lịch học',
           title: 'Nhắc lịch học',
           message: 'Bạn có lịch học Toán sau 30 phút.',
           time: '10:00',
           date: '24/10/2026',
           subject: 'Toán',
-          detail: 'Thời gian: 10:30 - 12:00\n'
+          detail:
+              'Thời gian: 10:30 - 12:00\n'
               'Nội dung: Ôn tập đạo hàm và làm bài tập.',
         ),
       );
@@ -43,19 +40,29 @@ class ChiTietThongBaoState
     if (widget.item != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
-          TBStore.markRead(widget.item!);
+          unawaited(_markRead(widget.item!));
         }
       });
     }
   }
 
+  Future<void> _markRead(TBItem item) async {
+    try {
+      await TBStore.markRead(item);
+      if (mounted) setState(() {});
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Không thể cập nhật trạng thái đã đọc: $error'),
+          ),
+        );
+      }
+    }
+  }
+
   void _openSchedule() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const LichHoc(),
-      ),
-    );
+    Navigator.push(context, MaterialPageRoute(builder: (_) => const LichHoc()));
   }
 
   Future<void> _delete() async {
@@ -63,30 +70,31 @@ class ChiTietThongBaoState
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Xóa thông báo?'),
-        content: const Text(
-          'Thông báo này sẽ bị xóa khỏi danh sách.',
-        ),
+        content: const Text('Thông báo này sẽ bị xóa khỏi danh sách.'),
         actions: [
           TextButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, false),
+            onPressed: () => Navigator.pop(dialogContext, false),
             child: const Text('Hủy'),
           ),
           TextButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, true),
-            child: const Text(
-              'Xóa',
-              style: TextStyle(color: Colors.red),
-            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Xóa', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
     );
 
     if (yes == true && mounted) {
-      TBStore.delete(item);
-      Navigator.pop(context);
+      try {
+        await TBStore.delete(item);
+        if (mounted) Navigator.pop(context);
+      } catch (error) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Không thể xóa thông báo: $error')),
+          );
+        }
+      }
     }
   }
 
@@ -94,16 +102,14 @@ class ChiTietThongBaoState
   Widget build(BuildContext context) {
     final data = item;
 
-    return Scaffold(backgroundColor: StudentTheme.background(context, light: TBColors.bg),
+    return Scaffold(
+      backgroundColor: StudentTheme.background(context, light: TBColors.bg),
       appBar: AppBar(
         backgroundColor: StudentTheme.surface(context),
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Chi tiết thông báo',
-          style: TextStyle(
-            fontWeight: FontWeight.w800,
-            color: TBColors.ink,
-          ),
+          style: TextStyle(fontWeight: FontWeight.w800, color: TBColors.ink),
         ),
         actions: [
           IconButton(
@@ -117,18 +123,14 @@ class ChiTietThongBaoState
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          20, 16, 20, 30,
-        ),
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 30),
         children: [
           Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(
-                color: const Color(0xFFE9EEF4),
-              ),
+              border: Border.all(color: const Color(0xFFE9EEF4)),
             ),
             child: Column(
               children: [
@@ -139,11 +141,7 @@ class ChiTietThongBaoState
                     color: tbTint(data.type),
                     borderRadius: BorderRadius.circular(26),
                   ),
-                  child: Icon(
-                    tbIcon(data.type),
-                    size: 45,
-                    color: TBColors.ink,
-                  ),
+                  child: Icon(tbIcon(data.type), size: 45, color: TBColors.ink),
                 ),
                 const SizedBox(height: 18),
                 Text(
@@ -158,9 +156,7 @@ class ChiTietThongBaoState
                 const SizedBox(height: 9),
                 Text(
                   '${data.time} • ${data.date}',
-                  style: const TextStyle(
-                    color: TBColors.muted,
-                  ),
+                  style: const TextStyle(color: TBColors.muted),
                 ),
                 const SizedBox(height: 22),
                 Container(
@@ -199,33 +195,19 @@ class ChiTietThongBaoState
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(21),
-              border: Border.all(
-                color: const Color(0xFFE9EEF4),
-              ),
+              border: Border.all(color: const Color(0xFFE9EEF4)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _info(
-                  Icons.category_outlined,
-                  'Loại thông báo',
-                  data.type,
-                ),
+                _info(Icons.category_outlined, 'Loại thông báo', data.type),
                 if (data.subject.isNotEmpty) ...[
                   const Divider(height: 28),
-                  _info(
-                    Icons.menu_book_rounded,
-                    'Môn học',
-                    data.subject,
-                  ),
+                  _info(Icons.menu_book_rounded, 'Môn học', data.subject),
                 ],
                 if (data.detail.isNotEmpty) ...[
                   const Divider(height: 28),
-                  _info(
-                    Icons.info_outline_rounded,
-                    'Nội dung',
-                    data.detail,
-                  ),
+                  _info(Icons.info_outline_rounded, 'Nội dung', data.detail),
                 ],
               ],
             ),
@@ -243,14 +225,10 @@ class ChiTietThongBaoState
                     borderRadius: BorderRadius.circular(17),
                   ),
                 ),
-                icon: const Icon(
-                  Icons.calendar_month_rounded,
-                ),
+                icon: const Icon(Icons.calendar_month_rounded),
                 label: const Text(
                   'Xem lịch học',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w800),
                 ),
               ),
             ),
@@ -260,27 +238,16 @@ class ChiTietThongBaoState
           SizedBox(
             height: 53,
             child: OutlinedButton.icon(
-              onPressed: data.read
-                  ? null
-                  : () {
-                      TBStore.markRead(data);
-                      setState(() {});
-                    },
+              onPressed: data.read ? null : () => _markRead(data),
               style: OutlinedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(17),
                 ),
               ),
               icon: Icon(
-                data.read
-                    ? Icons.check_circle_rounded
-                    : Icons.done_all_rounded,
+                data.read ? Icons.check_circle_rounded : Icons.done_all_rounded,
               ),
-              label: Text(
-                data.read
-                    ? 'Đã đọc'
-                    : 'Đánh dấu đã đọc',
-              ),
+              label: Text(data.read ? 'Đã đọc' : 'Đánh dấu đã đọc'),
             ),
           ),
         ],
@@ -288,19 +255,11 @@ class ChiTietThongBaoState
     );
   }
 
-  Widget _info(
-    IconData icon,
-    String label,
-    String value,
-  ) {
+  Widget _info(IconData icon, String label, String value) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(
-          icon,
-          color: TBColors.teal,
-          size: 25,
-        ),
+        Icon(icon, color: TBColors.teal, size: 25),
         const SizedBox(width: 13),
         Expanded(
           child: Column(
@@ -308,10 +267,7 @@ class ChiTietThongBaoState
             children: [
               Text(
                 label,
-                style: const TextStyle(
-                  color: TBColors.muted,
-                  fontSize: 13,
-                ),
+                style: const TextStyle(color: TBColors.muted, fontSize: 13),
               ),
               const SizedBox(height: 6),
               Text(

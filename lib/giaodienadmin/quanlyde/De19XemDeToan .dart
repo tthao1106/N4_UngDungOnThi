@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 class De19XemDeToan  extends StatefulWidget {
 	const De19XemDeToan ({super.key});
@@ -41,7 +42,7 @@ class De19XemDeToanState extends State<De19XemDeToan > {
                                           InkWell(
                                             onTap: ()
                                             {
-                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const De01DanhSachDeThi()));
+                                              openAdminMenuItem(context, const De01DanhSachDeThi());
                                             },
 																					child: Container(
 																						margin: const EdgeInsets.only( top: 36, left: 27),

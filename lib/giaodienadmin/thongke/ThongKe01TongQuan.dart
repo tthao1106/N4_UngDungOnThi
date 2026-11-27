@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 
-import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart';
 import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe02TheoTruong.dart';
 import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe03TheoMon.dart';
 import 'package:ungdungonthi/giaodienadmin/thongke/ThongKe04TaiKhoan.dart';
@@ -345,7 +344,8 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AdminDashboardBack(
+      child: Scaffold(
       backgroundColor: _background,
       body: SafeArea(
         child: Column(
@@ -368,9 +368,7 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
                       Row(
                         children: [
                           InkWell(
-                            onTap: () => _openPage(
-                              DashboardIPhone13145(),
-                            ),
+                            onTap: () => returnToAdminDashboard(context),
                             child: const Padding(
                               padding: EdgeInsets.only(
                                 right: 15,
@@ -582,10 +580,11 @@ class ThongKe01TongQuanState extends State<ThongKe01TongQuan> {
                 ),
               ),
             ),
-           AdminBottomNavigation(currentIndex: 4),
+           AdminBottomNavigation(currentIndex: 2),
 
           ],
         ),
+      ),
       ),
     );
   }

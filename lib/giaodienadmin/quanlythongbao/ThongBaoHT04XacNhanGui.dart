@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ungdungonthi/api/api_service.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT02SoanThongBao.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/ThongBaoHT05GuiThanhCong.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlythongbao/thongbao_draft.dart';
@@ -18,20 +19,29 @@ class ThongBaoHT04XacNhanGuiState extends State<ThongBaoHT04XacNhanGui> {
   Future<void> _send() async {
     setState(() => _sending = true);
     try {
-      final res = await ApiService.post('/api/Admin/notifications', {
+      final body = {
         'title': ThongBaoDraft.title,
         'content': ThongBaoDraft.content,
         'notificationType': 'OTHER',
         'schoolIds': ThongBaoDraft.schoolIds,
         'roleNames': ThongBaoDraft.recipientRoleNames,
         'scheduledAt': ThongBaoDraft.scheduledAt?.toUtc().toIso8601String(),
-      });
+        'isDraft': false,
+      };
+      final editingId = ThongBaoDraft.editingId;
+      final res = editingId == null
+          ? await ApiService.post('/api/Admin/notifications', body)
+          : await ApiService.put(
+              '/api/Admin/notifications/${Uri.encodeComponent(editingId)}',
+              body,
+            );
       ThongBaoDraft.lastSent = Map<String, dynamic>.from(res as Map);
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const ThongBaoHT05GuiThanhCong(),
+          builder: (context) =>
+              AdminMenuBack(child: const ThongBaoHT05GuiThanhCong()),
         ),
       );
     } catch (e) {
@@ -88,8 +98,12 @@ class ThongBaoHT04XacNhanGuiState extends State<ThongBaoHT04XacNhanGui> {
                   text: _sending
                       ? 'Đang xử lý...'
                       : ThongBaoDraft.scheduledAt == null
-                      ? 'Gửi ngay'
-                      : 'Lên lịch gửi',
+                      ? ThongBaoDraft.editingId == null
+                            ? 'Gửi ngay'
+                            : 'Cập nhật và gửi ngay'
+                      : ThongBaoDraft.editingId == null
+                      ? 'Lên lịch gửi'
+                      : 'Cập nhật lịch gửi',
                   onTap: _sending ? null : _send,
                   margin: const EdgeInsets.only(
                     bottom: 12,

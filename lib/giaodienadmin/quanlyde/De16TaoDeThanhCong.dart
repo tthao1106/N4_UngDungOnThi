@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De04TaoDeBuoc1ThongTin.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De19XemDeToan%20.dart';
@@ -8,9 +9,14 @@ class De16TaoDeThanhCong extends StatefulWidget {
 	De16TaoDeThanhCongState createState() => De16TaoDeThanhCongState();
 }
 class De16TaoDeThanhCongState extends State<De16TaoDeThanhCong> {
+	void _openManagementPage(Widget page) {
+		openAdminMenuItem(context, page);
+	}
+
 	@override
 	Widget build(BuildContext context) {
-		return Scaffold(
+		return AdminMenuBack(
+			child: Scaffold(
 			body: SafeArea(
 				child: Container(
 					constraints: const BoxConstraints.expand(),
@@ -148,7 +154,7 @@ class De16TaoDeThanhCongState extends State<De16TaoDeThanhCong> {
 																					
 																					InkWell(
 																						onTap: () { 
-                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const De01DanhSachDeThi()));
+                                              _openManagementPage(const De01DanhSachDeThi());
                                             },
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
@@ -182,7 +188,7 @@ class De16TaoDeThanhCongState extends State<De16TaoDeThanhCong> {
 																					),
 																					InkWell(
 																						onTap: () { 
-                                              Navigator.push(context, MaterialPageRoute(builder: (context) => const De04TaoDeBuoc1ThongTin()));
+                                              _openManagementPage(const De04TaoDeBuoc1ThongTin());
                                              },
 																						child: IntrinsicWidth(
 																							child: IntrinsicHeight(
@@ -230,6 +236,7 @@ class De16TaoDeThanhCongState extends State<De16TaoDeThanhCong> {
 						],
 					),
 				),
+			),
 			),
 		);
 	}

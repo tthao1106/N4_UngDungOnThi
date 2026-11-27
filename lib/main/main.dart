@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhap.dart';
 import 'package:ungdungonthi/firebase_options.dart';
+import 'package:ungdungonthi/services/auth_service.dart';
+import 'package:ungdungonthi/services/push_notification_service.dart';
 
 import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/dashboard/Dashboard09CanXuLy.dart';
@@ -30,6 +32,13 @@ import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/CaiDat.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  try {
+    await PushNotificationService.instance.initialize(
+      tokenProvider: AuthService.getToken,
+    );
+  } catch (error) {
+    debugPrint('Không khởi tạo được dịch vụ thông báo đẩy: $error');
+  }
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);

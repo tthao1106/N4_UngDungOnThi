@@ -5,6 +5,7 @@ import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlytailieu/TaiLieu01DanhSachMon.dart';
 import 'package:ungdungonthi/giaodienhocsinh/thongbao/ThongBao.dart';
 import 'package:ungdungonthi/models/dashboard_summary.dart';
+import 'package:ungdungonthi/shared/profile_avatar.dart';
 import 'package:ungdungonthi/services/dashboard_service.dart';
 
 class DashboardIPhone13145 extends StatefulWidget {
@@ -26,16 +27,13 @@ class DashboardIPhone13145State extends State<DashboardIPhone13145> {
   String? errorMessage;
 
   Widget _buildAvatar() {
-    final avatar = widget.avatar;
-
-    if (avatar == null || avatar.isEmpty) {
+    final avatarUrl = resolveProfileAvatarUrl(widget.avatar);
+    if (avatarUrl == null) {
       return const CircleAvatar(
         radius: 32,
         child: Icon(Icons.person, size: 35),
       );
     }
-
-    final avatarUrl = 'https://bjn18zg9-5270.asse.devtunnels.ms$avatar';
 
     return CircleAvatar(
       radius: 32,

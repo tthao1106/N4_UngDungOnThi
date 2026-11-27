@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De01DanhSachDeThi.dart';
 import 'package:ungdungonthi/giaodienadmin/quanlyde/De15TaoDeBuoc4XemLai.dart';
 
@@ -999,7 +1000,7 @@ class De12ChonNgauNhienTheoMaTranState extends State<De12ChonNgauNhienTheoMaTran
 																					Expanded(
 																						child: InkWell(
 																							onTap: () { 
-                                                Navigator.push(context, MaterialPageRoute(builder: (context) => const De01DanhSachDeThi()));
+                                                openAdminMenuItem(context, const De01DanhSachDeThi());
                                                },
 																							child: IntrinsicHeight(
 																								child: Container(

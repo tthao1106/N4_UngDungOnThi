@@ -145,20 +145,7 @@ class CaiDatThongBaoState
                     : null,
               ),
             ),
-          ),
-
-          const SizedBox(height: 14),
-          const Text(
-            'Các lựa chọn này áp dụng cho danh sách '
-            'thông báo trong ứng dụng. Để nhận thông '
-            'báo đẩy khi ứng dụng đóng, cần tích hợp '
-            'dịch vụ thông báo và quyền của thiết bị.',
-            style: TextStyle(
-              color: TBColors.muted,
-              fontSize: 12,
-              height: 1.5,
-            ),
-          ),
+          )
         ],
       ),
     );

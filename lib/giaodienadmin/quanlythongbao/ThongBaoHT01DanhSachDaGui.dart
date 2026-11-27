@@ -16,6 +16,7 @@ class ThongBaoHT01DanhSachDaGuiState extends State<ThongBaoHT01DanhSachDaGui> {
   static const _filters = ['Tất cả', 'Đã gửi', 'Lên lịch', 'Nháp'];
   String _filter = 'Tất cả';
   late Future<List<Map<String, dynamic>>> _future;
+  final Set<String> _removedIds = {};
 
   @override
   void initState() {
@@ -33,12 +34,74 @@ class ThongBaoHT01DanhSachDaGuiState extends State<ThongBaoHT01DanhSachDaGui> {
 
   // API không có cột "trạng thái" nên suy ra từ ngày gửi.
   String _statusOf(Map<String, dynamic> n) {
+    if (n['isDraft'] == true) return 'Nháp';
     if (n['isScheduled'] == true) return 'Lên lịch';
-    final sent = n['sentDate'];
-    if (sent == null) return 'Nháp';
-    return DateTime.parse(sent).isAfter(DateTime.now().toUtc())
-        ? 'Lên lịch'
-        : 'Đã gửi';
+    return 'Đã gửi';
+  }
+
+  void _edit(Map<String, dynamic> notification) {
+    ThongBaoDraft.beginEdit(notification);
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const ThongBaoHT02SoanThongBao()),
+    ).then((_) => _reload());
+  }
+
+  Future<void> _delete(Map<String, dynamic> notification) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Xóa thông báo?'),
+        content: const Text(
+          'Chỉ có thể xóa thông báo nháp hoặc đang lên lịch.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Hủy'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Xóa', style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    final id = '${notification['notificationId']}';
+    setState(() => _removedIds.add(id));
+
+    try {
+      await ApiService.delete(
+        '/api/Admin/notifications/${Uri.encodeComponent(id)}',
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _removedIds.remove(id));
+      _reload();
+      final message = error is ApiException && error.statusCode == 409
+          ? 'Thông báo đã được gửi nên không thể xóa. Danh sách đã được cập nhật.'
+          : 'Không thể xóa thông báo: $error';
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
+      return;
+    }
+
+    if (!mounted) return;
+    final refresh = _load();
+    try {
+      await refresh;
+      if (!mounted) return;
+      setState(() {
+        _future = refresh;
+        _removedIds.remove(id);
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _future = refresh);
+    }
   }
 
   String _fmt(String? iso) {
@@ -117,6 +180,27 @@ class ThongBaoHT01DanhSachDaGuiState extends State<ThongBaoHT01DanhSachDaGui> {
                 '${n['createdBy'] ?? ''} • ${n['recipientCount'] ?? 0} người nhận • ${_fmt(n['sentDate'])}',
                 style: const TextStyle(color: kGrey, fontSize: 12),
               ),
+              if (status == 'Nháp' || status == 'Lên lịch') ...[
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton.icon(
+                      onPressed: () => _edit(n),
+                      icon: const Icon(Icons.edit_outlined, size: 18),
+                      label: const Text('Chỉnh sửa'),
+                    ),
+                    TextButton.icon(
+                      onPressed: _removedIds.contains('${n['notificationId']}')
+                          ? null
+                          : () => _delete(n),
+                      icon: const Icon(Icons.delete_outline, size: 18),
+                      label: const Text('Xóa'),
+                      style: TextButton.styleFrom(foregroundColor: Colors.red),
+                    ),
+                  ],
+                ),
+              ],
             ],
           ),
         ),
@@ -144,6 +228,7 @@ class ThongBaoHT01DanhSachDaGuiState extends State<ThongBaoHT01DanhSachDaGui> {
           );
         }
         final items = snap.data!
+            .where((n) => !_removedIds.contains('${n['notificationId']}'))
             .where((n) => _filter == 'Tất cả' || _statusOf(n) == _filter)
             .toList();
         if (items.isEmpty) {
@@ -166,12 +251,15 @@ class ThongBaoHT01DanhSachDaGuiState extends State<ThongBaoHT01DanhSachDaGui> {
       floatingActionButton: FloatingActionButton(
         key: const ValueKey('system-notifications-compose'),
         backgroundColor: kBlue,
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const ThongBaoHT02SoanThongBao(),
-          ),
-        ).then((_) => _reload()),
+        onPressed: () {
+          ThongBaoDraft.resetForm();
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const ThongBaoHT02SoanThongBao(),
+            ),
+          ).then((_) => _reload());
+        },
         child: const Icon(Icons.add, color: Colors.white, size: 32),
       ),
       child: Padding(

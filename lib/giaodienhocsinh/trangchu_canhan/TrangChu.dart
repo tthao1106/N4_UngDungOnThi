@@ -10,6 +10,7 @@ import 'package:ungdungonthi/giaodienhocsinh/thongbao/ThongBao.dart';
 import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/MucTieuHocTap.dart';
 import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/ChinhSuaThongTinCaNhan.dart';
 import 'package:ungdungonthi/giaodienhocsinh/student_theme.dart';
+import 'package:ungdungonthi/shared/profile_avatar.dart';
 
 class TrangChu extends StatefulWidget {
   const TrangChu({super.key});
@@ -189,14 +190,14 @@ class _TrangChuState extends State<TrangChu> {
       child: ValueListenableBuilder<Map<String, String>>(
         valueListenable: StudentProfile.data,
         builder: (context, profile, _) {
+          final currentAvatar = resolveProfileAvatarUrl(profile['avatar']);
           return Row(
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+              ClipOval(
                 child: _image(
-                  avatarUrl,
+                  currentAvatar ?? avatarUrl,
                   width: 61,
-                  height: 59,
+                  height: 61,
                   fit: BoxFit.cover,
                   fallback: Icons.person_rounded,
                 ),
