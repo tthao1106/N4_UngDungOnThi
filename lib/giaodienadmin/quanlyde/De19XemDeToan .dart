@@ -96,7 +96,7 @@ class _De19XemDeToanState extends State<De19XemDeToan> {
             child: InkWell(
               onTap: () => Navigator.pop(context),
               child: const Icon(
-                Icons.arrow_back_ios_new,
+                Icons.arrow_back,
                 size: 22,
                 color: _navy,
               ),
@@ -113,14 +113,7 @@ class _De19XemDeToanState extends State<De19XemDeToan> {
               ),
             ),
           ),
-          const SizedBox(
-            width: 35,
-            child: Icon(
-              Icons.more_vert,
-              size: 24,
-              color: _navy,
-            ),
-          ),
+          
         ],
       ),
     );
