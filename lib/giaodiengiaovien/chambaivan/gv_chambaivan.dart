@@ -1,446 +1,139 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/main/GiaoBaiData.dart';
+import 'package:ungdungonthi/main/QuanLyData.dart';
+import 'package:ungdungonthi/main/ui_giaobai.dart';
+import 'package:ungdungonthi/main/ui_kit.dart';
 
-class GvChMBIVN extends StatelessWidget {
+/// Chấm một bài tự luận: nhập điểm + nhận xét, "Lưu nháp" hoặc "Trả kết quả" (lưu vào database).
+/// Bài đã trả vẫn sửa lại điểm / nhận xét được.
+class GvChMBIVN extends StatefulWidget {
+  final BaiNop bai;
+  const GvChMBIVN({super.key, required this.bai});
+
+  @override
+  State<GvChMBIVN> createState() => _GvChMBIVNState();
+}
+
+class _GvChMBIVNState extends State<GvChMBIVN> {
+  late final TextEditingController _diem;
+  late final TextEditingController _nhanXet;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final s = widget.bai.score;
+    _diem = TextEditingController(text: s == null ? '' : '$s');
+    _nhanXet = TextEditingController(text: widget.bai.comment);
+  }
+
+  @override
+  void dispose() {
+    _diem.dispose();
+    _nhanXet.dispose();
+    super.dispose();
+  }
+
+  Future<void> _luu(bool traKetQua) async {
+    if (_busy) return;
+    final d = double.tryParse(_diem.text.trim().replaceAll(',', '.'));
+    if (d == null || d < 0 || d > 10) {
+      toast(context, 'Hãy nhập điểm hợp lệ (0 - 10).', error: true);
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      await GiaoBaiApi.cham(
+        widget.bai.id,
+        diem: d,
+        nhanXet: _nhanXet.text,
+        traKetQua: traKetQua,
+      );
+      if (!mounted) return;
+      toast(
+        context,
+        traKetQua ? 'Đã trả kết quả cho học sinh.' : 'Đã lưu nháp.',
+      );
+      Navigator.pop(context, true);
+    } on LoiNghiepVu catch (e) {
+      if (mounted) toast(context, e.message, error: true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
-      body: Column(
+    final b = widget.bai;
+    return ScreenShell(
+      title: 'Chấm bài',
+      showBack: true,
+      body: ListView(
+        padding: const EdgeInsets.all(16),
         children: [
-          Container(
-            color: Colors.white,
-            child: SafeArea(
-              bottom: false,
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(color: Colors.white),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  spacing: 8,
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    InkWell(
-                      onTap: () {
-                        Navigator.pop(context);
-                      },
-                      child: Container(
-                        clipBehavior: Clip.antiAlias,
-                        decoration: BoxDecoration(),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          spacing: 10,
-                          children: [
-                            Text(
-                              '←',
-                              style: TextStyle(
-                                color: const Color(0xFF0F172A),
-                                fontSize: 20,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            Text(
-                              'Chấm bài',
-                              style: TextStyle(
-                                color: const Color(0xFF0F172A),
-                                fontSize: 18,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
+                    Expanded(
+                      child: Text(
+                        b.studentName,
+                        style: tsBody(15, FontWeight.w700),
                       ),
+                    ),
+                    Pill(
+                      b.daCham ? 'Đã chấm' : 'Cần chấm',
+                      bg: b.daCham ? const Color(0xFFDCFCE7) : const Color(0xFFFEF3C7),
+                      fg: b.daCham ? kGreen : const Color(0xFFB45309),
                     ),
                   ],
                 ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(color: const Color(0xFFABE2FF)),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 12,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12),
-                      clipBehavior: Clip.antiAlias,
-                      decoration: ShapeDecoration(
-                        color: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(
-                            width: 1,
-                            color: const Color(0xFFE2E8F0),
-                          ),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 4,
-                        children: [
-                          Container(
-                            width: double.infinity,
-                            clipBehavior: Clip.antiAlias,
-                            decoration: BoxDecoration(),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              spacing: 8,
-                              children: [
-                                Text(
-                                  'Nguyễn Văn Minh',
-                                  style: TextStyle(
-                                    color: const Color(0xFF0F172A),
-                                    fontSize: 14,
-                                    fontFamily: 'Inter',
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                  clipBehavior: Clip.antiAlias,
-                                  decoration: ShapeDecoration(
-                                    color: const Color(0xFFF59E0B),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    spacing: 8,
-                                    children: [
-                                      Text(
-                                        'Cần chấm',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 11,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(
-                            width: double.infinity,
-                            child: Text(
-                              'Đề nghị luận 02 · Nộp 02/10 lúc 20:15',
-                              style: TextStyle(
-                                color: const Color(0xFF64748B),
-                                fontSize: 12,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    ConstrainedBox(
-                      constraints: BoxConstraints(minHeight: 300),
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(12),
-                        clipBehavior: Clip.antiAlias,
-                        decoration: ShapeDecoration(
-                          color: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            side: BorderSide(
-                              width: 1,
-                              color: const Color(0xFFE2E8F0),
-                            ),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          spacing: 8,
-                          children: [
-                            SizedBox(
-                              width: double.infinity,
-                              child: Text(
-                                'Bài làm của học sinh',
-                                style: TextStyle(
-                                  color: const Color(0xFF64748B),
-                                  fontSize: 12,
-                                  fontFamily: 'Inter',
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              width: double.infinity,
-                              child: Text(
-                                'Trong cuộc sống hiện đại, lòng biết ơn là một giá trị giúp con người gần nhau hơn. Biết ơn không chỉ là lời cảm ơn, mà còn là hành động ghi nhớ và đền đáp những điều tốt đẹp mà mình nhận được từ gia đình, thầy cô và xã hội.\n\nTrước hết, lòng biết ơn tạo nên sự gắn kết giữa người với người. Khi ta biết trân trọng công lao của người khác, các mối quan hệ trở nên bền chặt và ấm áp hơn...',
-                                style: TextStyle(
-                                  color: const Color(0xFF0F172A),
-                                  fontSize: 13,
-                                  fontFamily: 'Inter',
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                const SizedBox(height: 4),
+                Text(
+                  '${b.assignmentTitle} · Lớp ${b.className} · Nộp ${fmtGio(b.submittedAt)}',
+                  style: tsMuted(12),
                 ),
-              ),
+              ],
             ),
           ),
-          Container(
-            color: Colors.white,
-            child: SafeArea(
-              top: false,
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(16),
-                clipBehavior: Clip.antiAlias,
-                decoration: ShapeDecoration(
-                  color: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    side: BorderSide(
-                      width: 1,
-                      color: const Color(0xFFE2E8F0),
-                    ),
+          nhan('Bài làm của học sinh'),
+          AppCard(child: Text(b.content, style: tsBody(13, FontWeight.w400))),
+          nhan('Điểm (0 - 10)'),
+          TextField(
+            controller: _diem,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: oNhap('Ví dụ: 7.5'),
+          ),
+          nhan('Nhận xét'),
+          TextField(
+            controller: _nhanXet,
+            maxLines: 4,
+            decoration: oNhap('Nhận xét cho học sinh'),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              if (!b.daCham) ...[
+                Expanded(
+                  child: PrimaryButton(
+                    'Lưu nháp',
+                    outlined: true,
+                    onTap: _busy ? null : () => _luu(false),
                   ),
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 10,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 4,
-                        children: [
-                          Text(
-                            'Điểm (0 - 10)',
-                            style: TextStyle(
-                              color: const Color(0xFF64748B),
-                              fontSize: 12,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.all(12),
-                            clipBehavior: Clip.antiAlias,
-                            decoration: ShapeDecoration(
-                              color: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                side: BorderSide(
-                                  width: 1,
-                                  color: const Color(0xFFE2E8F0),
-                                ),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: 8,
-                              children: [
-                                Expanded(child: SizedBox(
-                                  child: Text(
-                                    '7.5',
-                                    style: TextStyle(
-                                      color: const Color(0xFF0F172A),
-                                      fontSize: 14,
-                                      fontFamily: 'Inter',
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                  ),
-                                )),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      width: double.infinity,
-                      clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 4,
-                        children: [
-                          Text(
-                            'Nhận xét',
-                            style: TextStyle(
-                              color: const Color(0xFF64748B),
-                              fontSize: 12,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          ConstrainedBox(
-                            constraints: BoxConstraints(minHeight: 44),
-                            child: Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.all(12),
-                              clipBehavior: Clip.antiAlias,
-                              decoration: ShapeDecoration(
-                                color: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  side: BorderSide(
-                                    width: 1,
-                                    color: const Color(0xFFE2E8F0),
-                                  ),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                spacing: 8,
-                                children: [
-                                  Expanded(child: SizedBox(
-                                    child: Text(
-                                      'Bố cục rõ ràng, lập luận chặt chẽ; cần thêm dẫn chứng thực tế.',
-                                      style: TextStyle(
-                                        color: const Color(0xFF0F172A),
-                                        fontSize: 14,
-                                        fontFamily: 'Inter',
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                    ),
-                                  )),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      width: double.infinity,
-                      clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 10,
-                        children: [
-                          Expanded(
-                            child: InkWell(
-                              onTap: () {
-                                Navigator.pop(context);
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-                                clipBehavior: Clip.antiAlias,
-                                decoration: ShapeDecoration(
-                                  shape: RoundedRectangleBorder(
-                                    side: BorderSide(
-                                      width: 1,
-                                      color: const Color(0xFF2563EB),
-                                    ),
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  spacing: 8,
-                                  children: [
-                                    Text(
-                                      'Lưu nháp',
-                                      style: TextStyle(
-                                        color: const Color(0xFF2563EB),
-                                        fontSize: 14,
-                                        fontFamily: 'Inter',
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: InkWell(
-                              onTap: () {
-                                Navigator.pop(context);
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-                                clipBehavior: Clip.antiAlias,
-                                decoration: ShapeDecoration(
-                                  color: const Color(0xFF2563EB),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  spacing: 8,
-                                  children: [
-                                    Text(
-                                      'Trả kết quả',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 14,
-                                        fontFamily: 'Inter',
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                const SizedBox(width: 12),
+              ],
+              Expanded(
+                child: PrimaryButton(
+                  b.daCham ? 'Cập nhật kết quả' : 'Trả kết quả',
+                  onTap: _busy ? null : () => _luu(true),
                 ),
               ),
-            ),
+            ],
           ),
+          const SizedBox(height: 24),
         ],
       ),
     );

@@ -21,7 +21,7 @@ class _TbmNgNHNgCUHIState extends State<TbmNgNHNgCUHI> {
   Future<void> _hide(CauHoi q) async {
     if (!await confirm(context, 'Gỡ câu hỏi', 'Câu hỏi sẽ bị ẩn khỏi ngân hàng. Tiếp tục?', ok: 'Gỡ')) return;
     try {
-      QuanLyStore.goCauHoi(q.id);
+      await QuanLyStore.goCauHoi(q.id);
       if (mounted) toast(context, 'Đã gỡ câu hỏi.');
     } on LoiNghiepVu catch (e) {
       if (mounted) toast(context, e.message, error: true);
@@ -85,7 +85,7 @@ class _TbmNgNHNgCUHIState extends State<TbmNgNHNgCUHI> {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(plain(q.content), maxLines: 2, overflow: TextOverflow.ellipsis, style: tsBody(13)),
                   const SizedBox(height: 6),
-                  Wrap(spacing: 6, children: [Pill(q.isEssay ? 'Tự luận' : 'Trắc nghiệm'), if (q.difficulty != null) difficultyPill(q.difficulty)]),
+                  Wrap(spacing: 6, children: [Pill(q.loaiText), if (q.difficulty != null) difficultyPill(q.difficulty)]),
                   const SizedBox(height: 6),
                   Text('${q.deNguon ?? ''} · ${q.authorName}'
                       '${q.correctRate != null ? ' · ${q.correctRate}% học sinh làm đúng${q.correctRate! < 15 ? ' — cần xem lại' : ''}' : ''}',

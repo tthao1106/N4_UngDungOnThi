@@ -31,6 +31,7 @@ class _LamBaiThiState extends State<LamBaiThi> {
   late final List<TextEditingController> shortAnswerControllers;
   late final List<bool> marked;
   late final List<Timer?> saveTimers;
+  final List<Future<void>> _answerSaveRequests = [];
 
   int currentIndex = 0;
   int remainingSeconds = 90 * 60;
@@ -217,8 +218,10 @@ class _LamBaiThiState extends State<LamBaiThi> {
   }
 
   Future<void> _saveAnswerSafely(int index) async {
+    final request = saveAnswer(index);
+    _answerSaveRequests.add(request);
     try {
-      await saveAnswer(index);
+      await request;
     } catch (e) {
       if (!mounted || submitted) return;
 
@@ -229,32 +232,23 @@ class _LamBaiThiState extends State<LamBaiThi> {
           duration: const Duration(seconds: 3),
         ),
       );
+    } finally {
+      _answerSaveRequests.remove(request);
     }
   }
 
-  Future<void> saveAnswer(
-    int index, {
-    bool allowWhileSubmitting = false,
-  }) async {
-    if (submitted ||
-        (submitting && !allowWhileSubmitting) ||
-        index < 0 ||
-        index >= questions.length) {
-      return;
+  Map<String, dynamic>? _answerPayload(int index) {
+    if (index < 0 || index >= questions.length || !_isAnswered(index)) {
+      return null;
     }
 
     final question = _question(index);
     final type = _questionType(question);
     final questionId = _questionId(question);
 
-    if (questionId.isEmpty) return;
-
-    // API yêu cầu trường đáp án tương ứng không null.
-    // Câu chưa trả lời chỉ được giữ ở bộ nhớ trên Flutter.
-    if (!_isAnswered(index)) return;
+    if (questionId.isEmpty) return null;
 
     final body = <String, dynamic>{
-      'attemptId': widget.attemptId,
       'questionId': questionId,
       'isMarked': marked[index],
     };
@@ -270,19 +264,52 @@ class _LamBaiThiState extends State<LamBaiThi> {
         type == 'LITERATURE_WRITING') {
       body['answerText'] = shortAnswerControllers[index].text;
     } else {
+      return null;
+    }
+
+    return body;
+  }
+
+  Future<void> saveAnswer(int index) async {
+    if (submitted || submitting) {
       return;
     }
 
-    await ApiService.post('/api/exams/${widget.examId}/answers', body);
+    final answer = _answerPayload(index);
+    if (answer == null) return;
+
+    await ApiService.post('/api/exams/${widget.examId}/answers', {
+      'attemptId': widget.attemptId,
+      ...answer,
+    });
   }
 
   Future<void> _saveAllAnswers() async {
     for (int i = 0; i < questions.length; i++) {
       saveTimers[i]?.cancel();
-      if (_isAnswered(i)) {
-        await saveAnswer(i, allowWhileSubmitting: true);
+    }
+
+    final inFlightSaves = List<Future<void>>.of(_answerSaveRequests);
+    if (inFlightSaves.isNotEmpty) {
+      try {
+        await Future.wait(inFlightSaves);
+      } catch (_) {
+        // Autosave errors are shown to the user; retry all answers below.
       }
     }
+
+    final answers = <Map<String, dynamic>>[];
+    for (int i = 0; i < questions.length; i++) {
+      final answer = _answerPayload(i);
+      if (answer != null) answers.add(answer);
+    }
+
+    if (answers.isEmpty) return;
+
+    await ApiService.post('/api/exams/${widget.examId}/answers/batch', {
+      'attemptId': widget.attemptId,
+      'answers': answers,
+    });
   }
 
   Future<void> submitExam({bool autoSubmit = false}) async {

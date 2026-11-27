@@ -1,4 +1,3 @@
-/// Cấu hình địa chỉ API dùng chung cho cả app.
 class ApiConfig {
   // Override with --dart-define=API_BASE_URL=... when using another API host.
   static const String _hostOverride = String.fromEnvironment('API_BASE_URL');

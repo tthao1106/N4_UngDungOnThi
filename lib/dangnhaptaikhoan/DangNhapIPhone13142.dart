@@ -5,25 +5,20 @@ import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone131426.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone131427.dart';
 import 'package:ungdungonthi/dangnhaptaikhoan/DangNhapIPhone13143.dart';
 import 'package:ungdungonthi/services/auth_service.dart';
-import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/TrangChu.dart'
-    as HS;
+import 'package:ungdungonthi/giaodienhocsinh/trangchu_canhan/TrangChu.dart' as HS;
 import 'package:ungdungonthi/giaodiengiaovien/trangchu/gv_dashboard.dart' as GV;
-import 'package:ungdungonthi/giaodientruongbomon/trangchu/tbm_dashboard.dart'
-    as TBM;
-import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart'
-    as QTV;
+import 'package:ungdungonthi/giaodientruongbomon/trangchu/tbm_dashboard.dart' as TBM;
+import 'package:ungdungonthi/giaodienadmin/dashboard/DashboardIPhone13145.dart' as QTV;
 import 'package:ungdungonthi/giaodienadmin/dashboard/AdminNavigation.dart';
 import 'package:ungdungonthi/services/google_auth_service.dart';
 import 'package:ungdungonthi/services/push_notification_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-// ===== Định dạng dùng chung (khai báo trước) =====
 const _bgColor = Color(0xFFF6F3F0);
 const _blue = Color(0xFF17449E);
 const _navy = Color(0xFF0D4973);
 const _googleBlue = Color(0xFF0E4974);
 
-/// Viền đen + bo góc, dùng cho ô nhập và các nút
 ShapeBorder _outline(double radius) => RoundedRectangleBorder(
   side: const BorderSide(color: Colors.black, width: 1),
   borderRadius: BorderRadius.circular(radius),
@@ -89,7 +84,6 @@ class _AuthFieldState extends State<_AuthField> {
   }
 }
 
-/// Nút bấm tái sử dụng (nút Đăng nhập và nút Google)
 class _AuthButton extends StatelessWidget {
   final String text;
   final VoidCallback onTap;

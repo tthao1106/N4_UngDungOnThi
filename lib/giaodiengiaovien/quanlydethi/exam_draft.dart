@@ -33,7 +33,7 @@ class ExamDraft {
     }
   }
 
-  static DeThi luu(NguoiDung me, {required bool guiDuyet}) => QuanLyStore.luuDe(me,
+  static Future<void> luu(NguoiDung me, {required bool guiDuyet}) => QuanLyStore.luuDe(me,
       id: examId, name: name, description: description, duration: duration, examType: examType,
       questionIds: questions.keys.toList(), guiDuyet: guiDuyet);
 }

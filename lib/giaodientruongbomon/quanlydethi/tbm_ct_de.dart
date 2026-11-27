@@ -13,13 +13,14 @@ class TbmChiTiTDuyT extends StatefulWidget {
 class _TbmChiTiTDuyTState extends State<TbmChiTiTDuyT> {
   bool _all = false;
 
-  void _approve() {
+  Future<void> _approve() async {
     try {
-      QuanLyStore.duyetDe(widget.examId);
+      await QuanLyStore.duyetDe(widget.examId);
+      if (!mounted) return;
       toast(context, 'Đã duyệt đề.');
       Navigator.pop(context);
     } on LoiNghiepVu catch (e) {
-      toast(context, e.message, error: true);
+      if (mounted) toast(context, e.message, error: true);
     }
   }
 
@@ -41,11 +42,12 @@ class _TbmChiTiTDuyTState extends State<TbmChiTiTDuyT> {
     c.dispose();
     if (reason == null || reason.isEmpty || !mounted) return;
     try {
-      QuanLyStore.tuChoiDe(widget.examId, reason);
+      await QuanLyStore.tuChoiDe(widget.examId, reason);
+      if (!mounted) return;
       toast(context, 'Đã từ chối đề.');
       Navigator.pop(context);
     } on LoiNghiepVu catch (e) {
-      toast(context, e.message, error: true);
+      if (mounted) toast(context, e.message, error: true);
     }
   }
 
