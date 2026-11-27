@@ -62,9 +62,7 @@ class AdminAccountService {
     }
   }
 
-  // ==========================================
   // 1. LẤY DANH SÁCH TÀI KHOẢN
-  // ==========================================
 
   static Future<List<AccountModel>> getAccounts({
     String? roleId,
