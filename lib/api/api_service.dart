@@ -13,13 +13,42 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// Gọi API dùng chung: lưu token JWT và tự gắn vào mọi request.
 class ApiService {
   static const _requestTimeout = Duration(seconds: 15);
   static String? token;
   static String? fullName;
   static String? email;
   static String? roleName;
+
+  static String? accountId;
+  static String? roleId; 
+  static String? schoolId;
+  static String? schoolName;
+  static String? subjectId;
+  static String? subjectName;
+
+  static bool _phienThat = false;
+
+  static void logout() {
+    token = null;
+    fullName = null;
+    email = null;
+    roleName = null;
+    accountId = null;
+    roleId = null;
+    schoolId = null;
+    schoolName = null;
+    subjectId = null;
+    subjectName = null;
+    _phienThat = false;
+  }
+
+  static void _hetPhien() {
+    if (_phienThat) {
+      logout();
+      throw ApiException('Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.', 401);
+    }
+  }
 
   static Uri _uri(String path, [Map<String, String?>? query]) {
     final q = <String, String>{};
@@ -160,7 +189,7 @@ class ApiService {
 
     var res = await doRequest();
     if (res.statusCode == 401) {
-      // Token hết hạn -> đăng nhập lại 1 lần rồi gọi lại.
+
       token = null;
       await _ensureLogin();
       res = await doRequest();
@@ -185,7 +214,7 @@ class ApiService {
     if (body is Map && body['message'] is String) {
       return ApiException(body['message'], res.statusCode);
     }
-    // Lỗi kiểm tra dữ liệu (ValidationProblem): { errors: { Truong: [msg] } }
+
     if (body is Map && body['errors'] is Map) {
       final first = (body['errors'] as Map).values.firstOrNull;
       if (first is List && first.isNotEmpty) {

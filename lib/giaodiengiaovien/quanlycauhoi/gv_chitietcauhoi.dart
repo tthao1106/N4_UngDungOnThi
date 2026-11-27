@@ -19,13 +19,14 @@ class GvChiTiTCUHI extends StatelessWidget {
         final mine = q.authorId == me.id;
         final canEdit = mine && (q.status == TT.nhap || q.status == TT.tuChoi);
 
-        void run(void Function() f, String ok, {bool pop = false}) {
+        Future<void> run(Future<void> Function() f, String ok, {bool pop = false}) async {
           try {
-            f();
+            await f();
+            if (!context.mounted) return;
             toast(context, ok);
             if (pop) Navigator.pop(context);
           } on LoiNghiepVu catch (e) {
-            toast(context, e.message, error: true);
+            if (context.mounted) toast(context, e.message, error: true);
           }
         }
 
@@ -35,7 +36,7 @@ class GvChiTiTCUHI extends StatelessWidget {
           body: ListView(padding: const EdgeInsets.all(16), children: [
             AppCard(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Wrap(spacing: 6, children: [Pill(q.isEssay ? 'Tự luận' : 'Trắc nghiệm'), if (q.difficulty != null) difficultyPill(q.difficulty), statusPill(q.status)]),
+                Wrap(spacing: 6, children: [Pill(q.loaiText), if (q.difficulty != null) difficultyPill(q.difficulty), statusPill(q.status)]),
                 const SizedBox(height: 8),
                 Text('${q.deNguon ?? q.topicName}${q.tuApi ? '' : ' · Tạo ngày ${fmtDate(q.createdDate)}'}${mine ? '' : ' · ${q.authorName}'}', style: tsMuted(11)),
                 const SizedBox(height: 10),

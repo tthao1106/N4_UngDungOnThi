@@ -144,7 +144,7 @@ class _GvNgNHNgCUHIState extends State<GvNgNHNgCUHI> {
                     Text(plain(q.content), maxLines: 2, overflow: TextOverflow.ellipsis, style: tsBody(13)),
                     const SizedBox(height: 6),
                     Wrap(spacing: 6, runSpacing: 4, children: [
-                      Pill(q.isEssay ? 'Tự luận' : 'Trắc nghiệm'),
+                      Pill(q.loaiText),
                       if (q.difficulty != null) difficultyPill(q.difficulty),
                       statusPill(q.status),
                       if (q.imageUrl != null) const Pill('Có hình', bg: Color(0xFFF1F5F9), fg: kMuted),

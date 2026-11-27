@@ -67,7 +67,7 @@ class _TbmDuyTCUHIState extends State<TbmDuyTCUHI> {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(plain(items[i].content), maxLines: 2, overflow: TextOverflow.ellipsis, style: tsBody(13)),
                         const SizedBox(height: 6),
-                        Wrap(spacing: 6, children: [Pill(items[i].isEssay ? 'Tự luận' : 'Trắc nghiệm'), if (items[i].difficulty != null) difficultyPill(items[i].difficulty), statusPill(TT.choDuyet)]),
+                        Wrap(spacing: 6, children: [Pill(items[i].loaiText), if (items[i].difficulty != null) difficultyPill(items[i].difficulty), statusPill(TT.choDuyet)]),
                         const SizedBox(height: 6),
                         Text('${items[i].authorName} · ${timeAgo(items[i].createdDate)}', style: tsMuted(11)),
                       ]),

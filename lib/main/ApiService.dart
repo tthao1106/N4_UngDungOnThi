@@ -25,6 +25,5 @@ class ApiService {
     }
   }
 
-  /// Đường dẫn ảnh API trả về (vd /dataset/Mathematics/Math_1/image001.png) -> URL đầy đủ
   static String anh(String path) => path.startsWith('http') ? path : '$baseUrl$path';
 }

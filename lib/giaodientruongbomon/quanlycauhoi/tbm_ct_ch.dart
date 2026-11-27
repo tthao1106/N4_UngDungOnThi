@@ -22,13 +22,14 @@ class _TbmChiTiTDuyTCUHIState extends State<TbmChiTiTDuyTCUHI> {
     }
   }
 
-  void _approve(String id) {
+  Future<void> _approve(String id) async {
     try {
-      QuanLyStore.duyetCauHoi(id);
+      await QuanLyStore.duyetCauHoi(id);
+      if (!mounted) return;
       toast(context, 'Đã duyệt câu hỏi.');
       _next();
     } on LoiNghiepVu catch (e) {
-      toast(context, e.message, error: true);
+      if (mounted) toast(context, e.message, error: true);
     }
   }
 
@@ -53,7 +54,7 @@ class _TbmChiTiTDuyTCUHIState extends State<TbmChiTiTDuyTCUHI> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('GV: ${q.authorName} · ${q.subjectName} · ${q.deNguon ?? q.topicName} · ${timeAgo(q.createdDate)}', style: tsMuted(11)),
             const SizedBox(height: 8),
-            Wrap(spacing: 6, children: [Pill(q.isEssay ? 'Tự luận' : 'Trắc nghiệm'), if (q.difficulty != null) difficultyPill(q.difficulty), statusPill(q.status)]),
+            Wrap(spacing: 6, children: [Pill(q.loaiText), if (q.difficulty != null) difficultyPill(q.difficulty), statusPill(q.status)]),
             const SizedBox(height: 10),
             MathText(q.content, style: tsBody(14)),
             if (q.imageUrl != null) NetImage(q.imageUrl!),

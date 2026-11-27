@@ -70,7 +70,7 @@ class _GvQuNLThiState extends State<GvQuNLThi> {
                         const SizedBox(height: 10),
                         Row(children: [
                           if (_tab == TT.daDuyet) ...[
-                            Expanded(child: PrimaryButton('Giao bài', onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => GvGiaoBI())))),
+                            Expanded(child: PrimaryButton('Giao bài', onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => GvGiaoBI(examId: e.id))))),
                             const SizedBox(width: 8),
                           ],
                           if (_tab == TT.nhap || _tab == TT.tuChoi) ...[

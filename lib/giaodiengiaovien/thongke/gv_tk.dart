@@ -1,760 +1,204 @@
 import 'package:flutter/material.dart';
+import 'package:ungdungonthi/main/GiaoBaiData.dart';
+import 'package:ungdungonthi/main/ui_giaobai.dart';
+import 'package:ungdungonthi/main/ui_kit.dart';
 
-class GvThNgK extends StatelessWidget {
+/// Thống kê của Giáo viên - số liệu thật tính từ database theo khoảng thời gian.
+class GvThNgK extends StatefulWidget {
+  const GvThNgK({super.key});
+
+  @override
+  State<GvThNgK> createState() => _GvThNgKState();
+}
+
+class _GvThNgKState extends State<GvThNgK> {
+  String _range = '30';
+
+  Widget _o(String nhan, String giaTri) => Expanded(
+    child: AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(nhan, style: tsMuted(12)),
+          const SizedBox(height: 4),
+          Text(giaTri, style: tsTitle(22)),
+        ],
+      ),
+    ),
+  );
+
+  Widget _thanhTyLe(ThongKeGv t) {
+    final tong = t.approvedPercent + t.pendingPercent + t.rejectedPercent;
+    if (tong == 0) {
+      return Container(
+        height: 10,
+        decoration: BoxDecoration(
+          color: kBorder,
+          borderRadius: BorderRadius.circular(6),
+        ),
+      );
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(6),
+      child: SizedBox(
+        height: 10,
+        child: Row(
+          children: [
+            if (t.approvedPercent > 0)
+              Expanded(flex: t.approvedPercent, child: Container(color: kGreen)),
+            if (t.pendingPercent > 0)
+              Expanded(flex: t.pendingPercent, child: Container(color: kAmber)),
+            if (t.rejectedPercent > 0)
+              Expanded(flex: t.rejectedPercent, child: Container(color: kRed)),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+    return ScreenShell(
+      title: 'Thống kê',
+      showBack: true,
       body: Column(
         children: [
-          Container(
-            color: Colors.white,
-            child: SafeArea(
-              bottom: false,
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(color: Colors.white),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  spacing: 8,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        Navigator.pop(context);
-                      },
-                      child: Container(
-                        clipBehavior: Clip.antiAlias,
-                        decoration: BoxDecoration(),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          spacing: 10,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: ChipBar(
+              options: const [
+                MapEntry<String?, String>('7', '7 ngày'),
+                MapEntry<String?, String>('30', '30 ngày'),
+                MapEntry<String?, String>('term', 'Học kỳ'),
+              ],
+              value: _range,
+              onChanged: (v) => setState(() => _range = v ?? '30'),
+            ),
+          ),
+          Expanded(
+            child: AsyncView<ThongKeGv>(
+              key: ValueKey<String>(_range),
+              loader: () => GiaoBaiApi.thongKe(_range),
+              builder: (context, t, reload) {
+                final coCau = t.questionsCreated > 0;
+                const trong = 'Chưa có dữ liệu làm bài trong giai đoạn này.';
+                return RefreshIndicator(
+                  onRefresh: reload,
+                  child: ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      Row(
+                        children: [
+                          _o('Câu hỏi đã tạo', '${t.questionsCreated}'),
+                          const SizedBox(width: 12),
+                          _o('Tỷ lệ được duyệt', coCau ? '${t.approvedRate}%' : '--'),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          _o('Bài đã giao', '${t.assignmentCount}'),
+                          const SizedBox(width: 12),
+                          _o(
+                            'Điểm TB học sinh',
+                            t.avgScore == null ? '--' : t.avgScore!.toStringAsFixed(1),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      AppCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '←',
-                              style: TextStyle(
-                                color: const Color(0xFF0F172A),
-                                fontSize: 20,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w600,
-                              ),
+                              'Tỷ lệ duyệt / từ chối câu hỏi',
+                              style: tsBody(13, FontWeight.w700),
                             ),
+                            const SizedBox(height: 10),
+                            _thanhTyLe(t),
+                            const SizedBox(height: 8),
                             Text(
-                              'Thống kê',
-                              style: TextStyle(
-                                color: const Color(0xFF0F172A),
-                                fontSize: 18,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w700,
-                              ),
+                              coCau
+                                  ? 'Duyệt ${t.approvedPercent}% · Chờ ${t.pendingPercent}% · Từ chối ${t.rejectedPercent}%'
+                                  : 'Chưa có câu hỏi nào được gửi duyệt trong giai đoạn này.',
+                              style: tsMuted(12),
                             ),
                           ],
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(color: const Color(0xFFABE2FF)),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 12,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 8,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                            clipBehavior: Clip.antiAlias,
-                            decoration: ShapeDecoration(
-                              color: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                side: BorderSide(
-                                  width: 1,
-                                  color: const Color(0xFFE2E8F0),
-                                ),
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: 8,
-                              children: [
-                                Text(
-                                  '7 ngày',
-                                  style: TextStyle(
-                                    color: const Color(0xFF64748B),
-                                    fontSize: 12,
-                                    fontFamily: 'Inter',
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                            clipBehavior: Clip.antiAlias,
-                            decoration: ShapeDecoration(
-                              color: const Color(0xFF2563EB),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: 8,
-                              children: [
-                                Text(
-                                  '30 ngày',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12,
-                                    fontFamily: 'Inter',
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                            clipBehavior: Clip.antiAlias,
-                            decoration: ShapeDecoration(
-                              color: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                side: BorderSide(
-                                  width: 1,
-                                  color: const Color(0xFFE2E8F0),
-                                ),
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: 8,
-                              children: [
-                                Text(
-                                  'Học kỳ',
-                                  style: TextStyle(
-                                    color: const Color(0xFF64748B),
-                                    fontSize: 12,
-                                    fontFamily: 'Inter',
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      width: double.infinity,
-                      clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 10,
-                        children: [
-                          Container(
-                            width: double.infinity,
-                            clipBehavior: Clip.antiAlias,
-                            decoration: BoxDecoration(),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: 10,
-                              children: [
-                                Expanded(
-                                  child: Container(
-                                    padding: const EdgeInsets.all(12),
-                                    clipBehavior: Clip.antiAlias,
-                                    decoration: ShapeDecoration(
-                                      color: Colors.white,
-                                      shape: RoundedRectangleBorder(
-                                        side: BorderSide(
-                                          width: 1,
-                                          color: const Color(0xFFE2E8F0),
-                                        ),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                    ),
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      spacing: 2,
-                                      children: [
-                                        Text(
-                                          'Câu hỏi đã tạo',
-                                          style: TextStyle(
-                                            color: const Color(0xFF64748B),
-                                            fontSize: 12,
-                                            fontFamily: 'Inter',
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                        ),
-                                        Text(
-                                          '128',
-                                          style: TextStyle(
-                                            color: const Color(0xFF2563EB),
-                                            fontSize: 24,
-                                            fontFamily: 'Inter',
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Container(
-                                    padding: const EdgeInsets.all(12),
-                                    clipBehavior: Clip.antiAlias,
-                                    decoration: ShapeDecoration(
-                                      color: Colors.white,
-                                      shape: RoundedRectangleBorder(
-                                        side: BorderSide(
-                                          width: 1,
-                                          color: const Color(0xFFE2E8F0),
-                                        ),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                    ),
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      spacing: 2,
-                                      children: [
-                                        Text(
-                                          'Tỷ lệ được duyệt',
-                                          style: TextStyle(
-                                            color: const Color(0xFF64748B),
-                                            fontSize: 12,
-                                            fontFamily: 'Inter',
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                        ),
-                                        Text(
-                                          '86%',
-                                          style: TextStyle(
-                                            color: const Color(0xFF16A34A),
-                                            fontSize: 24,
-                                            fontFamily: 'Inter',
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            width: double.infinity,
-                            clipBehavior: Clip.antiAlias,
-                            decoration: BoxDecoration(),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: 10,
-                              children: [
-                                Expanded(
-                                  child: Container(
-                                    padding: const EdgeInsets.all(12),
-                                    clipBehavior: Clip.antiAlias,
-                                    decoration: ShapeDecoration(
-                                      color: Colors.white,
-                                      shape: RoundedRectangleBorder(
-                                        side: BorderSide(
-                                          width: 1,
-                                          color: const Color(0xFFE2E8F0),
-                                        ),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                    ),
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      spacing: 2,
-                                      children: [
-                                        Text(
-                                          'Bài đã giao',
-                                          style: TextStyle(
-                                            color: const Color(0xFF64748B),
-                                            fontSize: 12,
-                                            fontFamily: 'Inter',
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                        ),
-                                        Text(
-                                          '12',
-                                          style: TextStyle(
-                                            color: const Color(0xFF2563EB),
-                                            fontSize: 24,
-                                            fontFamily: 'Inter',
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Container(
-                                    padding: const EdgeInsets.all(12),
-                                    clipBehavior: Clip.antiAlias,
-                                    decoration: ShapeDecoration(
-                                      color: Colors.white,
-                                      shape: RoundedRectangleBorder(
-                                        side: BorderSide(
-                                          width: 1,
-                                          color: const Color(0xFFE2E8F0),
-                                        ),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                    ),
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      spacing: 2,
-                                      children: [
-                                        Text(
-                                          'Điểm TB học sinh',
-                                          style: TextStyle(
-                                            color: const Color(0xFF64748B),
-                                            fontSize: 12,
-                                            fontFamily: 'Inter',
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                        ),
-                                        Text(
-                                          '7.4',
-                                          style: TextStyle(
-                                            color: const Color(0xFF16A34A),
-                                            fontSize: 24,
-                                            fontFamily: 'Inter',
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12),
-                      clipBehavior: Clip.antiAlias,
-                      decoration: ShapeDecoration(
-                        color: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(
-                            width: 1,
-                            color: const Color(0xFFE2E8F0),
-                          ),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 8,
-                        children: [
-                          SizedBox(
-                            width: double.infinity,
-                            child: Text(
-                              'Tỷ lệ duyệt / từ chối câu hỏi',
-                              style: TextStyle(
-                                color: const Color(0xFF0F172A),
-                                fontSize: 13,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                          Container(
-                            width: double.infinity,
-                            height: 12,
-                            clipBehavior: Clip.antiAlias,
-                            decoration: ShapeDecoration(
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-                            ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  flex: 26660,
-                                  child: Container(height: 12, decoration: BoxDecoration(color: const Color(0xFF16A34A))),
-                                ),
-                                Expanded(
-                                  flex: 2480,
-                                  child: Container(height: 12, decoration: BoxDecoration(color: const Color(0xFFF59E0B))),
-                                ),
-                                Expanded(
-                                  flex: 1860,
-                                  child: Container(height: 12, decoration: BoxDecoration(color: const Color(0xFFDC2626))),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(
-                            width: double.infinity,
-                            child: Text(
-                              'Duyệt 86% · Chờ 8% · Từ chối 6%',
-                              style: TextStyle(
-                                color: const Color(0xFF64748B),
-                                fontSize: 11,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12),
-                      clipBehavior: Clip.antiAlias,
-                      decoration: ShapeDecoration(
-                        color: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(
-                            width: 1,
-                            color: const Color(0xFFE2E8F0),
-                          ),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 8,
-                        children: [
-                          SizedBox(
-                            width: double.infinity,
-                            child: Text(
+                      const SizedBox(height: 12),
+                      AppCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
                               'Điểm trung bình theo chuyên đề',
-                              style: TextStyle(
-                                color: const Color(0xFF0F172A),
-                                fontSize: 13,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w600,
-                              ),
+                              style: tsBody(13, FontWeight.w700),
                             ),
-                          ),
-                          Container(
-                            width: double.infinity,
-                            clipBehavior: Clip.antiAlias,
-                            decoration: BoxDecoration(),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              spacing: 10,
-                              children: [
-                                Container(
-                                  clipBehavior: Clip.antiAlias,
-                                  decoration: BoxDecoration(),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    spacing: 4,
+                            const SizedBox(height: 10),
+                            if (t.topicScores.isEmpty)
+                              Text(trong, style: tsMuted(12))
+                            else
+                              for (final c in t.topicScores)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 5),
+                                  child: Row(
                                     children: [
-                                      Text(
-                                        '8.2',
-                                        style: TextStyle(
-                                          color: const Color(0xFF64748B),
-                                          fontSize: 10,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w600,
+                                      SizedBox(
+                                        width: 110,
+                                        child: Text(
+                                          c.topic,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: tsMuted(12),
                                         ),
                                       ),
-                                      Container(
-                                        width: 26,
-                                        height: 70,
-                                        decoration: ShapeDecoration(
-                                          color: const Color(0xFF2563EB),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                                      Expanded(
+                                        child: LinearProgressIndicator(
+                                          value: (c.score / 10).clamp(0.0, 1.0),
+                                          minHeight: 8,
+                                          color: kBlue,
+                                          backgroundColor: kBlueSoft,
                                         ),
                                       ),
+                                      const SizedBox(width: 8),
                                       Text(
-                                        'Đạo hàm',
-                                        style: TextStyle(
-                                          color: const Color(0xFF64748B),
-                                          fontSize: 10,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w400,
-                                        ),
+                                        c.score.toStringAsFixed(1),
+                                        style: tsBody(12, FontWeight.w700),
                                       ),
                                     ],
                                   ),
                                 ),
-                                Container(
-                                  clipBehavior: Clip.antiAlias,
-                                  decoration: BoxDecoration(),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    spacing: 4,
-                                    children: [
-                                      Text(
-                                        '7.1',
-                                        style: TextStyle(
-                                          color: const Color(0xFF64748B),
-                                          fontSize: 10,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      Container(
-                                        width: 26,
-                                        height: 60.61,
-                                        decoration: ShapeDecoration(
-                                          color: const Color(0xFF2563EB),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                                        ),
-                                      ),
-                                      Text(
-                                        'Tích phân',
-                                        style: TextStyle(
-                                          color: const Color(0xFF64748B),
-                                          fontSize: 10,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  clipBehavior: Clip.antiAlias,
-                                  decoration: BoxDecoration(),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    spacing: 4,
-                                    children: [
-                                      Text(
-                                        '6.4',
-                                        style: TextStyle(
-                                          color: const Color(0xFF64748B),
-                                          fontSize: 10,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      Container(
-                                        width: 26,
-                                        height: 54.63,
-                                        decoration: ShapeDecoration(
-                                          color: const Color(0xFF2563EB),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                                        ),
-                                      ),
-                                      Text(
-                                        'Hình học',
-                                        style: TextStyle(
-                                          color: const Color(0xFF64748B),
-                                          fontSize: 10,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  clipBehavior: Clip.antiAlias,
-                                  decoration: BoxDecoration(),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    spacing: 4,
-                                    children: [
-                                      Text(
-                                        '7.8',
-                                        style: TextStyle(
-                                          color: const Color(0xFF64748B),
-                                          fontSize: 10,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      Container(
-                                        width: 26,
-                                        height: 66.59,
-                                        decoration: ShapeDecoration(
-                                          color: const Color(0xFF2563EB),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                                        ),
-                                      ),
-                                      Text(
-                                        'Xác suất',
-                                        style: TextStyle(
-                                          color: const Color(0xFF64748B),
-                                          fontSize: 10,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  clipBehavior: Clip.antiAlias,
-                                  decoration: BoxDecoration(),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    spacing: 4,
-                                    children: [
-                                      Text(
-                                        '5.9',
-                                        style: TextStyle(
-                                          color: const Color(0xFF64748B),
-                                          fontSize: 10,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      Container(
-                                        width: 26,
-                                        height: 50.37,
-                                        decoration: ShapeDecoration(
-                                          color: const Color(0xFF2563EB),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                                        ),
-                                      ),
-                                      Text(
-                                        'Số phức',
-                                        style: TextStyle(
-                                          color: const Color(0xFF64748B),
-                                          fontSize: 10,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12),
-                      clipBehavior: Clip.antiAlias,
-                      decoration: ShapeDecoration(
-                        color: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(
-                            width: 1,
-                            color: const Color(0xFFE2E8F0),
-                          ),
-                          borderRadius: BorderRadius.circular(12),
+                          ],
                         ),
                       ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 6,
-                        children: [
-                          SizedBox(
-                            width: double.infinity,
-                            child: Text(
+                      const SizedBox(height: 12),
+                      AppCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
                               'Câu học sinh hay sai nhất',
-                              style: TextStyle(
-                                color: const Color(0xFF0F172A),
-                                fontSize: 13,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w600,
-                              ),
+                              style: tsBody(13, FontWeight.w700),
                             ),
-                          ),
-                          SizedBox(
-                            width: double.infinity,
-                            child: Text(
-                              '1. Tìm điều kiện để hàm số có 3 cực trị... (32% đúng)',
-                              style: TextStyle(
-                                color: const Color(0xFF64748B),
-                                fontSize: 12,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            width: double.infinity,
-                            child: Text(
-                              '2. Tính môđun số phức z = (1+i)^8... (38% đúng)',
-                              style: TextStyle(
-                                color: const Color(0xFF64748B),
-                                fontSize: 12,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ),
-                        ],
+                            const SizedBox(height: 10),
+                            if (t.hardest.isEmpty)
+                              Text(trong, style: tsMuted(12))
+                            else
+                              for (var i = 0; i < t.hardest.length; i++)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 4),
+                                  child: Text(
+                                    '${i + 1}. ${t.hardest[i].content} (${t.hardest[i].rate}% đúng)',
+                                    style: tsBody(12, FontWeight.w400),
+                                  ),
+                                ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
+                    ],
+                  ),
+                );
+              },
             ),
           ),
         ],

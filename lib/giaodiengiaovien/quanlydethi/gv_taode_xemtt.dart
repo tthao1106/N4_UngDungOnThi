@@ -16,15 +16,21 @@ class GvTOBC3 extends StatefulWidget {
 
 class _GvTOBC3State extends State<GvTOBC3> {
   bool _all = false;
-  static final me = QuanLyStore.gv;
+  NguoiDung get me => QuanLyStore.gv;
+  bool _busy = false;
 
-  void _save(bool submit) {
+  Future<void> _save(bool submit) async {
+    if (_busy) return; // chống bấm 2 lần
+    _busy = true;
     try {
-      ExamDraft.luu(me, guiDuyet: submit);
+      await ExamDraft.luu(me, guiDuyet: submit);
+      if (!mounted) return;
       toast(context, submit ? 'Đã gửi Trưởng bộ môn duyệt.' : 'Đã lưu nháp.');
       gvKetThucLuong(context);
     } on LoiNghiepVu catch (e) {
-      toast(context, e.message, error: true);
+      if (mounted) toast(context, e.message, error: true);
+    } finally {
+      _busy = false;
     }
   }
 
@@ -110,13 +116,14 @@ class _GvTOBC3State extends State<GvTOBC3> {
         final qs = QuanLyStore.cauHoiCuaDe(d);
         final mine = d.authorId == me.id;
 
-        void run(void Function() f, String ok, {bool pop = false}) {
+        Future<void> run(Future<void> Function() f, String ok, {bool pop = false}) async {
           try {
-            f();
+            await f();
+            if (!context.mounted) return;
             toast(context, ok);
             if (pop) Navigator.pop(context);
           } on LoiNghiepVu catch (e) {
-            toast(context, e.message, error: true);
+            if (context.mounted) toast(context, e.message, error: true);
           }
         }
 
